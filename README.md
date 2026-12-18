@@ -1,1 +1,128 @@
-# US-stocks
+# US stock forecaster
+
+A small web app that runs on your own computer. Pick a US share (30 large companies are built in, and you can type any other US ticker) and it shows:
+
+- **Current trend** (strong uptrend to strong downtrend) and **risk level** (low, medium or high)
+- **Chance of a rise** over the next week (5 trading days) and month (20 trading days)
+- **Expected return range**: where the return is expected to land 8 times out of 10, not a single price target
+- **Key factors** pushing today's forecast up or down
+- **Walk-forward back-test**: how the model would have done on years of data it had never seen
+- **Charts** and **Excel/CSV downloads**
+
+It uses free data only and costs nothing to run.
+
+> **Important.** These are statistical estimates from historical data, not predictions or financial advice. Short-term share price moves are very hard to forecast. The app is built to show you honestly how much (or how little) skill the model has for each share, and it moderates its probabilities to match.
+
+## What it uses
+
+| Data | Source | Key needed? |
+| --- | --- | --- |
+| Daily prices and volume (split and dividend adjusted) | Yahoo Finance | No |
+| S&P 500, VIX, 10-year and 3-month Treasury yields, US dollar index, oil, gold, high-yield bonds, sector ETFs | Yahoo Finance | No |
+| Interest rates, inflation, GDP, unemployment, yield curve, credit spreads | FRED (St. Louis Fed) | No (optional free key) |
+| Revenue, profit, EPS, balance sheet | SEC EDGAR | No key, but you must give a name and email |
+| Technical indicators (moving averages, RSI, MACD, Bollinger bands, ATR, volatility, volume) | Calculated from prices | – |
+
+News sentiment is not included in this first version.
+
+## Setup (once)
+
+You need Python 3.10 or newer. On Windows, install it from [python.org](https://www.python.org/downloads/) and tick "Add Python to PATH".
+
+```bash
+git clone https://github.com/BozGitHub/US-stocks.git
+cd US-stocks
+
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Mac / Linux:
+source .venv/bin/activate
+
+pip install -r requirements.txt
+```
+
+Then copy `.env.example` to `.env` and put your name and email in `SEC_USER_AGENT`:
+
+```
+SEC_USER_AGENT="Jane Smith jane@example.com"
+```
+
+The SEC asks every automated user to identify themselves this way; there is no sign-up. Without it the app still works, using prices and economic data only.
+
+A FRED API key is optional. Without one the app uses FRED's public CSV downloads. If you want one, it is free at <https://fred.stlouisfed.org/docs/api/api_key.html>.
+
+## Run the app
+
+```bash
+streamlit run app.py
+```
+
+Your browser opens at <http://localhost:8501>. Choose a share and press **Analyse**. The first run for a share takes about a minute (downloading data and running the back-test); after that results are cached.
+
+To view it on your phone while your computer is on the same Wi-Fi, use the "Network URL" Streamlit prints in the terminal.
+
+## Run every share at once
+
+```bash
+python scripts/run_universe.py              # all 30 shares, about 15–30 minutes
+python scripts/run_universe.py AAPL MSFT    # only these
+```
+
+This writes `results/summary.csv` and `results/results.json`. The app's **Universe results** view shows the table.
+
+## Run the tests
+
+```bash
+pytest
+```
+
+The tests use synthetic data, so they run offline. They check that no feature uses information from the future, that economic data is only used after it was published, and that company accounts are dated by when they were filed.
+
+## How the forecast works
+
+1. **Features.** For every trading day, about 60 inputs are calculated from the share's price and volume, the wider market, the economy and (where available) the company's accounts. Every input uses only what was known at that day's close:
+   - economic figures are dated by when they were published (for example, CPI about 45 days after the month it covers);
+   - company accounts are dated by the day they were filed with the SEC, and later restatements are ignored.
+2. **Models.** For each horizon, XGBoost fits two models: a classifier for the chance of a rise and a quantile model for the 10th, 50th and 90th percentile of the return. Both are kept deliberately simple (shallow trees, strong regularisation) because stock returns are noisy and complex models overfit.
+3. **Walk-forward back-test.** Starting three years in, the model is refitted every quarter using only data whose outcome was already known, then scored on the following quarter it had never seen. This repeats up to today.
+4. **Skill adjustment.** The back-test measures how much of the model's view is worth trusting. The probability you see is `usual rate + w × (model − usual rate)`, where `w` (0 to 1) is fitted on past back-test predictions. If the model showed no reliable skill for a share, `w` is near 0 and the forecast stays close to how often that share has risen historically. The raw model probability is shown alongside.
+5. **Trend and risk** are simple, transparent rules (moving averages, recent returns, volatility, drawdown, beta), separate from the model.
+
+### Reading the back-test
+
+- **ROC AUC**: 0.50 means no better than a coin flip at telling rises from falls; 0.55 or more is meaningful for daily stock data.
+- **Range coverage**: how often the actual return landed inside the 80% range. Close to 80% means the ranges are honest.
+- **Calibration chart**: when the model said 60%, did the share rise about 60% of the time?
+- **Illustrative strategy**: hold the share when the chance of a rise is at least 55%, otherwise cash, compared with simply holding it. This ignores taxes and most costs.
+
+What to expect: for most large US shares, the back-test shows little or no reliable short-term skill. That is normal for liquid shares and is the honest result; the range forecasts and risk measures are usually more useful than the direction probability.
+
+## Project layout
+
+```
+app.py                     Streamlit app
+forecaster/config.py       Share list, data series, model settings
+forecaster/data_sources.py Yahoo Finance, FRED and SEC EDGAR downloads (cached in data/cache)
+forecaster/fundamentals.py Point-in-time company accounts from SEC XBRL data
+forecaster/features.py     Technical, market, macro and fundamental features
+forecaster/model.py        XGBoost models, walk-forward back-test, skill adjustment
+forecaster/analysis.py     Trend and risk rules
+forecaster/pipeline.py     Runs everything for one ticker
+forecaster/reports.py      Excel and CSV exports
+scripts/run_universe.py    Batch run over all shares
+tests/                     Offline tests
+```
+
+## Changing things
+
+- **Shares**: edit `UNIVERSE` in `forecaster/config.py` (ticker, name, sector ETF).
+- **Horizons**: edit `HORIZONS` (in trading days).
+- **Model settings**: `XGB_CLASSIFIER_PARAMS`, `XGB_QUANTILE_PARAMS`, `RETRAIN_EVERY`, `SIGNAL_THRESHOLD`.
+
+## Ideas for later
+
+- Pool all shares into one model (more data per fit) and rank shares against each other
+- News sentiment
+- UK shares (Companies House data, LSE prices)
+- A scheduled daily run that refreshes `results/`
