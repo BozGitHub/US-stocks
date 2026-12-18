@@ -396,6 +396,18 @@ def spark_chart(points: list, fx: bool = False) -> go.Figure:
     return fig
 
 
+@st.cache_data(show_spinner=False, ttl=6 * 3600)
+def live_news(ticker: str) -> dict | None:
+    """News for a pair when the daily run could not get it (fetched from this server instead)."""
+    from forecaster import news as news_mod
+    from forecaster.news import pair_sentiment
+    news_mod.ATTEMPTS = 2
+    try:
+        return pair_sentiment(ticker)
+    except Exception:
+        return None
+
+
 def results_page():
     path = RESULTS_DIR / "results.json"
     st.subheader("Today's results")
@@ -426,6 +438,13 @@ def results_page():
     labels = [f"{r['ticker']} · {r['name']}" for r in order]
     pick = st.selectbox("Pair" if fx else "Share", labels, help="Sorted by the 1-month chance of a rise compared with the usual rate")
     r = by_ticker[pick.split(" · ")[0]]
+    if fx and not r.get("news"):
+        with st.spinner("Fetching the latest news…"):
+            fresh = live_news(r["ticker"])
+        if fresh:
+            from forecaster.news import overall_lean
+            m = r["horizons"]["1 month"]
+            r = {**r, "news": fresh, "lean": overall_lean(m["prob_up"], m["base_rate"], r["trend_score"], fresh["label"])}
     if r.get("lean"):
         st.markdown(lean_line(r["lean"], r.get("asset_class", "share")))
 

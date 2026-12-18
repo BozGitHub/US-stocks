@@ -21,47 +21,56 @@ import logging
 import time
 
 import pandas as pd
+import requests
 
 from . import config
-from .data_sources import _BROWSER_UA, DataUnavailable, _cached, _get
+from .data_sources import _BROWSER_UA, DataUnavailable, _cached
 
 log = logging.getLogger(__name__)
 
 GDELT_URL = "https://api.gdeltproject.org/api/v2/doc/doc"
 _last_call = 0.0
 _failures = 0
+ATTEMPTS = 4  # per request; the web app uses fewer so pages don't hang
 
 
 def _gdelt(params: dict) -> dict:
     """One GDELT request, spaced at least 5 seconds apart as GDELT asks.
 
-    A failed request is tried again after a pause. GDELT is only treated as
-    unreachable for the rest of the run after three failed requests, so one
-    slow search does not switch off the news for every pair.
+    GDELT answers "too many requests" (HTTP 429) when an address calls too
+    often, which happens on shared cloud servers, so that is waited out with
+    growing pauses. GDELT is only treated as unreachable for the rest of the
+    run after three requests have failed.
     """
     global _last_call, _failures
     if _failures >= 3:
         raise DataUnavailable("GDELT news could not be reached earlier in this run")
-    last_exc: Exception | None = None
-    for attempt in range(2):
-        wait = 5.5 + attempt * 10 - (time.time() - _last_call)
+    problem = "no answer"
+    for attempt in range(ATTEMPTS):
+        wait = (5.5 if attempt == 0 else 15 * attempt) - (time.time() - _last_call)
         if wait > 0:
             time.sleep(wait)
         _last_call = time.time()
         try:
-            resp = _get(GDELT_URL, headers={"User-Agent": _BROWSER_UA}, params={**params, "format": "json"},
-                        retries=1, timeout=45)
-        except DataUnavailable as exc:
-            last_exc = exc
+            resp = requests.get(GDELT_URL, params={**params, "format": "json"},
+                                headers={"User-Agent": _BROWSER_UA}, timeout=45 if ATTEMPTS > 2 else 20)
+        except requests.RequestException as exc:
+            problem = str(exc)
+            continue
+        if resp.status_code == 429:
+            problem = "too many requests (HTTP 429)"
+            continue
+        if resp.status_code >= 400:
+            problem = f"HTTP {resp.status_code}"
             continue
         try:
             return resp.json()
         except ValueError:
-            # GDELT answers errors (bad query, too many requests) as plain text.
-            last_exc = DataUnavailable(f"GDELT: {resp.text.strip()[:200]}")
+            # GDELT answers errors (bad query, rate limit) as plain text.
+            problem = resp.text.strip()[:200] or "empty answer"
     _failures += 1
-    log.warning("GDELT request failed: %s", last_exc)
-    raise DataUnavailable("GDELT news could not be reached")
+    log.warning("GDELT request failed: %s", problem)
+    raise DataUnavailable(f"GDELT news could not be reached ({problem})")
 
 
 def parse_tone_timeline(payload: dict) -> pd.Series:
