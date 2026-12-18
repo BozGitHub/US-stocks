@@ -63,6 +63,45 @@ SECTOR_NAMES = {
     "XLI": "Industrials", "XLB": "Materials", "XLU": "Utilities", "XLRE": "Real Estate",
 }
 
+# Major US dollar currency pairs (Yahoo Finance symbols). "Bullish" means the
+# first currency (base) is expected to strengthen against the second (quote).
+FX_PAIRS: dict[str, dict[str, str]] = {
+    "EURUSD=X": {"name": "EUR/USD", "base": "EUR", "quote": "USD"},
+    "GBPUSD=X": {"name": "GBP/USD", "base": "GBP", "quote": "USD"},
+    "USDJPY=X": {"name": "USD/JPY", "base": "USD", "quote": "JPY"},
+    "AUDUSD=X": {"name": "AUD/USD", "base": "AUD", "quote": "USD"},
+    "USDCAD=X": {"name": "USD/CAD", "base": "USD", "quote": "CAD"},
+    "USDCHF=X": {"name": "USD/CHF", "base": "USD", "quote": "CHF"},
+    "NZDUSD=X": {"name": "NZD/USD", "base": "NZD", "quote": "USD"},
+}
+
+# News searches (GDELT) for each currency: its name and its central bank.
+CURRENCY_NEWS_QUERIES: dict[str, str] = {
+    "USD": '("Federal Reserve" OR "US dollar" OR "U.S. dollar")',
+    "EUR": '("European Central Bank" OR "eurozone" OR "euro zone")',
+    "GBP": '("Bank of England" OR "pound sterling" OR "UK economy")',
+    "JPY": '("Bank of Japan" OR "Japanese yen" OR "Japan economy")',
+    "AUD": '("Reserve Bank of Australia" OR "Australian dollar" OR "Australian economy")',
+    "CAD": '("Bank of Canada" OR "Canadian dollar" OR "Canadian economy")',
+    "CHF": '("Swiss National Bank" OR "Swiss franc" OR "Swiss economy")',
+    "NZD": '("Reserve Bank of New Zealand" OR "New Zealand dollar" OR "New Zealand economy")',
+}
+
+# Annualised-volatility bands for the risk label, by asset class.
+RISK_BANDS = {"share": (0.20, 0.35), "fx": (0.07, 0.12)}
+
+
+def asset_class(ticker: str) -> str:
+    return "fx" if ticker.upper() in FX_PAIRS or ticker.upper().endswith("=X") else "share"
+
+
+def display_name(ticker: str) -> str:
+    t = ticker.upper()
+    if t in FX_PAIRS:
+        return FX_PAIRS[t]["name"]
+    return UNIVERSE.get(t, {}).get("name", "")
+
+
 # Market-wide series from Yahoo Finance: indexes, yields, currency and commodities.
 MARKET_SERIES: dict[str, str] = {
     "spx": "^GSPC",       # S&P 500

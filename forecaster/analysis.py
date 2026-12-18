@@ -30,7 +30,7 @@ def trend_summary(px: pd.DataFrame) -> dict:
     }
 
 
-def risk_summary(px: pd.DataFrame, spx: pd.Series | None = None) -> dict:
+def risk_summary(px: pd.DataFrame, spx: pd.Series | None = None, bands: tuple[float, float] = (0.20, 0.35)) -> dict:
     c = px["close"]
     r = np.log(c).diff()
     vol_60 = float(r.iloc[-60:].std() * np.sqrt(252))
@@ -46,9 +46,9 @@ def risk_summary(px: pd.DataFrame, spx: pd.Series | None = None) -> dict:
         if rm.var() > 0:
             beta = float(rr.cov(rm) / rm.var())
     # Absolute bands on annualised volatility, nudged by how unusual today's level is.
-    if vol_60 < 0.20:
+    if vol_60 < bands[0]:
         label = "Low"
-    elif vol_60 < 0.35:
+    elif vol_60 < bands[1]:
         label = "Medium"
     else:
         label = "High"

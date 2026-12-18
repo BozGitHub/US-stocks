@@ -272,7 +272,7 @@ def forecast_sentence(fc: HorizonForecast) -> str:
         f"positive return over the next {trading} ({fc.label}), with an estimated 80% range of "
         f"{fc.q_low:+.1%} to {fc.q_high:+.1%} (middle estimate {fc.q_mid:+.1%})."
     )
-    s += f" For comparison, the share rose over {fc.base_rate:.0%} of all past {fc.horizon}-day periods."
+    s += f" For comparison, the price rose over {fc.base_rate:.0%} of all past {fc.horizon}-day periods."
     if fc.metrics and fc.skill_weight is not None:
         auc = fc.metrics.get("ROC AUC (0.5 = no skill)")
         cov = fc.metrics.get("Range coverage (target 80%)")

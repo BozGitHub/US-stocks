@@ -153,3 +153,50 @@ def test_fundamental_features_are_point_in_time():
     assert f.loc["2022-05-02", "revenue_growth_yoy"] == pytest.approx(130 / 100 - 1)
     assert f.loc["2022-03-01", "liabilities_to_equity"] == pytest.approx(2.0)
     assert f.loc["2022-02-14", "days_since_report"] > 90
+
+
+# ---------------------------------------------------------------------------
+# News sentiment
+# ---------------------------------------------------------------------------
+
+from forecaster import news  # noqa: E402
+
+
+def _timeline(values, start="2026-10-01"):
+    dates = pd.date_range(start, periods=len(values), freq="D")
+    return {"timeline": [{"series": "Average Tone",
+                          "data": [{"date": d.strftime("%Y%m%dT%H%M%SZ"), "value": v} for d, v in zip(dates, values)]}]}
+
+
+def test_parse_tone_timeline_and_shift():
+    rng = np.random.default_rng(0)
+    vals = list(rng.normal(-2, 0.2, 50)) + [-1.0] * 7  # news turns more positive in the last week
+    tone = news.parse_tone_timeline(_timeline(vals))
+    assert len(tone) == 57
+    shift = news.tone_shift(tone)
+    assert shift["shift"] > 2
+
+
+def test_parse_articles_skips_unsafe_urls():
+    out = news.parse_articles({"articles": [
+        {"url": "https://example.com/a", "title": "ECB holds rates", "seendate": "20261217T101500Z", "domain": "example.com"},
+        {"url": "javascript:alert(1)", "title": "bad"},
+    ]})
+    assert [a["title"] for a in out] == ["ECB holds rates"]
+
+
+def test_pair_sentiment_direction(monkeypatch):
+    rng = np.random.default_rng(1)
+    flat = news.parse_tone_timeline(_timeline(list(rng.normal(-2, 0.2, 57))))
+    better = news.parse_tone_timeline(_timeline(list(rng.normal(-2, 0.2, 50)) + [-1.0] * 7))
+    monkeypatch.setattr(news, "currency_tone", lambda ccy: better if ccy == "EUR" else flat)
+    s = news.pair_sentiment("EURUSD=X", with_headlines=False)
+    assert s["label"] == "Bullish" and s["score"] > 0.5
+    s = news.pair_sentiment("USDJPY=X", with_headlines=False)  # neither EUR: flat vs flat
+    assert s["label"] == "Neutral"
+
+
+def test_overall_lean_votes():
+    assert news.overall_lean(0.60, 0.50, 5, "Bullish")["label"] == "Bullish"
+    assert news.overall_lean(0.50, 0.50, 2, None)["label"] == "Neutral"
+    assert news.overall_lean(0.45, 0.50, 0, "Neutral")["label"] == "Bearish"

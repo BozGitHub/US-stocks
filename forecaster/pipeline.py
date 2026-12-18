@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from . import config, data_sources as ds
+from . import config, data_sources as ds, news
 from .analysis import risk_summary, trend_summary
 from .features import build_dataset
 from .fundamentals import fundamental_features, latest_snapshot
@@ -27,6 +27,9 @@ class Analysis:
     forecasts: dict[str, HorizonForecast]
     fundamentals_snapshot: dict = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    asset_class: str = "share"
+    news: dict | None = None
+    lean: dict | None = None
 
 
 def load_inputs(ticker: str, start: str, use_macro: bool = True, use_fundamentals: bool = True):
@@ -49,7 +52,7 @@ def load_inputs(ticker: str, start: str, use_macro: bool = True, use_fundamental
             notes.append("Some FRED economic series could not be downloaded; the model ran without them.")
 
     fund, snapshot = None, {}
-    if use_fundamentals:
+    if use_fundamentals and config.asset_class(ticker) == "share":
         try:
             facts = ds.get_company_facts(ticker)
             fund = fundamental_features(facts, px.index, px["close"])
@@ -68,6 +71,7 @@ def analyse(
     use_macro: bool = True,
     use_fundamentals: bool = True,
     run_backtest: bool = True,
+    use_news: bool = True,
     retrain_every: int = config.RETRAIN_EVERY,
     threshold: float = config.SIGNAL_THRESHOLD,
     progress=None,
@@ -90,14 +94,31 @@ def analyse(
             apply_skill_adjustment(fc)
         forecasts[label] = fc
 
+    cls = config.asset_class(ticker)
+    trend = trend_summary(px)
+    sentiment = None
+    if use_news and cls == "fx" and ticker in config.FX_PAIRS:
+        try:
+            sentiment = news.pair_sentiment(ticker)
+        except ds.DataUnavailable as exc:
+            notes.append(f"News sentiment not available: {exc}")
+        except Exception as exc:  # news must never stop the forecast
+            log.exception("News sentiment failed for %s", ticker)
+            notes.append(f"News sentiment failed: {exc}")
+    month = forecasts.get("1 month") or next(iter(forecasts.values()))
+    lean = news.overall_lean(month.prob_up, month.base_rate, trend["score"], sentiment["label"] if sentiment else None)
+
     return Analysis(
         ticker=ticker,
         prices=px,
         dataset=data,
         features=feats,
-        trend=trend_summary(px),
-        risk=risk_summary(px, market.get("spx")),
+        trend=trend,
+        risk=risk_summary(px, market.get("spx"), config.RISK_BANDS[cls]),
         forecasts=forecasts,
         fundamentals_snapshot=snapshot,
         notes=notes,
+        asset_class=cls,
+        news=sentiment,
+        lean=lean,
     )

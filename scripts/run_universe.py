@@ -25,6 +25,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from forecaster import config  # noqa: E402
 from forecaster.model import skill_label  # noqa: E402
+from forecaster.news import describe_sentiment, history_row  # noqa: E402
 from forecaster.pipeline import analyse  # noqa: E402
 from forecaster.reports import DISCLAIMER  # noqa: E402
 
@@ -42,8 +43,9 @@ def summarise(a) -> dict:
     weekly = px.iloc[-260:].resample("W-FRI").last().dropna()
     out = {
         "ticker": a.ticker,
-        "name": config.UNIVERSE.get(a.ticker, {}).get("name", a.fundamentals_snapshot.get("name", "")),
-        "sector": config.SECTOR_NAMES.get(config.UNIVERSE.get(a.ticker, {}).get("sector", ""), ""),
+        "name": config.display_name(a.ticker) or a.fundamentals_snapshot.get("name", ""),
+        "asset_class": a.asset_class,
+        "sector": "Forex" if a.asset_class == "fx" else config.SECTOR_NAMES.get(config.UNIVERSE.get(a.ticker, {}).get("sector", ""), ""),
         "as_of": a.prices.index[-1].date().isoformat(),
         "last_close": _num(px.iloc[-1], 2),
         "trend": a.trend["label"],
@@ -57,8 +59,14 @@ def summarise(a) -> dict:
         "beta": _num(a.risk["beta_1y"], 2),
         "prices_1y": [[d.date().isoformat(), _num(v, 2)] for d, v in weekly.items()],
         "notes": a.notes,
+        "lean": a.lean,
+        "news": None,
         "horizons": {},
     }
+    if a.news:
+        out["news"] = {k: a.news[k] for k in ("score", "label", "base", "quote", "base_shift", "quote_shift", "base_tone", "quote_tone")}
+        out["news"]["summary"] = describe_sentiment(a.news)
+        out["news"]["headlines"] = {c: h[:4] for c, h in a.news.get("headlines", {}).items()}
     for label, fc in a.forecasts.items():
         top = fc.contributions.head(5)
         out["horizons"][label] = {
@@ -86,7 +94,9 @@ def summarise(a) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("tickers", nargs="*", help="Tickers (default: the whole universe)")
+    parser.add_argument("tickers", nargs="*", help="Tickers (default: every share and FX pair)")
+    parser.add_argument("--assets", default="shares,fx", help="Which groups to run by default: shares, fx or both")
+    parser.add_argument("--no-news", action="store_true")
     parser.add_argument("--no-backtest", action="store_true")
     parser.add_argument("--no-macro", action="store_true")
     parser.add_argument("--no-fundamentals", action="store_true")
@@ -97,11 +107,13 @@ def main() -> None:
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 
-    tickers = [t.upper() for t in args.tickers] or list(config.UNIVERSE)
+    groups = {g.strip() for g in args.assets.split(",")}
+    default = (list(config.UNIVERSE) if "shares" in groups else []) + (list(config.FX_PAIRS) if "fx" in groups else [])
+    tickers = [t.upper() for t in args.tickers] or default
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    results, failures = [], {}
+    results, failures, news_rows = [], {}, []
     for i, t in enumerate(tickers, 1):
         t0 = time.time()
         try:
@@ -111,9 +123,12 @@ def main() -> None:
                 use_macro=not args.no_macro,
                 use_fundamentals=not args.no_fundamentals,
                 run_backtest=not args.no_backtest,
+                use_news=not args.no_news,
                 retrain_every=args.retrain_every,
             )
             results.append(summarise(a))
+            if a.news:
+                news_rows.append(history_row(a.ticker, a.news, a.prices.index[-1]))
             print(f"[{i}/{len(tickers)}] {t}: done in {time.time() - t0:.0f}s", flush=True)
         except Exception as exc:  # keep going; report at the end
             failures[t] = str(exc)
@@ -121,7 +136,9 @@ def main() -> None:
 
     rows = []
     for r in results:
-        row = {"Ticker": r["ticker"], "Name": r["name"], "Sector": r["sector"], "Close": r["last_close"],
+        row = {"Ticker": r["ticker"], "Name": r["name"], "Type": "Forex" if r["asset_class"] == "fx" else "Share",
+               "Sector": r["sector"], "Close": r["last_close"], "Lean": r["lean"]["label"],
+               "News": r["news"]["label"] if r["news"] else None,
                "Trend": r["trend"], "Risk": r["risk"], "Vol (ann.)": r["volatility"], "3m return": r["ret_3m"]}
         for label, h in r["horizons"].items():
             row[f"P(up) {label}"] = h["prob_up"]
@@ -141,6 +158,7 @@ def main() -> None:
             "macro": not args.no_macro,
             "fundamentals": not args.no_fundamentals,
             "backtest": not args.no_backtest,
+            "news": not args.no_news,
             "retrain_every": args.retrain_every,
         },
         "disclaimer": DISCLAIMER,
@@ -148,6 +166,14 @@ def main() -> None:
         "failures": failures,
     }
     (out_dir / "results.json").write_text(json.dumps(payload, indent=1))
+
+    # Keep a running history of the news scores so the signal can be tested later.
+    if news_rows:
+        hist_path = out_dir / "news_history.csv"
+        new = pd.DataFrame(news_rows)
+        if hist_path.exists():
+            new = pd.concat([pd.read_csv(hist_path), new])
+        new.drop_duplicates(["date", "ticker"], keep="last").sort_values(["date", "ticker"]).to_csv(hist_path, index=False)
     print(f"Saved {len(results)} results to {out_dir}" + (f"; {len(failures)} failed: {', '.join(failures)}" if failures else ""))
 
 

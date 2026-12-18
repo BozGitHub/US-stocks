@@ -32,6 +32,43 @@ def pct(x, digits=1, sign=False):
     return f"{x:+.{digits}%}" if sign else f"{x:.{digits}%}"
 
 
+def fmt_price(ticker: str, v: float) -> str:
+    return f"{v:,.4f}" if config.asset_class(ticker) == "fx" else f"${v:,.2f}"
+
+
+LEAN_ICON = {"Bullish": "🟢", "Leaning bullish": "🟢", "Neutral": "⚪", "Leaning bearish": "🔴", "Bearish": "🔴"}
+
+
+def lean_line(lean: dict, cls: str) -> str:
+    parts = ", ".join(f"{k.lower()} {'+' if v > 0 else '−' if v < 0 else '0'}" for k, v in lean["votes"].items())
+    what = "the base currency" if cls == "fx" else "the price"
+    return (f"{LEAN_ICON.get(lean['label'], '')} **Overall lean: {lean['label']}** for {what} "
+            f"(votes: {parts}). This sums the model, trend and news readings; it is not a separate, back-tested forecast.")
+
+
+def news_block(news: dict, container=st) -> None:
+    from forecaster.news import describe_sentiment
+    container.markdown(describe_sentiment(news) if "tone_daily" in news or "base_shift" in news else news.get("summary", ""))
+    tone = news.get("tone_daily")
+    if isinstance(tone, pd.DataFrame) and not tone.empty:
+        fig = go.Figure()
+        for col, color in zip(tone.columns, (NEUTRAL, "#f2a541")):
+            fig.add_trace(go.Scatter(x=tone.index, y=tone[col].rolling(3, min_periods=1).mean(), name=f"{col} news tone",
+                                     line=dict(color=color, width=2)))
+        fig.update_layout(height=260, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="Average tone (3-day)",
+                          legend=dict(orientation="h", y=1.1, x=0))
+        container.plotly_chart(fig, width="stretch")
+    heads = news.get("headlines") or {}
+    for ccy, items in heads.items():
+        if items:
+            container.markdown(f"**Latest {ccy} headlines**")
+            for h in items[:5]:
+                title = (h.get("title") or h.get("url", "")).replace("[", "(").replace("]", ")")
+                container.markdown(f"- [{title}]({h['url']}) · {h.get('domain', '')}")
+    container.caption("News tone from GDELT (free). It measures how positive the wording of news is, not price "
+                      "direction, and has not been back-tested; a history is being saved daily so it can be tested later.")
+
+
 @st.cache_data(show_spinner=False, ttl=6 * 3600)
 def _cached_analysis(ticker, start, use_macro, use_fund, backtest, retrain_every, threshold, _progress=None) -> Analysis:
     return analyse(
@@ -80,7 +117,7 @@ st.sidebar.caption(DISCLAIMER)
 # Charts
 # ---------------------------------------------------------------------------
 
-def price_chart(px: pd.DataFrame, years: int = 2) -> go.Figure:
+def price_chart(px: pd.DataFrame, years: int = 2, fx: bool = False) -> go.Figure:
     d = px.copy()
     d["sma50"] = d["close"].rolling(50).mean()
     d["sma200"] = d["close"].rolling(200).mean()
@@ -102,7 +139,7 @@ def price_chart(px: pd.DataFrame, years: int = 2) -> go.Figure:
         fig.add_hline(y=lvl, line=dict(color=MUTED, dash="dot", width=1), row=3, col=1)
     fig.update_layout(height=620, xaxis_rangeslider_visible=False, margin=dict(l=10, r=10, t=30, b=10),
                       legend=dict(orientation="h", y=1.04, x=0))
-    fig.update_yaxes(title_text="Price ($)", row=1, col=1)
+    fig.update_yaxes(title_text="Rate" if fx else "Price ($)", row=1, col=1)
     fig.update_yaxes(title_text="Volume", row=2, col=1)
     fig.update_yaxes(title_text="RSI", range=[0, 100], row=3, col=1)
     return fig
@@ -116,11 +153,11 @@ def range_chart(a: Analysis) -> go.Figure:
         lo, mid, hi = (last * (1 + r) for r in (fc.q_low, fc.q_mid, fc.q_high))
         fig.add_trace(go.Scatter(x=[lo, hi], y=[label, label], mode="lines", line=dict(color=NEUTRAL, width=14),
                                  opacity=0.35, showlegend=i == 0, name="80% range",
-                                 hovertemplate="$%{x:.2f}<extra></extra>"))
+                                 hovertemplate="%{x:,.4g}<extra></extra>"))
         fig.add_trace(go.Scatter(x=[mid], y=[label], mode="markers", marker=dict(color=NEUTRAL, size=14, symbol="diamond"),
-                                 showlegend=i == 0, name="Middle estimate", hovertemplate="$%{x:.2f}<extra></extra>"))
-    fig.add_vline(x=last, line=dict(color=MUTED, dash="dash"), annotation_text=f"Last close ${last:.2f}")
-    fig.update_layout(height=240, margin=dict(l=10, r=10, t=40, b=10), xaxis_title="Price ($)",
+                                 showlegend=i == 0, name="Middle estimate", hovertemplate="%{x:,.4g}<extra></extra>"))
+    fig.add_vline(x=last, line=dict(color=MUTED, dash="dash"), annotation_text=f"Last close {fmt_price(a.ticker, last)}")
+    fig.update_layout(height=240, margin=dict(l=10, r=10, t=40, b=10), xaxis_title="Rate" if a.asset_class == "fx" else "Price ($)",
                       yaxis=dict(categoryorder="array", categoryarray=labels[::-1]),
                       legend=dict(orientation="h", y=1.25, x=0))
     return fig
@@ -175,14 +212,15 @@ def rolling_accuracy_chart(bt: pd.DataFrame) -> go.Figure:
 # ---------------------------------------------------------------------------
 
 def analyse_page():
-    options = [f"{t} · {v['name']}" for t, v in config.UNIVERSE.items()] + ["Other ticker…"]
+    options = ([f"{t} · {v['name']}" for t, v in config.UNIVERSE.items()]
+               + [f"{t} · {v['name']}" for t, v in config.FX_PAIRS.items()] + ["Other ticker…"])
     c1, c2 = st.columns([3, 1])
     wanted = st.session_state.pop("open_ticker", None)
     index = next((i for i, o in enumerate(options) if o.split(" · ")[0] == wanted), 0)
-    choice = c1.selectbox("Share", options, index=index)
+    choice = c1.selectbox("Share or currency pair", options, index=index)
     ticker = choice.split(" · ")[0]
     if choice == "Other ticker…":
-        ticker = c1.text_input("US ticker symbol", "").strip().upper()
+        ticker = c1.text_input("US ticker symbol (or Yahoo FX symbol such as EURJPY=X)", "").strip().upper()
     c2.write("")
     c2.write("")
     go_btn = c2.button("Analyse", type="primary", width="stretch")
@@ -207,11 +245,11 @@ def analyse_page():
         st.error(f"Could not model {ticker}: {exc}")
         return
 
-    name = config.UNIVERSE.get(a.ticker, {}).get("name") or a.fundamentals_snapshot.get("name", "")
+    name = config.display_name(a.ticker) or a.fundamentals_snapshot.get("name", "")
     last = a.prices["close"].iloc[-1]
     chg = a.prices["close"].pct_change().iloc[-1]
     st.subheader(f"{a.ticker} {('· ' + name) if name else ''}")
-    st.caption(f"Data up to {a.prices.index[-1]:%A %d %B %Y} · last close ${last:,.2f} ({chg:+.2%} on the day) · "
+    st.caption(f"Data up to {a.prices.index[-1]:%A %d %B %Y} · last close {fmt_price(a.ticker, last)} ({chg:+.2%} on the day) · "
                f"{len(a.features)} input features")
     for note in a.notes:
         st.warning(note)
@@ -224,15 +262,27 @@ def analyse_page():
                    f"{fc.prob_up - fc.base_rate:+.0%} vs usual {pct(fc.base_rate, 0)}",
                    delta_color="normal" if abs(fc.prob_up - fc.base_rate) >= 0.005 else "off")
 
+    if a.lean:
+        st.markdown(lean_line(a.lean, a.asset_class))
     for label, fc in a.forecasts.items():
         st.markdown(f"**{label}:** {forecast_sentence(fc)}")
     st.caption(DISCLAIMER)
 
-    tabs = st.tabs(["Price chart", "Forecast range", "Key factors", "Back-test", "Risk & trend detail", "Downloads"])
+    tab_names = ["Price chart", "Forecast range", "Key factors", "Back-test", "Risk & trend detail", "Downloads"]
+    if a.asset_class == "fx":
+        tab_names.insert(1, "News")
+    tabs = st.tabs(tab_names)
+    if a.asset_class == "fx":
+        with tabs[1]:
+            if a.news:
+                news_block(a.news)
+            else:
+                st.info("News sentiment could not be loaded this time.")
+        tabs = [tabs[0]] + list(tabs[2:])
 
     with tabs[0]:
         yrs = st.radio("Show", [1, 2, 5, 10], index=1, horizontal=True, format_func=lambda y: f"{y} yr")
-        st.plotly_chart(price_chart(a.prices, yrs), width="stretch")
+        st.plotly_chart(price_chart(a.prices, yrs, fx=a.asset_class == "fx"), width="stretch")
 
     with tabs[1]:
         st.plotly_chart(range_chart(a), width="stretch")
@@ -309,7 +359,8 @@ def analyse_page():
                  f"{pct(r['volatility_percentile'], 0)} of its own history")
         c2.write(f"Largest fall from a peak in the last year: {pct(r['max_drawdown_1y'])}")
         c2.write(f"A bad week (worst 5% of weeks, last 3 years): {pct(r['weekly_var_95'], sign=True)}")
-        c2.write(f"Beta to the S&P 500 (1 year): {r['beta_1y']:.2f}")
+        if a.asset_class != "fx":
+            c2.write(f"Beta to the S&P 500 (1 year): {r['beta_1y']:.2f}")
         if a.fundamentals_snapshot:
             s = a.fundamentals_snapshot
             c2.markdown("**Latest company accounts (SEC EDGAR)**")
@@ -335,13 +386,13 @@ def _open_full(ticker: str) -> None:
     st.session_state["page"] = "Analyse a share"
 
 
-def spark_chart(points: list) -> go.Figure:
+def spark_chart(points: list, fx: bool = False) -> go.Figure:
     d = pd.DataFrame(points, columns=["date", "close"])
     d["date"] = pd.to_datetime(d["date"])
     color = UP if d["close"].iloc[-1] >= d["close"].iloc[0] else DOWN
     fig = go.Figure(go.Scatter(x=d["date"], y=d["close"], mode="lines", line=dict(color=color, width=2),
-                               hovertemplate="%{x|%d %b %Y}<br>$%{y:,.2f}<extra></extra>"))
-    fig.update_layout(height=180, margin=dict(l=10, r=10, t=10, b=10), yaxis_tickprefix="$", showlegend=False)
+                               hovertemplate="%{x|%d %b %Y}<br>%{y:,.4g}<extra></extra>"))
+    fig.update_layout(height=180, margin=dict(l=10, r=10, t=10, b=10), yaxis_tickprefix="" if fx else "$", showlegend=False)
     return fig
 
 
@@ -353,15 +404,18 @@ def results_page():
                 "Meanwhile you can analyse any share on the **Analyse a share** page.")
         return
     meta = json.loads(path.read_text())
-    res = meta.get("results", [])
+    res_all = meta.get("results", [])
+    group = st.radio("Show", ["Shares", "Forex"], horizontal=True, label_visibility="collapsed")
+    fx = group == "Forex"
+    res = [r for r in res_all if (r.get("asset_class", "share") == "fx") == fx]
     if not res:
-        st.warning("The last daily run produced no results.")
+        st.info(f"No {group.lower()} in the last daily run yet. They appear after the next run.")
         return
     no_skill = sum(r["horizons"]["1 month"]["skill"] == "No reliable skill shown" for r in res)
     st.caption(f"Data up to {pd.Timestamp(meta['data_up_to']):%A %d %B %Y} · updated {meta['generated']}")
     st.markdown(
-        f"For **{no_skill} of {len(res)}** shares the back-test found no reliable skill in the 1-month forecast, "
-        "so most chances of a rise sit close to how often each share has risen in the past."
+        f"For **{no_skill} of {len(res)}** {'pairs' if fx else 'shares'} the back-test found no reliable skill in the 1-month forecast, "
+        "so most chances of a rise sit close to how often each has risen in the past."
     )
     used = meta.get("settings", {})
     if not used.get("fundamentals", True) or not used.get("macro", True):
@@ -370,8 +424,10 @@ def results_page():
     by_ticker = {r["ticker"]: r for r in res}
     order = sorted(res, key=lambda r: r["horizons"]["1 month"]["prob_up"] - r["horizons"]["1 month"]["base_rate"], reverse=True)
     labels = [f"{r['ticker']} · {r['name']}" for r in order]
-    pick = st.selectbox("Share", labels, help="Sorted by the 1-month chance of a rise compared with the usual rate")
+    pick = st.selectbox("Pair" if fx else "Share", labels, help="Sorted by the 1-month chance of a rise compared with the usual rate")
     r = by_ticker[pick.split(" · ")[0]]
+    if r.get("lean"):
+        st.markdown(lean_line(r["lean"], r.get("asset_class", "share")))
 
     c = st.columns(2)
     c[0].metric("Trend", r["trend"], f"{pct(r['ret_3m'], sign=True)} over 3 months")
@@ -382,16 +438,21 @@ def results_page():
         col.metric(f"Chance of a rise · {label}", pct(h["prob_up"], 0), f"{h['prob_up'] - h['base_rate']:+.0%} vs usual {pct(h['base_rate'], 0)}",
                    delta_color="normal" if abs(h["prob_up"] - h["base_rate"]) >= 0.005 else "off")
         col.caption(f"Range {pct(h['q_low'], sign=True)} to {pct(h['q_high'], sign=True)} · {h['skill']}")
-    st.plotly_chart(spark_chart(r["prices_1y"]), width="stretch", config={"displayModeBar": False})
+    st.plotly_chart(spark_chart(r["prices_1y"], fx), width="stretch", config={"displayModeBar": False})
+    if r.get("news"):
+        with st.expander(f"News: {r['news']['label']}", expanded=True):
+            news_block(r["news"])
     top = r["horizons"]["1 month"]["top_factors"][:4]
     if top:
         st.markdown("**What is pushing the 1-month model:** " + "; ".join(
             f"{'▲' if f['direction'] == 'up' else '▼'} {f['factor']}" for f in top))
     st.button(f"Full analysis of {r['ticker']}", on_click=_open_full, args=(r["ticker"],), type="primary")
 
-    st.markdown("#### All shares")
+    st.markdown("#### All pairs" if fx else "#### All shares")
     rows = [{
-        "Ticker": x["ticker"], "Trend": x["trend"], "Risk": x["risk"],
+        "Ticker": x["name"] if fx else x["ticker"], "Lean": (x.get("lean") or {}).get("label"),
+        **({"News": (x.get("news") or {}).get("label")} if fx else {}),
+        "Trend": x["trend"], "Risk": x["risk"],
         "Rise 1w": x["horizons"]["1 week"]["prob_up"], "Rise 1m": x["horizons"]["1 month"]["prob_up"],
         "Usual 1m": x["horizons"]["1 month"]["base_rate"], "1m low": x["horizons"]["1 month"]["q_low"],
         "1m high": x["horizons"]["1 month"]["q_high"], "Skill 1m": x["horizons"]["1 month"]["skill"],

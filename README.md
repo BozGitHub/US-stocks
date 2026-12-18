@@ -9,6 +9,8 @@ A small web app that runs on your own computer. Pick a US share (30 large compan
 - **Walk-forward back-test**: how the model would have done on years of data it had never seen
 - **Charts** and **Excel/CSV downloads**
 
+It also covers the 7 major US dollar currency pairs (EUR/USD, GBP/USD, USD/JPY, AUD/USD, USD/CAD, USD/CHF, NZD/USD), with news sentiment and an overall bullish/bearish lean for each.
+
 It uses free data only and costs nothing to run.
 
 > **Important.** These are statistical estimates from historical data, not predictions or financial advice. Short-term share price moves are very hard to forecast. The app is built to show you honestly how much (or how little) skill the model has for each share, and it moderates its probabilities to match.
@@ -23,7 +25,7 @@ It uses free data only and costs nothing to run.
 | Revenue, profit, EPS, balance sheet | SEC EDGAR | No key, but you must give a name and email |
 | Technical indicators (moving averages, RSI, MACD, Bollinger bands, ATR, volatility, volume) | Calculated from prices | – |
 
-News sentiment is not included in this first version.
+| News tone for each currency and its central bank (forex pairs) | GDELT | No |
 
 ## Setup (once)
 
@@ -65,7 +67,7 @@ To view it on your phone while your computer is on the same Wi-Fi, use the "Netw
 ## Run every share at once
 
 ```bash
-python scripts/run_universe.py              # all 30 shares, about 15–30 minutes
+python scripts/run_universe.py              # all 30 shares and 7 FX pairs, about 15–30 minutes
 python scripts/run_universe.py AAPL MSFT    # only these
 ```
 
@@ -113,6 +115,14 @@ The tests use synthetic data, so they run offline. They check that no feature us
 4. **Skill adjustment.** The back-test measures how much of the model's view is worth trusting. The probability you see is `usual rate + w × (model − usual rate)`, where `w` (0 to 1) is fitted on past back-test predictions. If the model showed no reliable skill for a share, `w` is near 0 and the forecast stays close to how often that share has risen historically. The raw model probability is shown alongside.
 5. **Trend and risk** are simple, transparent rules (moving averages, recent returns, volatility, drawdown, beta), separate from the model.
 
+### Forex pairs, news and the overall lean
+
+Forex pairs go through the same model and back-test as shares (company accounts don't apply). "Up" means the first currency strengthens: for EUR/USD, the euro rising against the dollar.
+
+**News sentiment.** GDELT scores how positive or negative the wording of world news is. For each currency the app tracks the daily average tone of English-language news about it and its central bank (for example "European Central Bank" or "Federal Reserve"). It compares the last week with the weeks before: if EUR news has turned more positive than usual while USD news hasn't, EUR/USD leans bullish. A score above +0.5 is bullish and below −0.5 bearish. GDELT only searches the last three months, so this can't be back-tested yet; the daily job saves each day's scores to `results/news_history.csv` so it can be tested once enough history builds up.
+
+**Overall lean.** The model (chance of a rise vs the usual rate), the trend and, for forex, the news each vote bullish, bearish or neutral, and the lean sums the votes. It is a summary of those readings, not a separate forecast.
+
 ### Reading the back-test
 
 - **ROC AUC**: 0.50 means no better than a coin flip at telling rises from falls; 0.55 or more is meaningful for daily stock data.
@@ -133,6 +143,7 @@ forecaster/features.py     Technical, market, macro and fundamental features
 forecaster/model.py        XGBoost models, walk-forward back-test, skill adjustment
 forecaster/analysis.py     Trend and risk rules
 forecaster/pipeline.py     Runs everything for one ticker
+forecaster/news.py         GDELT news tone and the overall lean
 forecaster/reports.py      Excel and CSV exports
 scripts/run_universe.py    Batch run over all shares
 results/                   Latest batch results (updated by the daily job)
@@ -143,11 +154,12 @@ tests/                     Offline tests
 ## Changing things
 
 - **Shares**: edit `UNIVERSE` in `forecaster/config.py` (ticker, name, sector ETF).
+- **Currency pairs**: edit `FX_PAIRS`, and `CURRENCY_NEWS_QUERIES` for a new currency's news search.
 - **Horizons**: edit `HORIZONS` (in trading days).
 - **Model settings**: `XGB_CLASSIFIER_PARAMS`, `XGB_QUANTILE_PARAMS`, `RETRAIN_EVERY`, `SIGNAL_THRESHOLD`.
 
 ## Ideas for later
 
 - Pool all shares into one model (more data per fit) and rank shares against each other
-- News sentiment
+- News sentiment for shares
 - UK shares (Companies House data, LSE prices)
