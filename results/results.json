@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-18 02:01 UTC",
- "data_up_to": "2026-12-16",
+ "generated": "2026-12-18 09:22 UTC",
+ "data_up_to": "2026-12-17",
  "settings": {
-  "macro": false,
-  "fundamentals": false,
+  "macro": true,
+  "fundamentals": true,
   "backtest": true,
-  "retrain_every": 63
+  "retrain_every": 126
  },
  "disclaimer": "These are statistical estimates from historical data, not predictions or financial advice. Past relationships may not hold in future and the actual outcome can fall outside any range shown.",
  "results": [
@@ -13,17 +13,17 @@
    "ticker": "AAPL",
    "name": "Apple",
    "sector": "Technology",
-   "as_of": "2026-12-16",
-   "last_close": 326.57,
+   "as_of": "2026-12-17",
+   "last_close": 328.73,
    "trend": "Sideways / mixed",
    "trend_score": 3,
-   "ret_1m": -0.0743,
-   "ret_3m": -0.0302,
-   "ret_1y": 0.1955,
+   "ret_1m": -0.0659,
+   "ret_3m": -0.0213,
+   "ret_1y": 0.2013,
    "risk": "Medium",
-   "volatility": 0.2185,
+   "volatility": 0.2184,
    "max_drawdown_1y": -0.1271,
-   "beta": 0.6,
+   "beta": 0.58,
    "prices_1y": [
     [
      "2025-12-05",
@@ -243,94 +243,97 @@
     ],
     [
      "2026-12-18",
-     326.57
+     328.73
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5732,
-     "prob_raw": 0.6004,
-     "base_rate": 0.572,
-     "skill_weight": 0.043,
+     "prob_up": 0.5736,
+     "prob_raw": 0.5975,
+     "base_rate": 0.5718,
+     "skill_weight": 0.0688,
      "skill": "No reliable skill shown",
-     "q_low": -0.0448,
-     "q_mid": 0.0068,
-     "q_high": 0.0566,
-     "auc": 0.5036,
-     "coverage": 0.8376,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.2474,
+     "q_low": -0.0434,
+     "q_mid": 0.0056,
+     "q_high": 0.0545,
+     "auc": 0.5032,
+     "coverage": 0.8389,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.2175,
      "buy_hold_cagr": 0.2467,
      "top_factors": [
       {
-       "factor": "S&P 500 return, last month",
+       "factor": "Change in VIX over the last month",
        "direction": "up",
-       "effect": 0.08
-      },
-      {
-       "factor": "Volume trend (20-day vs 60-day)",
-       "direction": "down",
-       "effect": -0.075
-      },
-      {
-       "factor": "Return over the last month",
-       "direction": "up",
-       "effect": 0.071
+       "effect": 0.126
       },
       {
        "factor": "High-yield bonds, last month (credit appetite)",
        "direction": "down",
+       "effect": -0.08
+      },
+      {
+       "factor": "Volume trend (20-day vs 60-day)",
+       "direction": "down",
        "effect": -0.067
       },
       {
-       "factor": "Change in VIX over the last month",
-       "direction": "down",
-       "effect": -0.054
+       "factor": "Return over the last month",
+       "direction": "up",
+       "effect": 0.064
+      },
+      {
+       "factor": "Beta to the S&P 500 (6 months)",
+       "direction": "up",
+       "effect": 0.055
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6409,
-     "prob_raw": 0.6778,
-     "base_rate": 0.6262,
-     "skill_weight": 0.2852,
+     "prob_up": 0.6404,
+     "prob_raw": 0.6763,
+     "base_rate": 0.6261,
+     "skill_weight": 0.2856,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0737,
+     "q_low": -0.0728,
      "q_mid": 0.0217,
-     "q_high": 0.1199,
-     "auc": 0.5229,
-     "coverage": 0.8063,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.2157,
+     "q_high": 0.1198,
+     "auc": 0.5313,
+     "coverage": 0.8076,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.2075,
      "buy_hold_cagr": 0.2467,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "up",
-       "effect": 0.193
+       "effect": 0.191
       },
       {
        "factor": "S&P 500 vs its 200-day average",
        "direction": "down",
-       "effect": -0.164
+       "effect": -0.155
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "up",
-       "effect": 0.141
+       "effect": 0.128
+      },
+      {
+       "factor": "Volume trend (20-day vs 60-day)",
+       "direction": "down",
+       "effect": -0.125
       },
       {
        "factor": "High-yield bonds, last month (credit appetite)",
        "direction": "down",
-       "effect": -0.126
-      },
-      {
-       "factor": "Change in 10-year yield, last month",
-       "direction": "up",
-       "effect": 0.076
+       "effect": -0.123
       }
      ]
     }
@@ -340,17 +343,17 @@
    "ticker": "MSFT",
    "name": "Microsoft",
    "sector": "Technology",
-   "as_of": "2026-12-16",
-   "last_close": 422.29,
+   "as_of": "2026-12-17",
+   "last_close": 439.2,
    "trend": "Downtrend",
    "trend_score": 1,
-   "ret_1m": -0.1832,
-   "ret_3m": -0.15,
-   "ret_1y": -0.1033,
+   "ret_1m": -0.1308,
+   "ret_3m": -0.1088,
+   "ret_1y": -0.0704,
    "risk": "Medium",
-   "volatility": 0.3194,
+   "volatility": 0.3304,
    "max_drawdown_1y": -0.2738,
-   "beta": 0.96,
+   "beta": 0.98,
    "prices_1y": [
     [
      "2025-12-05",
@@ -570,68 +573,71 @@
     ],
     [
      "2026-12-18",
-     422.29
+     439.2
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5705,
-     "prob_raw": 0.5825,
-     "base_rate": 0.5661,
-     "skill_weight": 0.2679,
+     "prob_up": 0.5598,
+     "prob_raw": 0.5492,
+     "base_rate": 0.566,
+     "skill_weight": 0.3704,
      "skill": "Weak evidence of skill",
-     "q_low": -0.046,
-     "q_mid": 0.0048,
-     "q_high": 0.0517,
-     "auc": 0.5216,
-     "coverage": 0.7991,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.1063,
+     "q_low": -0.0457,
+     "q_mid": 0.0043,
+     "q_high": 0.0491,
+     "auc": 0.5314,
+     "coverage": 0.7989,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1199,
      "buy_hold_cagr": 0.2061,
      "top_factors": [
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.142
-      },
-      {
-       "factor": "Return over the last month",
-       "direction": "up",
-       "effect": 0.078
+       "effect": -0.143
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "down",
-       "effect": -0.076
+       "effect": -0.097
+      },
+      {
+       "factor": "Return over the last day",
+       "direction": "down",
+       "effect": -0.092
+      },
+      {
+       "factor": "Return over the last month",
+       "direction": "up",
+       "effect": 0.066
       },
       {
        "factor": "Return over the last week",
        "direction": "up",
-       "effect": 0.053
-      },
-      {
-       "factor": "Return over the last 6 months",
-       "direction": "up",
-       "effect": 0.05
+       "effect": 0.051
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5862,
-     "prob_raw": 0.4871,
-     "base_rate": 0.6087,
-     "skill_weight": 0.1853,
-     "skill": "No reliable skill shown",
-     "q_low": -0.0732,
-     "q_mid": 0.0148,
-     "q_high": 0.1031,
-     "auc": 0.522,
-     "coverage": 0.7743,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.1526,
+     "prob_up": 0.5786,
+     "prob_raw": 0.4981,
+     "base_rate": 0.6086,
+     "skill_weight": 0.2718,
+     "skill": "Weak evidence of skill",
+     "q_low": -0.0731,
+     "q_mid": 0.0153,
+     "q_high": 0.0995,
+     "auc": 0.5354,
+     "coverage": 0.7746,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.1388,
      "buy_hold_cagr": 0.2061,
      "top_factors": [
       {
@@ -640,24 +646,24 @@
        "effect": -0.331
       },
       {
-       "factor": "Distance above the 52-week low",
-       "direction": "down",
-       "effect": -0.096
-      },
-      {
        "factor": "Price vs 200-day average",
        "direction": "down",
-       "effect": -0.083
+       "effect": -0.101
+      },
+      {
+       "factor": "Return over the last 6 months",
+       "direction": "up",
+       "effect": 0.08
+      },
+      {
+       "factor": "Distance above the 52-week low",
+       "direction": "down",
+       "effect": -0.075
       },
       {
        "factor": "Return over the last year",
        "direction": "up",
-       "effect": 0.069
-      },
-      {
-       "factor": "50-day vs 200-day average (golden/death cross)",
-       "direction": "down",
-       "effect": -0.069
+       "effect": 0.068
       }
      ]
     }
@@ -667,17 +673,17 @@
    "ticker": "NVDA",
    "name": "NVIDIA",
    "sector": "Technology",
-   "as_of": "2026-12-16",
-   "last_close": 123.28,
+   "as_of": "2026-12-17",
+   "last_close": 137.77,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.2092,
-   "ret_3m": -0.4371,
-   "ret_1y": -0.2979,
+   "ret_1m": -0.1124,
+   "ret_3m": -0.3792,
+   "ret_1y": -0.2217,
    "risk": "High",
-   "volatility": 0.7995,
+   "volatility": 0.8372,
    "max_drawdown_1y": -0.5009,
-   "beta": 2.47,
+   "beta": 2.52,
    "prices_1y": [
     [
      "2025-12-05",
@@ -897,94 +903,97 @@
     ],
     [
      "2026-12-18",
-     123.28
+     137.77
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5458,
-     "prob_raw": 0.4631,
-     "base_rate": 0.5583,
-     "skill_weight": 0.1311,
+     "prob_up": 0.5366,
+     "prob_raw": 0.423,
+     "base_rate": 0.5584,
+     "skill_weight": 0.1612,
      "skill": "No reliable skill shown",
-     "q_low": -0.0944,
-     "q_mid": -0.0018,
-     "q_high": 0.0878,
-     "auc": 0.5083,
-     "coverage": 0.8038,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.156,
+     "q_low": -0.0949,
+     "q_mid": 0.0014,
+     "q_high": 0.0824,
+     "auc": 0.5099,
+     "coverage": 0.8043,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1911,
      "buy_hold_cagr": 0.447,
      "top_factors": [
       {
        "factor": "Return vs its sector, last month",
        "direction": "down",
-       "effect": -0.126
+       "effect": -0.131
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.103
+       "effect": -0.099
       },
       {
-       "factor": "S&P 500 vs its 200-day average",
+       "factor": "MACD histogram (momentum change)",
+       "direction": "down",
+       "effect": -0.067
+      },
+      {
+       "factor": "Change in VIX over the last month",
        "direction": "up",
-       "effect": 0.062
+       "effect": 0.067
       },
       {
-       "factor": "Beta to the S&P 500 (6 months)",
+       "factor": "Average true range (% of price)",
        "direction": "down",
-       "effect": -0.058
-      },
-      {
-       "factor": "Return vs its sector, last 3 months",
-       "direction": "down",
-       "effect": -0.051
+       "effect": -0.065
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5172,
-     "prob_raw": 0.3463,
-     "base_rate": 0.5999,
-     "skill_weight": 0.3263,
+     "prob_up": 0.515,
+     "prob_raw": 0.334,
+     "base_rate": 0.5997,
+     "skill_weight": 0.319,
      "skill": "Weak evidence of skill",
-     "q_low": -0.1763,
-     "q_mid": -0.0034,
-     "q_high": 0.1916,
-     "auc": 0.5447,
-     "coverage": 0.7943,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.3283,
+     "q_low": -0.178,
+     "q_mid": 0.0073,
+     "q_high": 0.1786,
+     "auc": 0.554,
+     "coverage": 0.8003,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.3024,
      "buy_hold_cagr": 0.447,
      "top_factors": [
       {
+       "factor": "Beta to the S&P 500 (6 months)",
+       "direction": "down",
+       "effect": -0.288
+      },
+      {
        "factor": "Return vs its sector, last month",
        "direction": "down",
-       "effect": -0.269
+       "effect": -0.274
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.248
-      },
-      {
-       "factor": "Beta to the S&P 500 (6 months)",
-       "direction": "down",
-       "effect": -0.243
+       "effect": -0.262
       },
       {
        "factor": "Short vs long-term volatility",
        "direction": "down",
-       "effect": -0.146
+       "effect": -0.158
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "down",
-       "effect": -0.096
+       "effect": -0.104
       }
      ]
     }
@@ -994,15 +1003,15 @@
    "ticker": "ORCL",
    "name": "Oracle",
    "sector": "Technology",
-   "as_of": "2026-12-16",
-   "last_close": 112.42,
-   "trend": "Strong downtrend",
-   "trend_score": 0,
-   "ret_1m": -0.056,
-   "ret_3m": -0.2507,
-   "ret_1y": -0.3839,
+   "as_of": "2026-12-17",
+   "last_close": 120.01,
+   "trend": "Downtrend",
+   "trend_score": 1,
+   "ret_1m": 0.0436,
+   "ret_3m": -0.184,
+   "ret_1y": -0.3553,
    "risk": "High",
-   "volatility": 0.7295,
+   "volatility": 0.7411,
    "max_drawdown_1y": -0.6152,
    "beta": 2.23,
    "prices_1y": [
@@ -1224,94 +1233,97 @@
     ],
     [
      "2026-12-18",
-     112.42
+     120.01
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5114,
-     "prob_raw": 0.495,
-     "base_rate": 0.5355,
-     "skill_weight": 0.5958,
+     "prob_up": 0.5246,
+     "prob_raw": 0.5171,
+     "base_rate": 0.5356,
+     "skill_weight": 0.5948,
      "skill": "Some evidence of skill",
-     "q_low": -0.0787,
-     "q_mid": -0.0028,
-     "q_high": 0.0769,
-     "auc": 0.5536,
-     "coverage": 0.7764,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.1255,
+     "q_low": -0.0783,
+     "q_mid": -0.0033,
+     "q_high": 0.0747,
+     "auc": 0.5533,
+     "coverage": 0.7767,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1202,
      "buy_hold_cagr": 0.0974,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.157
+       "effect": -0.148
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.104
-      },
-      {
-       "factor": "Slope of the 50-day average",
-       "direction": "up",
-       "effect": 0.064
+       "effect": -0.095
       },
       {
        "factor": "Average true range (% of price)",
        "direction": "down",
-       "effect": -0.063
+       "effect": -0.077
+      },
+      {
+       "factor": "Slope of the 50-day average",
+       "direction": "up",
+       "effect": 0.05
       },
       {
        "factor": "High-yield bonds, last month (credit appetite)",
        "direction": "down",
-       "effect": -0.061
+       "effect": -0.049
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5462,
-     "prob_raw": 0.5174,
-     "base_rate": 0.5736,
-     "skill_weight": 0.4875,
+     "prob_up": 0.5501,
+     "prob_raw": 0.5229,
+     "base_rate": 0.5737,
+     "skill_weight": 0.4631,
      "skill": "Weak evidence of skill",
-     "q_low": -0.1441,
-     "q_mid": 0.0104,
-     "q_high": 0.1744,
-     "auc": 0.5575,
-     "coverage": 0.7503,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0819,
+     "q_low": -0.1424,
+     "q_mid": 0.01,
+     "q_high": 0.1657,
+     "auc": 0.5509,
+     "coverage": 0.7536,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0912,
      "buy_hold_cagr": 0.0974,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.278
+       "effect": -0.273
       },
       {
        "factor": "High-yield bonds, last month (credit appetite)",
        "direction": "down",
-       "effect": -0.168
+       "effect": -0.15
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "up",
-       "effect": 0.139
+       "effect": 0.133
       },
       {
-       "factor": "Price vs 50-day average",
+       "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.084
+       "effect": 0.121
       },
       {
-       "factor": "Volatility, last 3 months (annualised)",
-       "direction": "down",
-       "effect": -0.073
+       "factor": "S&P 500 volatility, last month",
+       "direction": "up",
+       "effect": 0.068
       }
      ]
     }
@@ -1321,15 +1333,15 @@
    "ticker": "CSCO",
    "name": "Cisco Systems",
    "sector": "Technology",
-   "as_of": "2026-12-16",
-   "last_close": 120.15,
+   "as_of": "2026-12-17",
+   "last_close": 125.22,
    "trend": "Strong uptrend",
    "trend_score": 5,
-   "ret_1m": 0.2712,
-   "ret_3m": 0.0941,
-   "ret_1y": 0.5639,
+   "ret_1m": 0.3166,
+   "ret_3m": 0.1479,
+   "ret_1y": 0.6446,
    "risk": "High",
-   "volatility": 0.4539,
+   "volatility": 0.461,
    "max_drawdown_1y": -0.2974,
    "beta": 1.28,
    "prices_1y": [
@@ -1551,94 +1563,97 @@
     ],
     [
      "2026-12-18",
-     120.15
+     125.22
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5579,
-     "prob_raw": 0.6291,
-     "base_rate": 0.5579,
+     "prob_up": 0.558,
+     "prob_raw": 0.5891,
+     "base_rate": 0.558,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0437,
-     "q_mid": 0.0078,
-     "q_high": 0.0505,
-     "auc": 0.4966,
-     "coverage": 0.818,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0492,
+     "q_mid": 0.0061,
+     "q_high": 0.05,
+     "auc": 0.5029,
+     "coverage": 0.8193,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0639,
      "buy_hold_cagr": 0.1526,
      "top_factors": [
       {
        "factor": "MACD histogram (momentum change)",
        "direction": "up",
-       "effect": 0.161
+       "effect": 0.162
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.105
+       "effect": 0.122
+      },
+      {
+       "factor": "Return over the last 3 months",
+       "direction": "down",
+       "effect": -0.102
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "up",
-       "effect": 0.102
-      },
-      {
-       "factor": "10-year yield minus 3-month bill yield",
-       "direction": "up",
-       "effect": 0.063
+       "effect": 0.096
       },
       {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.062
+       "effect": -0.057
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5782,
-     "prob_raw": 0.5326,
-     "base_rate": 0.5782,
+     "prob_up": 0.5783,
+     "prob_raw": 0.523,
+     "base_rate": 0.5783,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0867,
-     "q_mid": 0.0147,
-     "q_high": 0.1007,
-     "auc": 0.4871,
-     "coverage": 0.7918,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0957,
+     "q_low": -0.0811,
+     "q_mid": 0.0121,
+     "q_high": 0.101,
+     "auc": 0.4837,
+     "coverage": 0.7924,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0907,
      "buy_hold_cagr": 0.1526,
      "top_factors": [
       {
-       "factor": "Return over the last year",
-       "direction": "down",
-       "effect": -0.154
-      },
-      {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.152
+       "effect": -0.189
+      },
+      {
+       "factor": "Return over the last year",
+       "direction": "down",
+       "effect": -0.148
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.118
+       "effect": 0.114
       },
       {
-       "factor": "VIX volatility index level",
+       "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.104
+       "effect": 0.093
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.097
+       "effect": -0.083
       }
      ]
     }
@@ -1648,17 +1663,17 @@
    "ticker": "INTC",
    "name": "Intel",
    "sector": "Technology",
-   "as_of": "2026-12-16",
-   "last_close": 53.65,
+   "as_of": "2026-12-17",
+   "last_close": 58.59,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0328,
-   "ret_3m": -0.5069,
-   "ret_1y": 0.4303,
+   "ret_1m": 0.062,
+   "ret_3m": -0.4605,
+   "ret_1y": 0.5704,
    "risk": "High",
-   "volatility": 1.024,
+   "volatility": 1.0451,
    "max_drawdown_1y": -0.6362,
-   "beta": 3.16,
+   "beta": 3.15,
    "prices_1y": [
     [
      "2025-12-05",
@@ -1878,79 +1893,82 @@
     ],
     [
      "2026-12-18",
-     53.65
+     58.59
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5207,
-     "prob_raw": 0.4438,
-     "base_rate": 0.529,
-     "skill_weight": 0.0969,
+     "prob_up": 0.5187,
+     "prob_raw": 0.435,
+     "base_rate": 0.5291,
+     "skill_weight": 0.1102,
      "skill": "No reliable skill shown",
-     "q_low": -0.085,
+     "q_low": -0.0871,
      "q_mid": -0.0066,
-     "q_high": 0.0907,
-     "auc": 0.5058,
-     "coverage": 0.7488,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0032,
+     "q_high": 0.0941,
+     "auc": 0.506,
+     "coverage": 0.7476,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0039,
      "buy_hold_cagr": 0.0875,
      "top_factors": [
       {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.11
+       "effect": -0.116
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "down",
-       "effect": -0.093
-      },
-      {
-       "factor": "10-year Treasury yield",
-       "direction": "down",
-       "effect": -0.085
+       "effect": -0.088
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "up",
-       "effect": 0.084
+       "effect": 0.087
+      },
+      {
+       "factor": "10-year Treasury yield",
+       "direction": "down",
+       "effect": -0.084
       },
       {
        "factor": "Return over the last 6 months",
        "direction": "down",
-       "effect": -0.077
+       "effect": -0.071
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5628,
-     "prob_raw": 0.431,
-     "base_rate": 0.5628,
+     "prob_up": 0.5629,
+     "prob_raw": 0.3981,
+     "base_rate": 0.5629,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.1875,
-     "q_mid": -0.007,
-     "q_high": 0.1421,
-     "auc": 0.4619,
-     "coverage": 0.7218,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0903,
+     "q_low": -0.1854,
+     "q_mid": -0.0096,
+     "q_high": 0.1526,
+     "auc": 0.4589,
+     "coverage": 0.7271,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0839,
      "buy_hold_cagr": 0.0875,
      "top_factors": [
       {
        "factor": "Return vs its sector, last 3 months",
        "direction": "down",
-       "effect": -0.268
+       "effect": -0.242
       },
       {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.213
+       "effect": -0.226
       },
       {
        "factor": "Return over the last 6 months",
@@ -1958,14 +1976,14 @@
        "effect": -0.099
       },
       {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.096
-      },
-      {
        "factor": "US dollar index, last month",
        "direction": "down",
-       "effect": -0.085
+       "effect": -0.092
+      },
+      {
+       "factor": "10-year Treasury yield",
+       "direction": "down",
+       "effect": -0.064
       }
      ]
     }
@@ -1975,17 +1993,17 @@
    "ticker": "GOOGL",
    "name": "Alphabet",
    "sector": "Communication Services",
-   "as_of": "2026-12-16",
-   "last_close": 266.0,
+   "as_of": "2026-12-17",
+   "last_close": 279.92,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0617,
-   "ret_3m": -0.2336,
-   "ret_1y": -0.1346,
+   "ret_1m": -0.0002,
+   "ret_3m": -0.1986,
+   "ret_1y": -0.0844,
    "risk": "High",
-   "volatility": 0.427,
+   "volatility": 0.4359,
    "max_drawdown_1y": -0.3465,
-   "beta": 1.24,
+   "beta": 1.26,
    "prices_1y": [
     [
      "2025-12-05",
@@ -2205,94 +2223,97 @@
     ],
     [
      "2026-12-18",
-     266.0
+     279.92
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5577,
-     "prob_raw": 0.5446,
-     "base_rate": 0.5577,
+     "prob_up": 0.5578,
+     "prob_raw": 0.5387,
+     "base_rate": 0.5578,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0617,
-     "q_mid": 0.0052,
-     "q_high": 0.0726,
-     "auc": 0.4955,
-     "coverage": 0.7943,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0544,
+     "q_low": -0.06,
+     "q_mid": 0.0042,
+     "q_high": 0.0591,
+     "auc": 0.5013,
+     "coverage": 0.7949,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1212,
      "buy_hold_cagr": 0.1978,
      "top_factors": [
-      {
-       "factor": "10-year Treasury yield",
-       "direction": "down",
-       "effect": -0.112
-      },
       {
        "factor": "Return over the last year",
        "direction": "up",
        "effect": 0.109
       },
       {
-       "factor": "Volatility, last 3 months (annualised)",
+       "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.073
+       "effect": -0.102
       },
       {
        "factor": "Volatility, last month (annualised)",
        "direction": "down",
-       "effect": -0.063
+       "effect": -0.057
+      },
+      {
+       "factor": "Volatility, last 3 months (annualised)",
+       "direction": "down",
+       "effect": -0.051
       },
       {
        "factor": "MACD histogram (momentum change)",
        "direction": "up",
-       "effect": 0.052
+       "effect": 0.046
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5976,
-     "prob_raw": 0.5154,
-     "base_rate": 0.5976,
+     "prob_up": 0.5974,
+     "prob_raw": 0.5279,
+     "base_rate": 0.5974,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.1109,
-     "q_mid": 0.0206,
-     "q_high": 0.1272,
-     "auc": 0.4947,
-     "coverage": 0.7898,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.1611,
+     "q_low": -0.1,
+     "q_mid": 0.0194,
+     "q_high": 0.1219,
+     "auc": 0.4982,
+     "coverage": 0.7921,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.1621,
      "buy_hold_cagr": 0.1978,
      "top_factors": [
       {
-       "factor": "Return over the last year",
-       "direction": "up",
-       "effect": 0.266
-      },
-      {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.26
+       "effect": -0.269
       },
       {
-       "factor": "US dollar index, last month",
-       "direction": "down",
-       "effect": -0.101
+       "factor": "Return over the last year",
+       "direction": "up",
+       "effect": 0.258
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.088
+       "effect": -0.102
       },
       {
        "factor": "Volatility, last month (annualised)",
        "direction": "down",
-       "effect": -0.083
+       "effect": -0.082
+      },
+      {
+       "factor": "US dollar index, last month",
+       "direction": "down",
+       "effect": -0.081
       }
      ]
     }
@@ -2302,15 +2323,15 @@
    "ticker": "META",
    "name": "Meta Platforms",
    "sector": "Communication Services",
-   "as_of": "2026-12-16",
-   "last_close": 677.91,
-   "trend": "Sideways / mixed",
-   "trend_score": 3,
-   "ret_1m": 0.083,
-   "ret_3m": -0.0049,
-   "ret_1y": 0.0504,
+   "as_of": "2026-12-17",
+   "last_close": 703.8,
+   "trend": "Uptrend",
+   "trend_score": 4,
+   "ret_1m": 0.1381,
+   "ret_3m": 0.0588,
+   "ret_1y": 0.0746,
    "risk": "High",
-   "volatility": 0.4467,
+   "volatility": 0.4531,
    "max_drawdown_1y": -0.2873,
    "beta": 1.34,
    "prices_1y": [
@@ -2532,94 +2553,97 @@
     ],
     [
      "2026-12-18",
-     677.91
+     703.8
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5646,
-     "prob_raw": 0.6001,
-     "base_rate": 0.5646,
+     "prob_up": 0.5648,
+     "prob_raw": 0.5969,
+     "base_rate": 0.5648,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0523,
-     "q_mid": 0.0071,
-     "q_high": 0.0709,
-     "auc": 0.4994,
-     "coverage": 0.7569,
-     "backtest_days": 2661,
-     "strategy_cagr": 0.1691,
+     "q_low": -0.0508,
+     "q_mid": 0.0063,
+     "q_high": 0.0684,
+     "auc": 0.4995,
+     "coverage": 0.7573,
+     "backtest_days": 2662,
+     "strategy_cagr": 0.1761,
      "buy_hold_cagr": 0.1795,
      "top_factors": [
       {
        "factor": "MACD histogram (momentum change)",
        "direction": "down",
-       "effect": -0.099
+       "effect": -0.095
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.079
+       "effect": 0.07
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "up",
-       "effect": 0.075
+       "effect": 0.068
       },
       {
        "factor": "S&P 500 return, last month",
        "direction": "up",
-       "effect": 0.069
+       "effect": 0.066
       },
       {
-       "factor": "Price vs 200-day average",
-       "direction": "up",
-       "effect": 0.066
+       "factor": "Gold, last month",
+       "direction": "down",
+       "effect": -0.051
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6225,
-     "prob_raw": 0.6002,
-     "base_rate": 0.6225,
+     "prob_up": 0.6226,
+     "prob_raw": 0.5702,
+     "base_rate": 0.6226,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.1102,
-     "q_mid": 0.0309,
-     "q_high": 0.1241,
-     "auc": 0.4555,
-     "coverage": 0.6924,
-     "backtest_days": 2646,
+     "q_low": -0.1103,
+     "q_mid": 0.0265,
+     "q_high": 0.1235,
+     "auc": 0.4659,
+     "coverage": 0.6955,
+     "backtest_days": 2647,
      "strategy_cagr": 0.1752,
      "buy_hold_cagr": 0.1753,
      "top_factors": [
       {
        "factor": "Return vs its sector, last month",
        "direction": "down",
-       "effect": -0.162
+       "effect": -0.182
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.155
+       "effect": -0.18
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "up",
-       "effect": 0.139
+       "effect": 0.146
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "down",
-       "effect": -0.111
+       "effect": -0.112
       },
       {
        "factor": "Price vs 200-day average",
        "direction": "up",
-       "effect": 0.096
+       "effect": 0.091
       }
      ]
     }
@@ -2629,15 +2653,15 @@
    "ticker": "NFLX",
    "name": "Netflix",
    "sector": "Communication Services",
-   "as_of": "2026-12-16",
-   "last_close": 59.6,
+   "as_of": "2026-12-17",
+   "last_close": 60.48,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0189,
-   "ret_3m": -0.2086,
-   "ret_1y": -0.3644,
+   "ret_1m": 0.0134,
+   "ret_3m": -0.1575,
+   "ret_1y": -0.3605,
    "risk": "Medium",
-   "volatility": 0.3245,
+   "volatility": 0.3261,
    "max_drawdown_1y": -0.4737,
    "beta": 0.41,
    "prices_1y": [
@@ -2859,94 +2883,97 @@
     ],
     [
      "2026-12-18",
-     59.6
+     60.48
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5298,
-     "prob_raw": 0.4464,
-     "base_rate": 0.5394,
-     "skill_weight": 0.1032,
+     "prob_up": 0.5395,
+     "prob_raw": 0.4642,
+     "base_rate": 0.5395,
+     "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0745,
-     "q_mid": 0.0019,
-     "q_high": 0.0791,
-     "auc": 0.5055,
-     "coverage": 0.8307,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0082,
+     "q_mid": 0.0021,
+     "q_high": 0.078,
+     "auc": 0.4992,
+     "coverage": 0.833,
+     "backtest_days": 4017,
+     "strategy_cagr": -0.0139,
      "buy_hold_cagr": 0.2152,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.103
-      },
-      {
-       "factor": "Return over the last 6 months",
-       "direction": "down",
-       "effect": -0.086
+       "effect": -0.095
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.075
+       "effect": -0.084
       },
       {
-       "factor": "S&P 500 return, last month",
-       "direction": "up",
-       "effect": 0.057
+       "factor": "Return over the last 6 months",
+       "direction": "down",
+       "effect": -0.082
+      },
+      {
+       "factor": "Return vs its sector, last month",
+       "direction": "down",
+       "effect": -0.052
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "down",
-       "effect": -0.057
+       "effect": -0.047
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.594,
-     "prob_raw": 0.376,
-     "base_rate": 0.594,
+     "prob_up": 0.5941,
+     "prob_raw": 0.3323,
+     "base_rate": 0.5941,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.1244,
-     "q_mid": -0.003,
-     "q_high": 0.1851,
-     "auc": 0.4548,
-     "coverage": 0.8083,
-     "backtest_days": 4001,
+     "q_low": -0.1249,
+     "q_mid": -0.0103,
+     "q_high": 0.175,
+     "auc": 0.4576,
+     "coverage": 0.8108,
+     "backtest_days": 4002,
      "strategy_cagr": 0.1885,
      "buy_hold_cagr": 0.2152,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.268
+       "effect": -0.28
       },
       {
        "factor": "Return over the last 6 months",
        "direction": "down",
-       "effect": -0.205
-      },
-      {
-       "factor": "S&P 500 return, last month",
-       "direction": "up",
-       "effect": 0.18
+       "effect": -0.204
       },
       {
        "factor": "Return vs its sector, last 3 months",
        "direction": "down",
-       "effect": -0.169
+       "effect": -0.189
       },
       {
        "factor": "Price vs 200-day average",
        "direction": "down",
-       "effect": -0.133
+       "effect": -0.152
+      },
+      {
+       "factor": "Return vs its sector, last month",
+       "direction": "down",
+       "effect": -0.102
       }
      ]
     }
@@ -2956,17 +2983,17 @@
    "ticker": "DIS",
    "name": "Walt Disney",
    "sector": "Communication Services",
-   "as_of": "2026-12-16",
-   "last_close": 126.24,
+   "as_of": "2026-12-17",
+   "last_close": 126.37,
    "trend": "Strong uptrend",
    "trend_score": 5,
-   "ret_1m": 0.0718,
-   "ret_3m": 0.2076,
-   "ret_1y": 0.1602,
+   "ret_1m": 0.089,
+   "ret_3m": 0.2404,
+   "ret_1y": 0.1497,
    "risk": "Medium",
-   "volatility": 0.2341,
+   "volatility": 0.2337,
    "max_drawdown_1y": -0.2025,
-   "beta": 0.51,
+   "beta": 0.5,
    "prices_1y": [
     [
      "2025-12-05",
@@ -3186,94 +3213,97 @@
     ],
     [
      "2026-12-18",
-     126.24
+     126.37
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5304,
-     "prob_raw": 0.5123,
-     "base_rate": 0.5336,
-     "skill_weight": 0.1494,
+     "prob_up": 0.5172,
+     "prob_raw": 0.4758,
+     "base_rate": 0.5335,
+     "skill_weight": 0.282,
      "skill": "No reliable skill shown",
-     "q_low": -0.0457,
-     "q_mid": 0.0029,
-     "q_high": 0.0434,
-     "auc": 0.5032,
-     "coverage": 0.8098,
-     "backtest_days": 4016,
-     "strategy_cagr": -0.019,
+     "q_low": -0.0439,
+     "q_mid": 0.0023,
+     "q_high": 0.0409,
+     "auc": 0.5126,
+     "coverage": 0.8128,
+     "backtest_days": 4017,
+     "strategy_cagr": -0.0201,
      "buy_hold_cagr": 0.0906,
      "top_factors": [
       {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.157
-      },
-      {
-       "factor": "Change in 10-year yield, last month",
-       "direction": "up",
-       "effect": 0.086
+       "effect": -0.156
       },
       {
        "factor": "US dollar index, last month",
        "direction": "down",
-       "effect": -0.039
+       "effect": -0.038
       },
       {
-       "factor": "S&P 500 volatility, last month",
-       "direction": "up",
-       "effect": 0.035
+       "factor": "Return vs its sector, last month",
+       "direction": "down",
+       "effect": -0.035
       },
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
-       "effect": -0.034
+       "effect": -0.035
+      },
+      {
+       "factor": "Average true range (% of price)",
+       "direction": "down",
+       "effect": -0.028
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5474,
-     "prob_raw": 0.4886,
-     "base_rate": 0.5622,
-     "skill_weight": 0.2011,
+     "prob_up": 0.5758,
+     "prob_raw": 0.6043,
+     "base_rate": 0.5623,
+     "skill_weight": 0.3217,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0785,
-     "q_mid": 0.0052,
-     "q_high": 0.098,
-     "auc": 0.5224,
-     "coverage": 0.7741,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0203,
+     "q_low": -0.0782,
+     "q_mid": 0.0061,
+     "q_high": 0.0975,
+     "auc": 0.5332,
+     "coverage": 0.7804,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0423,
      "buy_hold_cagr": 0.0906,
      "top_factors": [
       {
+       "factor": "VIX volatility index level",
+       "direction": "up",
+       "effect": 0.108
+      },
+      {
        "factor": "Short vs long-term volatility",
-       "direction": "down",
-       "effect": -0.179
-      },
-      {
-       "factor": "Return vs S&P 500, last month",
-       "direction": "down",
-       "effect": -0.171
-      },
-      {
-       "factor": "Return vs its sector, last month",
-       "direction": "down",
-       "effect": -0.137
+       "direction": "up",
+       "effect": 0.106
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.092
+       "effect": -0.101
       },
       {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.088
+       "factor": "Return vs its sector, last month",
+       "direction": "down",
+       "effect": -0.083
+      },
+      {
+       "factor": "Return over the last 6 months",
+       "direction": "down",
+       "effect": -0.075
       }
      ]
     }
@@ -3283,15 +3313,15 @@
    "ticker": "AMZN",
    "name": "Amazon",
    "sector": "Consumer Discretionary",
-   "as_of": "2026-12-16",
-   "last_close": 250.29,
-   "trend": "Sideways / mixed",
-   "trend_score": 3,
-   "ret_1m": -0.0289,
-   "ret_3m": -0.0036,
-   "ret_1y": 0.1247,
+   "as_of": "2026-12-17",
+   "last_close": 259.43,
+   "trend": "Strong uptrend",
+   "trend_score": 5,
+   "ret_1m": 0.006,
+   "ret_3m": 0.0225,
+   "ret_1y": 0.1657,
    "risk": "High",
-   "volatility": 0.3546,
+   "volatility": 0.3591,
    "max_drawdown_1y": -0.1964,
    "beta": 1.23,
    "prices_1y": [
@@ -3513,94 +3543,97 @@
     ],
     [
      "2026-12-18",
-     250.29
+     259.43
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5498,
-     "prob_raw": 0.5495,
-     "base_rate": 0.5499,
-     "skill_weight": 0.2225,
+     "prob_up": 0.5547,
+     "prob_raw": 0.5723,
+     "base_rate": 0.55,
+     "skill_weight": 0.2094,
      "skill": "No reliable skill shown",
-     "q_low": -0.0581,
-     "q_mid": 0.0053,
-     "q_high": 0.0583,
-     "auc": 0.5127,
-     "coverage": 0.8292,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.099,
+     "q_low": -0.0556,
+     "q_mid": 0.0054,
+     "q_high": 0.0576,
+     "auc": 0.5121,
+     "coverage": 0.8302,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1172,
      "buy_hold_cagr": 0.2298,
      "top_factors": [
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "up",
-       "effect": 0.122
+       "effect": 0.133
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "down",
-       "effect": -0.049
-      },
-      {
-       "factor": "Average true range (% of price)",
-       "direction": "down",
-       "effect": -0.041
-      },
-      {
-       "factor": "S&P 500 return, last month",
-       "direction": "up",
-       "effect": 0.041
+       "effect": -0.056
       },
       {
        "factor": "S&P 500 vs its 200-day average",
        "direction": "up",
-       "effect": 0.04
+       "effect": 0.045
+      },
+      {
+       "factor": "Average true range (% of price)",
+       "direction": "down",
+       "effect": -0.036
+      },
+      {
+       "factor": "Beta to the S&P 500 (6 months)",
+       "direction": "up",
+       "effect": 0.03
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6192,
-     "prob_raw": 0.7053,
-     "base_rate": 0.6192,
+     "prob_up": 0.6191,
+     "prob_raw": 0.6946,
+     "base_rate": 0.6191,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0941,
-     "q_mid": 0.027,
-     "q_high": 0.1296,
-     "auc": 0.4642,
-     "coverage": 0.8163,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.2237,
+     "q_low": -0.0937,
+     "q_mid": 0.0265,
+     "q_high": 0.1217,
+     "auc": 0.4684,
+     "coverage": 0.8208,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.2236,
      "buy_hold_cagr": 0.2298,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "up",
-       "effect": 0.162
+       "effect": 0.172
       },
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "up",
-       "effect": 0.138
+       "effect": 0.13
       },
       {
        "factor": "S&P 500 vs its 200-day average",
        "direction": "up",
-       "effect": 0.09
+       "effect": 0.102
       },
       {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.085
+       "effect": -0.087
       },
       {
-       "factor": "Return vs S&P 500, last 3 months",
-       "direction": "down",
-       "effect": -0.079
+       "factor": "Average true range (% of price)",
+       "direction": "up",
+       "effect": 0.052
       }
      ]
     }
@@ -3610,17 +3643,17 @@
    "ticker": "TSLA",
    "name": "Tesla",
    "sector": "Consumer Discretionary",
-   "as_of": "2026-12-16",
-   "last_close": 363.56,
+   "as_of": "2026-12-17",
+   "last_close": 376.03,
    "trend": "Sideways / mixed",
    "trend_score": 2,
-   "ret_1m": -0.0426,
-   "ret_3m": -0.0072,
-   "ret_1y": -0.2351,
+   "ret_1m": -0.0107,
+   "ret_3m": 0.0323,
+   "ret_1y": -0.2324,
    "risk": "High",
-   "volatility": 0.5689,
-   "max_drawdown_1y": -0.391,
-   "beta": 2.02,
+   "volatility": 0.5732,
+   "max_drawdown_1y": -0.3896,
+   "beta": 1.98,
    "prices_1y": [
     [
      "2025-12-05",
@@ -3840,94 +3873,97 @@
     ],
     [
      "2026-12-18",
-     363.56
+     376.03
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5309,
-     "prob_raw": 0.5118,
-     "base_rate": 0.5368,
-     "skill_weight": 0.2339,
+     "prob_up": 0.5264,
+     "prob_raw": 0.4865,
+     "base_rate": 0.5369,
+     "skill_weight": 0.2082,
      "skill": "No reliable skill shown",
-     "q_low": -0.0937,
-     "q_mid": 0.0028,
-     "q_high": 0.0934,
-     "auc": 0.5149,
-     "coverage": 0.7734,
-     "backtest_days": 3138,
-     "strategy_cagr": 0.1084,
+     "q_low": -0.093,
+     "q_mid": 0.0011,
+     "q_high": 0.0935,
+     "auc": 0.5139,
+     "coverage": 0.7735,
+     "backtest_days": 3139,
+     "strategy_cagr": 0.0447,
      "buy_hold_cagr": 0.29,
      "top_factors": [
       {
        "factor": "Return over the last year",
        "direction": "up",
-       "effect": 0.177
-      },
-      {
-       "factor": "Slope of the 50-day average",
-       "direction": "down",
-       "effect": -0.078
+       "effect": 0.188
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.071
+       "effect": -0.087
+      },
+      {
+       "factor": "Slope of the 50-day average",
+       "direction": "down",
+       "effect": -0.077
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.066
+       "effect": -0.069
       },
       {
        "factor": "S&P 500 vs its 200-day average",
        "direction": "down",
-       "effect": -0.047
+       "effect": -0.04
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5561,
-     "prob_raw": 0.5689,
-     "base_rate": 0.5559,
-     "skill_weight": 0.0154,
+     "prob_up": 0.5542,
+     "prob_raw": 0.4846,
+     "base_rate": 0.5558,
+     "skill_weight": 0.0216,
      "skill": "No reliable skill shown",
-     "q_low": -0.149,
-     "q_mid": 0.0287,
-     "q_high": 0.2499,
-     "auc": 0.4861,
-     "coverage": 0.7272,
-     "backtest_days": 3123,
-     "strategy_cagr": 0.1434,
+     "q_low": -0.1483,
+     "q_mid": 0.007,
+     "q_high": 0.2497,
+     "auc": 0.4945,
+     "coverage": 0.7279,
+     "backtest_days": 3124,
+     "strategy_cagr": 0.1724,
      "buy_hold_cagr": 0.29,
      "top_factors": [
       {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.401
+       "effect": 0.209
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.196
+       "effect": -0.197
       },
       {
        "factor": "Volatility, last month (annualised)",
        "direction": "up",
-       "effect": 0.119
+       "effect": 0.128
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "down",
-       "effect": -0.115
+       "effect": -0.114
       },
       {
-       "factor": "S&P 500 vs its 200-day average",
+       "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.073
+       "effect": -0.093
       }
      ]
     }
@@ -3937,17 +3973,17 @@
    "ticker": "HD",
    "name": "Home Depot",
    "sector": "Consumer Discretionary",
-   "as_of": "2026-12-16",
-   "last_close": 328.54,
+   "as_of": "2026-12-17",
+   "last_close": 330.11,
    "trend": "Uptrend",
    "trend_score": 4,
-   "ret_1m": -0.0484,
-   "ret_3m": 0.0932,
-   "ret_1y": -0.0535,
+   "ret_1m": -0.0198,
+   "ret_3m": 0.1077,
+   "ret_1y": -0.0374,
    "risk": "Medium",
-   "volatility": 0.2961,
+   "volatility": 0.2895,
    "max_drawdown_1y": -0.2654,
-   "beta": 0.57,
+   "beta": 0.55,
    "prices_1y": [
     [
      "2025-12-05",
@@ -4167,41 +4203,39 @@
     ],
     [
      "2026-12-18",
-     328.54
+     330.11
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5609,
-     "prob_raw": 0.5378,
-     "base_rate": 0.5642,
-     "skill_weight": 0.1248,
+     "prob_up": 0.5548,
+     "prob_raw": 0.4899,
+     "base_rate": 0.5641,
+     "skill_weight": 0.1251,
      "skill": "No reliable skill shown",
-     "q_low": -0.0438,
-     "q_mid": 0.0024,
-     "q_high": 0.0441,
-     "auc": 0.5179,
-     "coverage": 0.8182,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.1782,
+     "q_low": -0.0437,
+     "q_mid": 0.0013,
+     "q_high": 0.0432,
+     "auc": 0.5172,
+     "coverage": 0.8193,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1758,
      "buy_hold_cagr": 0.1782,
      "top_factors": [
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.244
+       "effect": -0.247
       },
       {
-       "factor": "Return vs S&P 500, last month",
-       "direction": "up",
-       "effect": 0.072
-      },
-      {
-       "factor": "Change in 10-year yield, last month",
-       "direction": "up",
-       "effect": 0.064
+       "factor": "Beta to the S&P 500 (6 months)",
+       "direction": "down",
+       "effect": -0.051
       },
       {
        "factor": "Return vs S&P 500, last 3 months",
@@ -4209,52 +4243,57 @@
        "effect": -0.051
       },
       {
-       "factor": "Beta to the S&P 500 (6 months)",
+       "factor": "Change in 10-year yield, last month",
+       "direction": "up",
+       "effect": 0.05
+      },
+      {
+       "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.046
+       "effect": -0.034
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5506,
-     "prob_raw": 0.4601,
-     "base_rate": 0.6138,
-     "skill_weight": 0.4109,
+     "prob_up": 0.529,
+     "prob_raw": 0.3916,
+     "base_rate": 0.6136,
+     "skill_weight": 0.3811,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0796,
-     "q_mid": 0.0055,
-     "q_high": 0.096,
-     "auc": 0.5442,
-     "coverage": 0.7808,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.159,
+     "q_low": -0.081,
+     "q_mid": 0.0047,
+     "q_high": 0.0889,
+     "auc": 0.5452,
+     "coverage": 0.7829,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.1626,
      "buy_hold_cagr": 0.1782,
      "top_factors": [
       {
        "factor": "Return over the last year",
        "direction": "down",
-       "effect": -0.374
+       "effect": -0.386
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.185
-      },
-      {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.14
+       "effect": -0.175
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.113
+       "effect": -0.108
+      },
+      {
+       "factor": "Beta to the S&P 500 (6 months)",
+       "direction": "down",
+       "effect": -0.108
       },
       {
        "factor": "Distance below the 52-week high",
        "direction": "down",
-       "effect": -0.102
+       "effect": -0.107
       }
      ]
     }
@@ -4264,17 +4303,17 @@
    "ticker": "JPM",
    "name": "JPMorgan Chase",
    "sector": "Financials",
-   "as_of": "2026-12-16",
-   "last_close": 292.01,
+   "as_of": "2026-12-17",
+   "last_close": 300.9,
    "trend": "Downtrend",
    "trend_score": 1,
-   "ret_1m": -0.1366,
-   "ret_3m": -0.1599,
-   "ret_1y": -0.07,
+   "ret_1m": -0.0881,
+   "ret_3m": -0.1352,
+   "ret_1y": -0.0281,
    "risk": "Medium",
-   "volatility": 0.2309,
+   "volatility": 0.24,
    "max_drawdown_1y": -0.2008,
-   "beta": 0.76,
+   "beta": 0.77,
    "prices_1y": [
     [
      "2025-12-05",
@@ -4494,94 +4533,97 @@
     ],
     [
      "2026-12-18",
-     292.01
+     300.9
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5611,
-     "prob_raw": 0.6184,
-     "base_rate": 0.5611,
+     "prob_up": 0.5609,
+     "prob_raw": 0.5792,
+     "base_rate": 0.5609,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0477,
-     "q_mid": 0.0043,
-     "q_high": 0.051,
-     "auc": 0.4796,
-     "coverage": 0.8523,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0194,
+     "q_mid": 0.004,
+     "q_high": 0.0499,
+     "auc": 0.4882,
+     "coverage": 0.8554,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0549,
      "buy_hold_cagr": 0.1612,
      "top_factors": [
       {
-       "factor": "Position within Bollinger bands",
-       "direction": "up",
-       "effect": 0.065
-      },
-      {
        "factor": "RSI (14-day momentum oscillator)",
        "direction": "up",
-       "effect": 0.063
-      },
-      {
-       "factor": "S&P 500 return, last month",
-       "direction": "up",
-       "effect": 0.051
-      },
-      {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.05
+       "effect": 0.048
       },
       {
        "factor": "Return vs S&P 500, last 3 months",
        "direction": "down",
        "effect": -0.034
+      },
+      {
+       "factor": "Distance below the 52-week high",
+       "direction": "up",
+       "effect": 0.03
+      },
+      {
+       "factor": "Slope of the 50-day average",
+       "direction": "up",
+       "effect": 0.029
+      },
+      {
+       "factor": "Gold, last month",
+       "direction": "up",
+       "effect": 0.029
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5955,
-     "prob_raw": 0.672,
-     "base_rate": 0.5955,
-     "skill_weight": 0.0005,
+     "prob_up": 0.5953,
+     "prob_raw": 0.6329,
+     "base_rate": 0.5953,
+     "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.072,
-     "q_mid": 0.019,
-     "q_high": 0.105,
-     "auc": 0.4916,
-     "coverage": 0.834,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.1524,
+     "q_low": -0.0737,
+     "q_mid": 0.0186,
+     "q_high": 0.1049,
+     "auc": 0.4999,
+     "coverage": 0.8358,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.141,
      "buy_hold_cagr": 0.1612,
      "top_factors": [
       {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.191
+       "effect": 0.177
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.101
+       "effect": 0.098
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.085
+       "effect": -0.089
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "down",
-       "effect": -0.075
+       "effect": -0.085
       },
       {
-       "factor": "Return vs S&P 500, last month",
-       "direction": "up",
-       "effect": 0.067
+       "factor": "S&P 500 vs its 200-day average",
+       "direction": "down",
+       "effect": -0.085
       }
      ]
     }
@@ -4591,17 +4633,17 @@
    "ticker": "BAC",
    "name": "Bank of America",
    "sector": "Financials",
-   "as_of": "2026-12-16",
-   "last_close": 44.78,
+   "as_of": "2026-12-17",
+   "last_close": 46.11,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0998,
-   "ret_3m": -0.2251,
-   "ret_1y": -0.1721,
+   "ret_1m": -0.061,
+   "ret_3m": -0.1959,
+   "ret_1y": -0.1394,
    "risk": "Medium",
-   "volatility": 0.228,
+   "volatility": 0.2377,
    "max_drawdown_1y": -0.3097,
-   "beta": 0.74,
+   "beta": 0.75,
    "prices_1y": [
     [
      "2025-12-05",
@@ -4821,94 +4863,97 @@
     ],
     [
      "2026-12-18",
-     44.78
+     46.11
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5269,
-     "prob_raw": 0.5242,
-     "base_rate": 0.5269,
+     "prob_up": 0.527,
+     "prob_raw": 0.4899,
+     "base_rate": 0.527,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0617,
-     "q_mid": 0.0012,
-     "q_high": 0.0524,
-     "auc": 0.4848,
-     "coverage": 0.87,
-     "backtest_days": 4016,
+     "q_low": -0.0615,
+     "q_mid": 0.0009,
+     "q_high": 0.0514,
+     "auc": 0.4944,
+     "coverage": 0.872,
+     "backtest_days": 4017,
      "strategy_cagr": 0.0,
      "buy_hold_cagr": 0.0994,
      "top_factors": [
       {
-       "factor": "S&P 500 return, last month",
+       "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.117
+       "effect": 0.087
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "up",
-       "effect": 0.079
-      },
-      {
-       "factor": "Return over the last year",
-       "direction": "down",
-       "effect": -0.073
-      },
-      {
-       "factor": "10-year yield minus 3-month bill yield",
-       "direction": "up",
-       "effect": 0.072
+       "effect": 0.086
       },
       {
        "factor": "Distance below the 52-week high",
        "direction": "down",
-       "effect": -0.07
+       "effect": -0.085
+      },
+      {
+       "factor": "Return over the last year",
+       "direction": "down",
+       "effect": -0.076
+      },
+      {
+       "factor": "Volatility, last month (annualised)",
+       "direction": "down",
+       "effect": -0.069
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5441,
-     "prob_raw": 0.4258,
-     "base_rate": 0.5502,
-     "skill_weight": 0.0492,
+     "prob_up": 0.5501,
+     "prob_raw": 0.4477,
+     "base_rate": 0.5501,
+     "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.1173,
-     "q_mid": 0.0102,
-     "q_high": 0.1153,
-     "auc": 0.4984,
-     "coverage": 0.8505,
-     "backtest_days": 4001,
-     "strategy_cagr": -0.0101,
+     "q_low": -0.1175,
+     "q_mid": 0.0083,
+     "q_high": 0.1142,
+     "auc": 0.494,
+     "coverage": 0.8503,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0001,
      "buy_hold_cagr": 0.0994,
      "top_factors": [
       {
        "factor": "Distance below the 52-week high",
        "direction": "down",
-       "effect": -0.238
-      },
-      {
-       "factor": "Volatility, last 3 months (annualised)",
-       "direction": "down",
-       "effect": -0.195
+       "effect": -0.237
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.188
+       "effect": -0.183
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.143
+       "effect": 0.152
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.111
+       "effect": -0.116
+      },
+      {
+       "factor": "Distance above the 52-week low",
+       "direction": "down",
+       "effect": -0.094
       }
      ]
     }
@@ -4918,15 +4963,15 @@
    "ticker": "V",
    "name": "Visa",
    "sector": "Financials",
-   "as_of": "2026-12-16",
-   "last_close": 418.96,
+   "as_of": "2026-12-17",
+   "last_close": 423.64,
    "trend": "Strong uptrend",
    "trend_score": 5,
-   "ret_1m": -0.0176,
-   "ret_3m": 0.1346,
-   "ret_1y": 0.2173,
+   "ret_1m": 0.0165,
+   "ret_3m": 0.1524,
+   "ret_1y": 0.2372,
    "risk": "Medium",
-   "volatility": 0.2312,
+   "volatility": 0.2317,
    "max_drawdown_1y": -0.1718,
    "beta": 0.34,
    "prices_1y": [
@@ -5148,94 +5193,97 @@
     ],
     [
      "2026-12-18",
-     418.96
+     423.64
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5943,
-     "prob_raw": 0.6543,
-     "base_rate": 0.5834,
-     "skill_weight": 0.1545,
+     "prob_up": 0.587,
+     "prob_raw": 0.637,
+     "base_rate": 0.5832,
+     "skill_weight": 0.0707,
      "skill": "No reliable skill shown",
-     "q_low": -0.0393,
-     "q_mid": 0.0062,
-     "q_high": 0.0414,
-     "auc": 0.5134,
-     "coverage": 0.8297,
-     "backtest_days": 3712,
-     "strategy_cagr": 0.1953,
+     "q_low": -0.0371,
+     "q_mid": 0.0053,
+     "q_high": 0.0409,
+     "auc": 0.5088,
+     "coverage": 0.8325,
+     "backtest_days": 3713,
+     "strategy_cagr": 0.2057,
      "buy_hold_cagr": 0.2071,
      "top_factors": [
       {
        "factor": "Return over the last week",
        "direction": "up",
-       "effect": 0.158
+       "effect": 0.138
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "up",
-       "effect": 0.061
+       "effect": 0.05
       },
       {
        "factor": "Price vs 50-day average",
        "direction": "up",
-       "effect": 0.046
+       "effect": 0.048
       },
       {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.037
+       "factor": "Price vs 200-day average",
+       "direction": "down",
+       "effect": -0.045
       },
       {
-       "factor": "S&P 500 vs its 200-day average",
+       "factor": "Change in 10-year yield, last month",
        "direction": "up",
-       "effect": 0.036
+       "effect": 0.038
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6485,
-     "prob_raw": 0.6389,
-     "base_rate": 0.6485,
+     "prob_up": 0.6486,
+     "prob_raw": 0.5594,
+     "base_rate": 0.6486,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.043,
-     "q_mid": 0.0223,
-     "q_high": 0.0908,
-     "auc": 0.4905,
-     "coverage": 0.805,
-     "backtest_days": 3697,
+     "q_low": -0.0447,
+     "q_mid": 0.0215,
+     "q_high": 0.0869,
+     "auc": 0.4773,
+     "coverage": 0.8029,
+     "backtest_days": 3698,
      "strategy_cagr": 0.2065,
      "buy_hold_cagr": 0.2065,
      "top_factors": [
       {
        "factor": "Return over the last 6 months",
        "direction": "down",
-       "effect": -0.13
-      },
-      {
-       "factor": "S&P 500 return, last month",
-       "direction": "up",
-       "effect": 0.124
-      },
-      {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.074
+       "effect": -0.131
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.068
+       "effect": -0.096
       },
       {
-       "factor": "Return over the last month",
+       "factor": "Price vs 200-day average",
+       "direction": "down",
+       "effect": -0.063
+      },
+      {
+       "factor": "S&P 500 vs its 200-day average",
        "direction": "up",
-       "effect": 0.062
+       "effect": 0.058
+      },
+      {
+       "factor": "Slope of the 50-day average",
+       "direction": "down",
+       "effect": -0.057
       }
      ]
     }
@@ -5245,17 +5293,17 @@
    "ticker": "MA",
    "name": "Mastercard",
    "sector": "Financials",
-   "as_of": "2026-12-16",
-   "last_close": 642.64,
+   "as_of": "2026-12-17",
+   "last_close": 645.77,
    "trend": "Strong uptrend",
    "trend_score": 5,
-   "ret_1m": -0.0288,
-   "ret_3m": 0.1377,
-   "ret_1y": 0.1364,
+   "ret_1m": 0.0001,
+   "ret_3m": 0.1442,
+   "ret_1y": 0.1482,
    "risk": "Medium",
-   "volatility": 0.2343,
+   "volatility": 0.2341,
    "max_drawdown_1y": -0.1848,
-   "beta": 0.31,
+   "beta": 0.3,
    "prices_1y": [
     [
      "2025-12-05",
@@ -5267,7 +5315,7 @@
     ],
     [
      "2025-12-19",
-     568.58
+     568.57
     ],
     [
      "2025-12-26",
@@ -5475,94 +5523,97 @@
     ],
     [
      "2026-12-18",
-     642.64
+     645.77
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5549,
-     "prob_raw": 0.5194,
-     "base_rate": 0.5827,
-     "skill_weight": 0.4382,
+     "prob_up": 0.5701,
+     "prob_raw": 0.5567,
+     "base_rate": 0.5825,
+     "skill_weight": 0.4819,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0463,
-     "q_mid": 0.006,
-     "q_high": 0.0441,
-     "auc": 0.5291,
-     "coverage": 0.8613,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.1916,
+     "q_low": -0.0443,
+     "q_mid": 0.0058,
+     "q_high": 0.0439,
+     "auc": 0.5326,
+     "coverage": 0.8633,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1843,
      "buy_hold_cagr": 0.2425,
      "top_factors": [
       {
        "factor": "Return over the last week",
        "direction": "up",
-       "effect": 0.162
+       "effect": 0.154
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.133
+       "effect": -0.128
       },
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
-       "effect": -0.118
+       "effect": -0.119
       },
       {
        "factor": "Return over the last 3 months",
        "direction": "down",
-       "effect": -0.095
+       "effect": -0.107
       },
       {
-       "factor": "High-yield bonds, last month (credit appetite)",
-       "direction": "down",
-       "effect": -0.051
+       "factor": "Change in VIX over the last month",
+       "direction": "up",
+       "effect": 0.074
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6369,
-     "prob_raw": 0.5264,
-     "base_rate": 0.6369,
-     "skill_weight": 0.0,
+     "prob_up": 0.6351,
+     "prob_raw": 0.5153,
+     "base_rate": 0.637,
+     "skill_weight": 0.0154,
      "skill": "No reliable skill shown",
-     "q_low": -0.0638,
-     "q_mid": 0.0125,
-     "q_high": 0.0992,
-     "auc": 0.4884,
-     "coverage": 0.8373,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.2396,
+     "q_low": -0.0637,
+     "q_mid": 0.0129,
+     "q_high": 0.094,
+     "auc": 0.4922,
+     "coverage": 0.8356,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.2362,
      "buy_hold_cagr": 0.2425,
      "top_factors": [
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.313
+       "effect": -0.32
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.104
-      },
-      {
-       "factor": "Beta to the S&P 500 (6 months)",
-       "direction": "up",
-       "effect": 0.086
+       "effect": -0.102
       },
       {
        "factor": "Return over the last 3 months",
        "direction": "down",
-       "effect": -0.083
+       "effect": -0.1
+      },
+      {
+       "factor": "Beta to the S&P 500 (6 months)",
+       "direction": "up",
+       "effect": 0.078
       },
       {
        "factor": "Crude oil, last month",
        "direction": "down",
-       "effect": -0.058
+       "effect": -0.056
       }
      ]
     }
@@ -5572,16 +5623,16 @@
    "ticker": "JNJ",
    "name": "Johnson & Johnson",
    "sector": "Health Care",
-   "as_of": "2026-12-16",
-   "last_close": 253.5,
+   "as_of": "2026-12-17",
+   "last_close": 252.92,
    "trend": "Sideways / mixed",
    "trend_score": 2,
-   "ret_1m": -0.0983,
-   "ret_3m": -0.0572,
-   "ret_1y": 0.2087,
+   "ret_1m": -0.088,
+   "ret_3m": -0.0586,
+   "ret_1y": 0.234,
    "risk": "High",
    "volatility": 0.265,
-   "max_drawdown_1y": -0.1096,
+   "max_drawdown_1y": -0.1105,
    "beta": -0.02,
    "prices_1y": [
     [
@@ -5802,94 +5853,97 @@
     ],
     [
      "2026-12-18",
-     253.5
+     252.92
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.548,
-     "prob_raw": 0.5764,
-     "base_rate": 0.548,
+     "prob_up": 0.5479,
+     "prob_raw": 0.5688,
+     "base_rate": 0.5479,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.031,
-     "q_mid": 0.0053,
-     "q_high": 0.0384,
-     "auc": 0.499,
-     "coverage": 0.746,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.059,
+     "q_low": -0.0288,
+     "q_mid": 0.0029,
+     "q_high": 0.036,
+     "auc": 0.4973,
+     "coverage": 0.7446,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.057,
      "buy_hold_cagr": 0.1236,
      "top_factors": [
       {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.105
-      },
-      {
-       "factor": "RSI (14-day momentum oscillator)",
-       "direction": "up",
-       "effect": 0.087
+       "effect": 0.097
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "down",
-       "effect": -0.076
+       "effect": -0.091
       },
       {
-       "factor": "Change in 10-year yield, last month",
+       "factor": "RSI (14-day momentum oscillator)",
        "direction": "up",
-       "effect": 0.055
+       "effect": 0.091
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.052
+       "effect": 0.051
+      },
+      {
+       "factor": "Change in 10-year yield, last month",
+       "direction": "up",
+       "effect": 0.047
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5889,
-     "prob_raw": 0.6554,
-     "base_rate": 0.5889,
+     "prob_up": 0.5888,
+     "prob_raw": 0.6658,
+     "base_rate": 0.5888,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0418,
-     "q_mid": 0.0107,
-     "q_high": 0.0781,
-     "auc": 0.4932,
-     "coverage": 0.7316,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.1124,
+     "q_low": -0.0424,
+     "q_mid": 0.0114,
+     "q_high": 0.0799,
+     "auc": 0.496,
+     "coverage": 0.7244,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0999,
      "buy_hold_cagr": 0.1236,
      "top_factors": [
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.162
+       "effect": 0.173
       },
       {
        "factor": "Change in 10-year yield, last month",
        "direction": "up",
-       "effect": 0.109
+       "effect": 0.108
+      },
+      {
+       "factor": "Return over the last 6 months",
+       "direction": "up",
+       "effect": 0.084
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "up",
-       "effect": 0.103
+       "effect": 0.078
       },
       {
        "factor": "Return over the last year",
        "direction": "down",
-       "effect": -0.078
-      },
-      {
-       "factor": "Distance below the 52-week high",
-       "direction": "up",
-       "effect": 0.066
+       "effect": -0.077
       }
      ]
     }
@@ -5899,17 +5953,17 @@
    "ticker": "UNH",
    "name": "UnitedHealth",
    "sector": "Health Care",
-   "as_of": "2026-12-16",
-   "last_close": 338.88,
+   "as_of": "2026-12-17",
+   "last_close": 349.16,
    "trend": "Downtrend",
    "trend_score": 1,
-   "ret_1m": -0.1722,
-   "ret_3m": -0.091,
-   "ret_1y": 0.0197,
+   "ret_1m": -0.0982,
+   "ret_3m": -0.0676,
+   "ret_1y": 0.0723,
    "risk": "High",
-   "volatility": 0.3695,
+   "volatility": 0.3749,
    "max_drawdown_1y": -0.2673,
-   "beta": 0.31,
+   "beta": 0.34,
    "prices_1y": [
     [
      "2025-12-05",
@@ -6129,94 +6183,97 @@
     ],
     [
      "2026-12-18",
-     338.88
+     349.16
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5557,
-     "prob_raw": 0.564,
-     "base_rate": 0.5501,
-     "skill_weight": 0.404,
+     "prob_up": 0.558,
+     "prob_raw": 0.568,
+     "base_rate": 0.5502,
+     "skill_weight": 0.4345,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0537,
-     "q_mid": 0.0044,
-     "q_high": 0.0541,
-     "auc": 0.5316,
-     "coverage": 0.8364,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.129,
+     "q_low": -0.0482,
+     "q_mid": 0.0038,
+     "q_high": 0.0534,
+     "auc": 0.5355,
+     "coverage": 0.8372,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1197,
      "buy_hold_cagr": 0.1714,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.191
+       "effect": -0.167
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.125
-      },
-      {
-       "factor": "50-day vs 200-day average (golden/death cross)",
-       "direction": "up",
-       "effect": 0.062
-      },
-      {
-       "factor": "Slope of the 50-day average",
-       "direction": "up",
-       "effect": 0.061
+       "effect": -0.104
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.056
+       "effect": 0.062
+      },
+      {
+       "factor": "50-day vs 200-day average (golden/death cross)",
+       "direction": "up",
+       "effect": 0.058
+      },
+      {
+       "factor": "Slope of the 50-day average",
+       "direction": "up",
+       "effect": 0.05
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5969,
-     "prob_raw": 0.5693,
-     "base_rate": 0.6121,
-     "skill_weight": 0.3544,
+     "prob_up": 0.5579,
+     "prob_raw": 0.4914,
+     "base_rate": 0.6122,
+     "skill_weight": 0.449,
      "skill": "Weak evidence of skill",
-     "q_low": -0.1002,
-     "q_mid": 0.0143,
-     "q_high": 0.1152,
-     "auc": 0.5337,
-     "coverage": 0.841,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.1773,
+     "q_low": -0.098,
+     "q_mid": 0.0102,
+     "q_high": 0.1115,
+     "auc": 0.5477,
+     "coverage": 0.8418,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.1637,
      "buy_hold_cagr": 0.1714,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.324
+       "effect": -0.281
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.22
+       "effect": -0.207
       },
       {
        "factor": "S&P 500 vs its 200-day average",
        "direction": "down",
-       "effect": -0.198
+       "effect": -0.181
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "down",
-       "effect": -0.098
+       "effect": -0.086
       },
       {
-       "factor": "RSI (14-day momentum oscillator)",
+       "factor": "Price vs 50-day average",
        "direction": "up",
-       "effect": 0.093
+       "effect": 0.083
       }
      ]
     }
@@ -6226,17 +6283,17 @@
    "ticker": "PFE",
    "name": "Pfizer",
    "sector": "Health Care",
-   "as_of": "2026-12-16",
-   "last_close": 25.5,
-   "trend": "Sideways / mixed",
-   "trend_score": 2,
-   "ret_1m": -0.1164,
-   "ret_3m": -0.064,
-   "ret_1y": 0.0294,
+   "as_of": "2026-12-17",
+   "last_close": 26.01,
+   "trend": "Downtrend",
+   "trend_score": 1,
+   "ret_1m": -0.0864,
+   "ret_3m": -0.0459,
+   "ret_1y": 0.087,
    "risk": "Medium",
-   "volatility": 0.2493,
+   "volatility": 0.2522,
    "max_drawdown_1y": -0.1597,
-   "beta": 0.2,
+   "beta": 0.21,
    "prices_1y": [
     [
      "2025-12-05",
@@ -6456,25 +6513,28 @@
     ],
     [
      "2026-12-18",
-     25.5
+     26.01
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5231,
-     "prob_raw": 0.5564,
-     "base_rate": 0.5231,
+     "prob_up": 0.523,
+     "prob_raw": 0.551,
+     "base_rate": 0.523,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0399,
-     "q_mid": 0.0022,
-     "q_high": 0.041,
-     "auc": 0.491,
+     "q_low": -0.0402,
+     "q_mid": 0.0021,
+     "q_high": 0.0388,
+     "auc": 0.4936,
      "coverage": 0.7829,
-     "backtest_days": 4016,
-     "strategy_cagr": -0.0004,
+     "backtest_days": 4017,
+     "strategy_cagr": -0.0,
      "buy_hold_cagr": 0.0722,
      "top_factors": [
       {
@@ -6483,67 +6543,67 @@
        "effect": 0.053
       },
       {
-       "factor": "Change in 10-year yield, last month",
-       "direction": "up",
-       "effect": 0.05
-      },
-      {
        "factor": "S&P 500 vs its 200-day average",
        "direction": "down",
-       "effect": -0.044
+       "effect": -0.05
       },
       {
-       "factor": "10-year yield minus 3-month bill yield",
+       "factor": "Change in 10-year yield, last month",
        "direction": "up",
-       "effect": 0.039
+       "effect": 0.047
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.039
+       "effect": -0.046
+      },
+      {
+       "factor": "10-year yield minus 3-month bill yield",
+       "direction": "up",
+       "effect": 0.042
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5623,
-     "prob_raw": 0.6038,
-     "base_rate": 0.5456,
-     "skill_weight": 0.2869,
+     "prob_up": 0.554,
+     "prob_raw": 0.578,
+     "base_rate": 0.5455,
+     "skill_weight": 0.2625,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0642,
-     "q_mid": 0.0097,
-     "q_high": 0.0857,
-     "auc": 0.5423,
-     "coverage": 0.7531,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0623,
+     "q_low": -0.0645,
+     "q_mid": 0.0085,
+     "q_high": 0.0847,
+     "auc": 0.5446,
+     "coverage": 0.7499,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0645,
      "buy_hold_cagr": 0.0722,
      "top_factors": [
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
-       "effect": -0.141
+       "effect": -0.144
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "up",
-       "effect": 0.096
+       "effect": 0.097
       },
       {
        "factor": "Return vs S&P 500, last 3 months",
        "direction": "up",
-       "effect": 0.084
-      },
-      {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.065
+       "effect": 0.071
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.064
+       "effect": -0.063
+      },
+      {
+       "factor": "S&P 500 vs its 200-day average",
+       "direction": "down",
+       "effect": -0.06
       }
      ]
     }
@@ -6553,17 +6613,17 @@
    "ticker": "MRK",
    "name": "Merck",
    "sector": "Health Care",
-   "as_of": "2026-12-16",
-   "last_close": 134.27,
+   "as_of": "2026-12-17",
+   "last_close": 137.89,
    "trend": "Sideways / mixed",
    "trend_score": 2,
-   "ret_1m": -0.0646,
-   "ret_3m": -0.0817,
-   "ret_1y": 0.3756,
+   "ret_1m": -0.0321,
+   "ret_3m": -0.0552,
+   "ret_1y": 0.4413,
    "risk": "Medium",
-   "volatility": 0.295,
+   "volatility": 0.2985,
    "max_drawdown_1y": -0.1461,
-   "beta": 0.24,
+   "beta": 0.26,
    "prices_1y": [
     [
      "2025-12-05",
@@ -6783,94 +6843,97 @@
     ],
     [
      "2026-12-18",
-     134.27
+     137.89
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5346,
-     "prob_raw": 0.5626,
-     "base_rate": 0.5346,
+     "prob_up": 0.5345,
+     "prob_raw": 0.5862,
+     "base_rate": 0.5345,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0406,
-     "q_mid": 0.0036,
-     "q_high": 0.0444,
-     "auc": 0.4774,
-     "coverage": 0.8095,
-     "backtest_days": 4016,
-     "strategy_cagr": -0.0008,
+     "q_low": -0.0384,
+     "q_mid": 0.0032,
+     "q_high": 0.0436,
+     "auc": 0.4789,
+     "coverage": 0.8111,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0,
      "buy_hold_cagr": 0.1251,
      "top_factors": [
       {
-       "factor": "10-year Treasury yield",
-       "direction": "down",
-       "effect": -0.072
-      },
-      {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.068
+       "effect": 0.072
+      },
+      {
+       "factor": "10-year Treasury yield",
+       "direction": "down",
+       "effect": -0.066
+      },
+      {
+       "factor": "Change in VIX over the last month",
+       "direction": "up",
+       "effect": 0.057
+      },
+      {
+       "factor": "Change in 10-year yield, last month",
+       "direction": "up",
+       "effect": 0.052
       },
       {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.056
-      },
-      {
-       "factor": "Crude oil, last month",
-       "direction": "down",
-       "effect": -0.049
-      },
-      {
-       "factor": "Price vs 50-day average",
-       "direction": "up",
-       "effect": 0.046
+       "effect": 0.043
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.571,
-     "prob_raw": 0.5763,
-     "base_rate": 0.5702,
-     "skill_weight": 0.1246,
+     "prob_up": 0.5722,
+     "prob_raw": 0.5882,
+     "base_rate": 0.5703,
+     "skill_weight": 0.1082,
      "skill": "No reliable skill shown",
-     "q_low": -0.0606,
-     "q_mid": 0.0127,
-     "q_high": 0.0876,
-     "auc": 0.5014,
-     "coverage": 0.7741,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0622,
+     "q_low": -0.0604,
+     "q_mid": 0.0102,
+     "q_high": 0.092,
+     "auc": 0.5049,
+     "coverage": 0.7759,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0709,
      "buy_hold_cagr": 0.1251,
      "top_factors": [
       {
        "factor": "Return over the last year",
        "direction": "down",
-       "effect": -0.15
+       "effect": -0.189
+      },
+      {
+       "factor": "Change in VIX over the last month",
+       "direction": "up",
+       "effect": 0.112
       },
       {
        "factor": "Return vs its sector, last 3 months",
        "direction": "down",
-       "effect": -0.145
-      },
-      {
-       "factor": "Price vs 20-day average",
-       "direction": "up",
-       "effect": 0.091
-      },
-      {
-       "factor": "S&P 500 vs its 200-day average",
-       "direction": "down",
-       "effect": -0.08
+       "effect": -0.104
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "up",
-       "effect": 0.071
+       "effect": 0.069
+      },
+      {
+       "factor": "Beta to the S&P 500 (6 months)",
+       "direction": "up",
+       "effect": 0.058
       }
      ]
     }
@@ -6880,17 +6943,17 @@
    "ticker": "XOM",
    "name": "Exxon Mobil",
    "sector": "Energy",
-   "as_of": "2026-12-16",
-   "last_close": 146.9,
+   "as_of": "2026-12-17",
+   "last_close": 150.13,
    "trend": "Downtrend",
    "trend_score": 1,
-   "ret_1m": -0.1197,
-   "ret_3m": -0.0946,
-   "ret_1y": 0.2805,
+   "ret_1m": -0.1021,
+   "ret_3m": -0.0762,
+   "ret_1y": 0.3438,
    "risk": "Medium",
-   "volatility": 0.2722,
+   "volatility": 0.2741,
    "max_drawdown_1y": -0.212,
-   "beta": -0.45,
+   "beta": -0.4,
    "prices_1y": [
     [
      "2025-12-05",
@@ -7110,84 +7173,82 @@
     ],
     [
      "2026-12-18",
-     146.9
+     150.13
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5403,
-     "prob_raw": 0.6204,
-     "base_rate": 0.5403,
+     "prob_up": 0.5402,
+     "prob_raw": 0.6465,
+     "base_rate": 0.5402,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0429,
+     "q_low": -0.0394,
      "q_mid": 0.0075,
-     "q_high": 0.0433,
-     "auc": 0.4813,
-     "coverage": 0.7756,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0056,
+     "q_high": 0.0432,
+     "auc": 0.4861,
+     "coverage": 0.774,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0066,
      "buy_hold_cagr": 0.0852,
      "top_factors": [
       {
        "factor": "Price vs 50-day average",
        "direction": "up",
-       "effect": 0.163
+       "effect": 0.161
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "up",
-       "effect": 0.113
-      },
-      {
-       "factor": "Volatility, last month (annualised)",
-       "direction": "down",
-       "effect": -0.055
-      },
-      {
-       "factor": "Trading volume vs its usual level",
-       "direction": "down",
-       "effect": -0.052
+       "effect": 0.111
       },
       {
        "factor": "MACD histogram (momentum change)",
        "direction": "up",
        "effect": 0.044
+      },
+      {
+       "factor": "US dollar index, last month",
+       "direction": "down",
+       "effect": -0.041
+      },
+      {
+       "factor": "S&P 500 volatility, last month",
+       "direction": "up",
+       "effect": 0.033
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5623,
-     "prob_raw": 0.6974,
-     "base_rate": 0.5538,
-     "skill_weight": 0.0595,
+     "prob_up": 0.571,
+     "prob_raw": 0.6507,
+     "base_rate": 0.5537,
+     "skill_weight": 0.179,
      "skill": "No reliable skill shown",
-     "q_low": -0.0638,
-     "q_mid": 0.0143,
-     "q_high": 0.0991,
-     "auc": 0.4948,
-     "coverage": 0.7221,
-     "backtest_days": 4001,
-     "strategy_cagr": -0.0072,
+     "q_low": -0.0637,
+     "q_mid": 0.0125,
+     "q_high": 0.0997,
+     "auc": 0.5108,
+     "coverage": 0.7241,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0181,
      "buy_hold_cagr": 0.0852,
      "top_factors": [
       {
-       "factor": "Return over the last 3 months",
-       "direction": "up",
-       "effect": 0.237
-      },
-      {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.139
+       "effect": 0.156
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "up",
-       "effect": 0.114
+       "effect": 0.118
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
@@ -7197,7 +7258,12 @@
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.098
+       "effect": -0.102
+      },
+      {
+       "factor": "VIX volatility index level",
+       "direction": "up",
+       "effect": 0.079
       }
      ]
     }
@@ -7207,17 +7273,17 @@
    "ticker": "CVX",
    "name": "Chevron",
    "sector": "Energy",
-   "as_of": "2026-12-16",
-   "last_close": 192.81,
+   "as_of": "2026-12-17",
+   "last_close": 196.74,
    "trend": "Sideways / mixed",
    "trend_score": 2,
-   "ret_1m": -0.1047,
-   "ret_3m": -0.0811,
-   "ret_1y": 0.334,
+   "ret_1m": -0.0822,
+   "ret_3m": -0.0532,
+   "ret_1y": 0.3895,
    "risk": "Medium",
-   "volatility": 0.2573,
+   "volatility": 0.2588,
    "max_drawdown_1y": -0.2081,
-   "beta": -0.42,
+   "beta": -0.38,
    "prices_1y": [
     [
      "2025-12-05",
@@ -7437,94 +7503,97 @@
     ],
     [
      "2026-12-18",
-     192.81
+     196.74
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5514,
-     "prob_raw": 0.5639,
-     "base_rate": 0.5508,
-     "skill_weight": 0.0499,
+     "prob_up": 0.5528,
+     "prob_raw": 0.5721,
+     "base_rate": 0.5507,
+     "skill_weight": 0.0976,
      "skill": "No reliable skill shown",
-     "q_low": -0.0404,
-     "q_mid": 0.005,
-     "q_high": 0.0452,
-     "auc": 0.5015,
-     "coverage": 0.7931,
-     "backtest_days": 4016,
-     "strategy_cagr": -0.0143,
+     "q_low": -0.0406,
+     "q_mid": 0.0046,
+     "q_high": 0.0433,
+     "auc": 0.5058,
+     "coverage": 0.7951,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0082,
      "buy_hold_cagr": 0.0924,
      "top_factors": [
       {
-       "factor": "Distance above the 52-week low",
-       "direction": "down",
-       "effect": -0.075
-      },
-      {
        "factor": "Return over the last 3 months",
        "direction": "down",
-       "effect": -0.063
+       "effect": -0.062
       },
       {
        "factor": "VIX volatility index level",
        "direction": "up",
-       "effect": 0.046
-      },
-      {
-       "factor": "S&P 500 volatility, last month",
-       "direction": "up",
-       "effect": 0.039
+       "effect": 0.045
       },
       {
        "factor": "Price vs 50-day average",
        "direction": "up",
-       "effect": 0.034
+       "effect": 0.036
+      },
+      {
+       "factor": "Return over the last year",
+       "direction": "up",
+       "effect": 0.031
+      },
+      {
+       "factor": "50-day vs 200-day average (golden/death cross)",
+       "direction": "down",
+       "effect": -0.03
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5695,
-     "prob_raw": 0.5352,
-     "base_rate": 0.5702,
-     "skill_weight": 0.0197,
+     "prob_up": 0.568,
+     "prob_raw": 0.5356,
+     "base_rate": 0.5701,
+     "skill_weight": 0.0615,
      "skill": "No reliable skill shown",
-     "q_low": -0.072,
-     "q_mid": 0.0118,
-     "q_high": 0.0976,
-     "auc": 0.4948,
-     "coverage": 0.7621,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.069,
+     "q_low": -0.0656,
+     "q_mid": 0.0115,
+     "q_high": 0.097,
+     "auc": 0.5086,
+     "coverage": 0.7641,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0434,
      "buy_hold_cagr": 0.0924,
      "top_factors": [
       {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.102
+       "effect": -0.104
       },
       {
        "factor": "Volatility, last month (annualised)",
        "direction": "down",
-       "effect": -0.102
-      },
-      {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.086
+       "effect": -0.103
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.078
+       "effect": 0.089
+      },
+      {
+       "factor": "VIX volatility index level",
+       "direction": "up",
+       "effect": 0.087
       },
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "up",
-       "effect": 0.076
+       "effect": 0.077
       }
      ]
     }
@@ -7534,17 +7603,17 @@
    "ticker": "PG",
    "name": "Procter & Gamble",
    "sector": "Consumer Staples",
-   "as_of": "2026-12-16",
-   "last_close": 172.78,
+   "as_of": "2026-12-17",
+   "last_close": 171.9,
    "trend": "Strong uptrend",
    "trend_score": 5,
-   "ret_1m": -0.0014,
-   "ret_3m": 0.1787,
-   "ret_1y": 0.2251,
+   "ret_1m": 0.001,
+   "ret_3m": 0.182,
+   "ret_1y": 0.2182,
    "risk": "Medium",
-   "volatility": 0.207,
+   "volatility": 0.2069,
    "max_drawdown_1y": -0.1552,
-   "beta": -0.01,
+   "beta": -0.02,
    "prices_1y": [
     [
      "2025-12-05",
@@ -7764,94 +7833,97 @@
     ],
     [
      "2026-12-18",
-     172.78
+     171.9
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5556,
-     "prob_raw": 0.4835,
-     "base_rate": 0.5556,
+     "prob_up": 0.5555,
+     "prob_raw": 0.4648,
+     "base_rate": 0.5555,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0283,
+     "q_low": -0.0262,
      "q_mid": 0.0023,
-     "q_high": 0.0273,
-     "auc": 0.499,
+     "q_high": 0.0279,
+     "auc": 0.4961,
      "coverage": 0.7896,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0256,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0374,
      "buy_hold_cagr": 0.0946,
      "top_factors": [
       {
        "factor": "Short vs long-term volatility",
        "direction": "down",
-       "effect": -0.126
+       "effect": -0.134
       },
       {
        "factor": "Return vs S&P 500, last 3 months",
        "direction": "down",
-       "effect": -0.108
-      },
-      {
-       "factor": "Return vs its sector, last month",
-       "direction": "up",
-       "effect": 0.102
-      },
-      {
-       "factor": "10-year Treasury yield",
-       "direction": "down",
-       "effect": -0.082
+       "effect": -0.111
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "down",
-       "effect": -0.08
+       "effect": -0.095
+      },
+      {
+       "factor": "Return vs its sector, last month",
+       "direction": "up",
+       "effect": 0.092
+      },
+      {
+       "factor": "10-year Treasury yield",
+       "direction": "down",
+       "effect": -0.087
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5629,
-     "prob_raw": 0.402,
-     "base_rate": 0.5725,
-     "skill_weight": 0.0566,
+     "prob_up": 0.5683,
+     "prob_raw": 0.4103,
+     "base_rate": 0.5726,
+     "skill_weight": 0.0266,
      "skill": "No reliable skill shown",
-     "q_low": -0.0554,
-     "q_mid": -0.0004,
-     "q_high": 0.0546,
-     "auc": 0.5026,
-     "coverage": 0.7631,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0696,
+     "q_low": -0.0529,
+     "q_mid": 0.0011,
+     "q_high": 0.0551,
+     "auc": 0.5002,
+     "coverage": 0.7609,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0627,
      "buy_hold_cagr": 0.0946,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.179
+       "effect": -0.17
       },
       {
        "factor": "Short vs long-term volatility",
        "direction": "down",
-       "effect": -0.154
+       "effect": -0.153
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.142
-      },
-      {
-       "factor": "Return vs S&P 500, last 3 months",
-       "direction": "down",
-       "effect": -0.12
+       "effect": -0.133
       },
       {
        "factor": "Return over the last year",
        "direction": "down",
-       "effect": -0.113
+       "effect": -0.12
+      },
+      {
+       "factor": "Return vs S&P 500, last 3 months",
+       "direction": "down",
+       "effect": -0.108
       }
      ]
     }
@@ -7861,15 +7933,15 @@
    "ticker": "KO",
    "name": "Coca-Cola",
    "sector": "Consumer Staples",
-   "as_of": "2026-12-16",
-   "last_close": 93.14,
+   "as_of": "2026-12-17",
+   "last_close": 92.79,
    "trend": "Uptrend",
    "trend_score": 4,
-   "ret_1m": -0.0585,
-   "ret_3m": 0.0636,
-   "ret_1y": 0.3453,
+   "ret_1m": -0.0555,
+   "ret_3m": 0.0573,
+   "ret_1y": 0.3517,
    "risk": "Low",
-   "volatility": 0.1786,
+   "volatility": 0.1783,
    "max_drawdown_1y": -0.0787,
    "beta": -0.19,
    "prices_1y": [
@@ -8091,74 +8163,77 @@
     ],
     [
      "2026-12-18",
-     93.14
+     92.79
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5428,
-     "prob_raw": 0.5073,
-     "base_rate": 0.5516,
-     "skill_weight": 0.1997,
+     "prob_up": 0.5363,
+     "prob_raw": 0.4779,
+     "base_rate": 0.5515,
+     "skill_weight": 0.2063,
      "skill": "No reliable skill shown",
-     "q_low": -0.03,
-     "q_mid": 0.0021,
-     "q_high": 0.0323,
-     "auc": 0.5091,
-     "coverage": 0.8135,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0283,
+     "q_low": -0.0284,
+     "q_mid": 0.0024,
+     "q_high": 0.0315,
+     "auc": 0.5115,
+     "coverage": 0.8133,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0364,
      "buy_hold_cagr": 0.1007,
      "top_factors": [
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.121
-      },
-      {
-       "factor": "S&P 500 vs its 200-day average",
-       "direction": "down",
-       "effect": -0.098
-      },
-      {
-       "factor": "Return vs S&P 500, last 3 months",
-       "direction": "down",
-       "effect": -0.072
-      },
-      {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.066
+       "effect": -0.134
       },
       {
        "factor": "Return over the last year",
        "direction": "down",
+       "effect": -0.083
+      },
+      {
+       "factor": "S&P 500 vs its 200-day average",
+       "direction": "down",
        "effect": -0.065
+      },
+      {
+       "factor": "Return vs S&P 500, last 3 months",
+       "direction": "down",
+       "effect": -0.063
+      },
+      {
+       "factor": "Gold, last month",
+       "direction": "down",
+       "effect": -0.031
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5796,
-     "prob_raw": 0.5366,
-     "base_rate": 0.5925,
-     "skill_weight": 0.2306,
+     "prob_up": 0.56,
+     "prob_raw": 0.4997,
+     "base_rate": 0.5922,
+     "skill_weight": 0.348,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0492,
-     "q_mid": 0.0119,
-     "q_high": 0.0664,
-     "auc": 0.5246,
-     "coverage": 0.7896,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.052,
+     "q_low": -0.0514,
+     "q_mid": 0.0117,
+     "q_high": 0.066,
+     "auc": 0.542,
+     "coverage": 0.7919,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0718,
      "buy_hold_cagr": 0.1007,
      "top_factors": [
       {
        "factor": "Return over the last year",
        "direction": "down",
-       "effect": -0.306
+       "effect": -0.301
       },
       {
        "factor": "Price vs 20-day average",
@@ -8166,19 +8241,19 @@
        "effect": 0.103
       },
       {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.086
-      },
-      {
-       "factor": "S&P 500 volatility, last month",
-       "direction": "down",
-       "effect": -0.074
-      },
-      {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.071
+       "effect": 0.075
+      },
+      {
+       "factor": "Distance above the 52-week low",
+       "direction": "down",
+       "effect": -0.063
+      },
+      {
+       "factor": "S&P 500 vs its 200-day average",
+       "direction": "down",
+       "effect": -0.061
       }
      ]
     }
@@ -8188,17 +8263,17 @@
    "ticker": "PEP",
    "name": "PepsiCo",
    "sector": "Consumer Staples",
-   "as_of": "2026-12-16",
-   "last_close": 136.1,
+   "as_of": "2026-12-17",
+   "last_close": 136.47,
    "trend": "Sideways / mixed",
-   "trend_score": 2,
-   "ret_1m": -0.0606,
-   "ret_3m": 0.0292,
-   "ret_1y": -0.0626,
+   "trend_score": 3,
+   "ret_1m": -0.0288,
+   "ret_3m": 0.0631,
+   "ret_1y": -0.0548,
    "risk": "High",
-   "volatility": 0.2415,
+   "volatility": 0.2409,
    "max_drawdown_1y": -0.2522,
-   "beta": -0.15,
+   "beta": -0.14,
    "prices_1y": [
     [
      "2025-12-05",
@@ -8418,94 +8493,97 @@
     ],
     [
      "2026-12-18",
-     136.1
+     136.47
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5286,
-     "prob_raw": 0.5149,
-     "base_rate": 0.5405,
-     "skill_weight": 0.4665,
+     "prob_up": 0.5234,
+     "prob_raw": 0.5058,
+     "base_rate": 0.5406,
+     "skill_weight": 0.4936,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0299,
-     "q_mid": -0.0001,
-     "q_high": 0.0321,
-     "auc": 0.5345,
-     "coverage": 0.7883,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.062,
+     "q_low": -0.0293,
+     "q_mid": -0.0,
+     "q_high": 0.0314,
+     "auc": 0.5382,
+     "coverage": 0.7901,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0596,
      "buy_hold_cagr": 0.0796,
      "top_factors": [
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.168
+       "effect": -0.153
       },
       {
        "factor": "Change in 10-year yield, last month",
        "direction": "up",
-       "effect": 0.111
+       "effect": 0.109
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.109
-      },
-      {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.083
+       "effect": -0.08
       },
       {
        "factor": "Return over the last year",
        "direction": "up",
-       "effect": 0.073
+       "effect": 0.072
+      },
+      {
+       "factor": "Slope of the 50-day average",
+       "direction": "down",
+       "effect": -0.059
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5346,
-     "prob_raw": 0.4375,
-     "base_rate": 0.5942,
-     "skill_weight": 0.3805,
+     "prob_up": 0.5027,
+     "prob_raw": 0.3478,
+     "base_rate": 0.5941,
+     "skill_weight": 0.371,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0762,
-     "q_mid": -0.005,
-     "q_high": 0.0562,
-     "auc": 0.5386,
-     "coverage": 0.7611,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0695,
+     "q_low": -0.0647,
+     "q_mid": -0.0074,
+     "q_high": 0.055,
+     "auc": 0.5392,
+     "coverage": 0.7616,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0629,
      "buy_hold_cagr": 0.0796,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.595
+       "effect": -0.611
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.193
-      },
-      {
-       "factor": "Gold, last month",
-       "direction": "up",
-       "effect": 0.158
+       "effect": -0.174
       },
       {
        "factor": "Return over the last year",
        "direction": "up",
-       "effect": 0.124
+       "effect": 0.125
+      },
+      {
+       "factor": "Slope of the 50-day average",
+       "direction": "down",
+       "effect": -0.11
       },
       {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.115
+       "effect": 0.104
       }
      ]
     }
@@ -8515,15 +8593,15 @@
    "ticker": "WMT",
    "name": "Walmart",
    "sector": "Consumer Staples",
-   "as_of": "2026-12-16",
-   "last_close": 119.43,
+   "as_of": "2026-12-17",
+   "last_close": 120.12,
    "trend": "Uptrend",
    "trend_score": 4,
-   "ret_1m": -0.0681,
-   "ret_3m": 0.1206,
-   "ret_1y": 0.0312,
+   "ret_1m": -0.0562,
+   "ret_3m": 0.1277,
+   "ret_1y": 0.0494,
    "risk": "Medium",
-   "volatility": 0.2334,
+   "volatility": 0.2335,
    "max_drawdown_1y": -0.2334,
    "beta": 0.03,
    "prices_1y": [
@@ -8745,94 +8823,97 @@
     ],
     [
      "2026-12-18",
-     119.43
+     120.12
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5539,
-     "prob_raw": 0.6128,
-     "base_rate": 0.5539,
+     "prob_up": 0.5538,
+     "prob_raw": 0.5897,
+     "base_rate": 0.5538,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0283,
-     "q_mid": 0.0048,
-     "q_high": 0.0363,
-     "auc": 0.4939,
-     "coverage": 0.7674,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.0594,
+     "q_low": -0.029,
+     "q_mid": 0.0038,
+     "q_high": 0.0361,
+     "auc": 0.4929,
+     "coverage": 0.7662,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0477,
      "buy_hold_cagr": 0.1491,
      "top_factors": [
       {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.109
+       "effect": -0.112
       },
       {
        "factor": "Return vs S&P 500, last 3 months",
        "direction": "up",
-       "effect": 0.086
+       "effect": 0.084
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.06
-      },
-      {
-       "factor": "Change in 10-year yield, last month",
-       "direction": "up",
-       "effect": 0.056
+       "effect": 0.055
       },
       {
        "factor": "Average true range (% of price)",
        "direction": "down",
-       "effect": -0.053
+       "effect": -0.052
+      },
+      {
+       "factor": "Volatility, last 3 months (annualised)",
+       "direction": "up",
+       "effect": 0.051
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6053,
-     "prob_raw": 0.7264,
-     "base_rate": 0.6053,
+     "prob_up": 0.6052,
+     "prob_raw": 0.6441,
+     "base_rate": 0.6052,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0422,
-     "q_mid": 0.016,
-     "q_high": 0.0901,
-     "auc": 0.4921,
-     "coverage": 0.7281,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.1493,
+     "q_low": -0.0475,
+     "q_mid": 0.0126,
+     "q_high": 0.0867,
+     "auc": 0.492,
+     "coverage": 0.7244,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.15,
      "buy_hold_cagr": 0.1491,
      "top_factors": [
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.235
+       "effect": 0.178
+      },
+      {
+       "factor": "Return over the last 6 months",
+       "direction": "down",
+       "effect": -0.069
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.052
+       "effect": 0.051
       },
       {
-       "factor": "Price vs 200-day average",
-       "direction": "up",
-       "effect": 0.05
-      },
-      {
-       "factor": "S&P 500 return, last month",
-       "direction": "up",
-       "effect": 0.046
+       "factor": "Average true range (% of price)",
+       "direction": "down",
+       "effect": -0.05
       },
       {
        "factor": "Change in VIX over the last month",
        "direction": "down",
-       "effect": -0.045
+       "effect": -0.039
       }
      ]
     }
@@ -8842,17 +8923,17 @@
    "ticker": "COST",
    "name": "Costco",
    "sector": "Consumer Staples",
-   "as_of": "2026-12-16",
-   "last_close": 1013.51,
+   "as_of": "2026-12-17",
+   "last_close": 1019.7,
    "trend": "Uptrend",
    "trend_score": 4,
-   "ret_1m": -0.0644,
-   "ret_3m": 0.1673,
-   "ret_1y": 0.218,
+   "ret_1m": -0.0556,
+   "ret_3m": 0.1727,
+   "ret_1y": 0.2256,
    "risk": "Medium",
    "volatility": 0.2021,
    "max_drawdown_1y": -0.182,
-   "beta": -0.12,
+   "beta": -0.11,
    "prices_1y": [
     [
      "2025-12-05",
@@ -9072,94 +9153,97 @@
     ],
     [
      "2026-12-18",
-     1013.51
+     1019.7
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5624,
-     "prob_raw": 0.4928,
-     "base_rate": 0.5749,
-     "skill_weight": 0.1528,
+     "prob_up": 0.5599,
+     "prob_raw": 0.4788,
+     "base_rate": 0.5748,
+     "skill_weight": 0.1555,
      "skill": "No reliable skill shown",
-     "q_low": -0.0363,
-     "q_mid": 0.0043,
-     "q_high": 0.0371,
-     "auc": 0.5092,
-     "coverage": 0.7973,
-     "backtest_days": 4016,
-     "strategy_cagr": 0.1601,
+     "q_low": -0.0367,
+     "q_mid": 0.0018,
+     "q_high": 0.036,
+     "auc": 0.5131,
+     "coverage": 0.7979,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.1406,
      "buy_hold_cagr": 0.2072,
      "top_factors": [
       {
        "factor": "Return vs S&P 500, last 3 months",
        "direction": "down",
-       "effect": -0.124
+       "effect": -0.131
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.09
-      },
-      {
-       "factor": "Average true range (% of price)",
-       "direction": "down",
-       "effect": -0.064
+       "effect": -0.092
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.061
+       "effect": -0.066
+      },
+      {
+       "factor": "Average true range (% of price)",
+       "direction": "down",
+       "effect": -0.065
       },
       {
        "factor": "Return vs S&P 500, last month",
        "direction": "down",
-       "effect": -0.055
+       "effect": -0.06
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5558,
-     "prob_raw": 0.4552,
-     "base_rate": 0.6226,
-     "skill_weight": 0.3992,
+     "prob_up": 0.55,
+     "prob_raw": 0.4495,
+     "base_rate": 0.6225,
+     "skill_weight": 0.4192,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0738,
-     "q_mid": 0.0089,
-     "q_high": 0.0935,
-     "auc": 0.5315,
-     "coverage": 0.7468,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.1822,
+     "q_low": -0.0726,
+     "q_mid": 0.0025,
+     "q_high": 0.0905,
+     "auc": 0.5357,
+     "coverage": 0.7454,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.1927,
      "buy_hold_cagr": 0.2072,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.275
+       "effect": -0.269
       },
       {
        "factor": "Return vs S&P 500, last 3 months",
        "direction": "down",
-       "effect": -0.208
+       "effect": -0.202
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.168
-      },
-      {
-       "factor": "S&P 500 return, last month",
-       "direction": "up",
-       "effect": 0.123
+       "effect": -0.163
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.107
+       "effect": -0.105
+      },
+      {
+       "factor": "Volume trend (20-day vs 60-day)",
+       "direction": "down",
+       "effect": -0.084
       }
      ]
     }
@@ -9169,17 +9253,17 @@
    "ticker": "CAT",
    "name": "Caterpillar",
    "sector": "Industrials",
-   "as_of": "2026-12-16",
-   "last_close": 544.63,
+   "as_of": "2026-12-17",
+   "last_close": 569.64,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0453,
-   "ret_3m": -0.3164,
-   "ret_1y": -0.0687,
+   "ret_1m": -0.002,
+   "ret_3m": -0.2942,
+   "ret_1y": -0.0245,
    "risk": "High",
-   "volatility": 0.5077,
+   "volatility": 0.518,
    "max_drawdown_1y": -0.5186,
-   "beta": 1.79,
+   "beta": 1.78,
    "prices_1y": [
     [
      "2025-12-05",
@@ -9399,94 +9483,97 @@
     ],
     [
      "2026-12-18",
-     544.63
+     569.64
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5445,
-     "prob_raw": 0.5877,
-     "base_rate": 0.5434,
-     "skill_weight": 0.025,
+     "prob_up": 0.5436,
+     "prob_raw": 0.5752,
+     "base_rate": 0.5435,
+     "skill_weight": 0.0018,
      "skill": "No reliable skill shown",
-     "q_low": -0.0711,
-     "q_mid": 0.0049,
-     "q_high": 0.0821,
-     "auc": 0.4985,
-     "coverage": 0.8152,
-     "backtest_days": 4016,
-     "strategy_cagr": -0.0167,
+     "q_low": -0.0677,
+     "q_mid": 0.0048,
+     "q_high": 0.0739,
+     "auc": 0.5008,
+     "coverage": 0.8173,
+     "backtest_days": 4017,
+     "strategy_cagr": -0.0065,
      "buy_hold_cagr": 0.143,
      "top_factors": [
       {
-       "factor": "10-year yield minus 3-month bill yield",
-       "direction": "up",
-       "effect": 0.084
-      },
-      {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.083
-      },
-      {
        "factor": "Price vs 200-day average",
        "direction": "up",
-       "effect": 0.069
+       "effect": 0.071
       },
       {
-       "factor": "US dollar index, last month",
-       "direction": "down",
-       "effect": -0.055
+       "factor": "10-year yield minus 3-month bill yield",
+       "direction": "up",
+       "effect": 0.07
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "up",
-       "effect": 0.054
+       "effect": 0.065
+      },
+      {
+       "factor": "Distance below the 52-week high",
+       "direction": "up",
+       "effect": 0.047
+      },
+      {
+       "factor": "US dollar index, last month",
+       "direction": "down",
+       "effect": -0.041
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6036,
-     "prob_raw": 0.6979,
+     "prob_up": 0.5841,
+     "prob_raw": 0.6211,
      "base_rate": 0.5814,
-     "skill_weight": 0.1913,
+     "skill_weight": 0.068,
      "skill": "No reliable skill shown",
-     "q_low": -0.1322,
-     "q_mid": 0.0517,
-     "q_high": 0.1774,
-     "auc": 0.5082,
-     "coverage": 0.7708,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0883,
+     "q_low": -0.1318,
+     "q_mid": 0.0278,
+     "q_high": 0.1678,
+     "auc": 0.4943,
+     "coverage": 0.7746,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.1052,
      "buy_hold_cagr": 0.143,
      "top_factors": [
       {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.244
-      },
-      {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.193
+       "effect": 0.147
       },
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "up",
-       "effect": 0.1
+       "effect": 0.121
       },
       {
-       "factor": "Beta to the S&P 500 (6 months)",
+       "factor": "VIX volatility index level",
        "direction": "down",
-       "effect": -0.091
+       "effect": -0.11
       },
       {
        "factor": "US dollar index, last month",
        "direction": "down",
-       "effect": -0.088
+       "effect": -0.083
+      },
+      {
+       "factor": "Return over the last year",
+       "direction": "up",
+       "effect": 0.079
       }
      ]
     }
@@ -9496,17 +9583,17 @@
    "ticker": "BA",
    "name": "Boeing",
    "sector": "Industrials",
-   "as_of": "2026-12-16",
-   "last_close": 150.52,
+   "as_of": "2026-12-17",
+   "last_close": 152.2,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.089,
-   "ret_3m": -0.2359,
-   "ret_1y": -0.2675,
+   "ret_1m": -0.0714,
+   "ret_3m": -0.2321,
+   "ret_1y": -0.2637,
    "risk": "High",
    "volatility": 0.3863,
    "max_drawdown_1y": -0.4044,
-   "beta": 1.05,
+   "beta": 1.02,
    "prices_1y": [
     [
      "2025-12-05",
@@ -9726,94 +9813,97 @@
     ],
     [
      "2026-12-18",
-     150.52
+     152.2
     ]
    ],
-   "notes": [],
+   "notes": [
+    "Some FRED economic series could not be downloaded; the model ran without them.",
+    "Company accounts not used: Set SEC_USER_AGENT in .env to download company accounts from SEC EDGAR"
+   ],
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5269,
-     "prob_raw": 0.5152,
-     "base_rate": 0.5311,
-     "skill_weight": 0.2633,
+     "prob_up": 0.539,
+     "prob_raw": 0.5852,
+     "base_rate": 0.5309,
+     "skill_weight": 0.1477,
      "skill": "No reliable skill shown",
-     "q_low": -0.0702,
-     "q_mid": 0.0015,
-     "q_high": 0.0623,
-     "auc": 0.5193,
-     "coverage": 0.7881,
-     "backtest_days": 4016,
-     "strategy_cagr": -0.005,
+     "q_low": -0.0674,
+     "q_mid": 0.0044,
+     "q_high": 0.0622,
+     "auc": 0.5131,
+     "coverage": 0.7899,
+     "backtest_days": 4017,
+     "strategy_cagr": 0.0298,
      "buy_hold_cagr": 0.0698,
      "top_factors": [
       {
+       "factor": "Change in VIX over the last month",
+       "direction": "up",
+       "effect": 0.184
+      },
+      {
        "factor": "Return vs its sector, last 3 months",
        "direction": "up",
-       "effect": 0.077
+       "effect": 0.087
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.072
-      },
-      {
-       "factor": "Change in VIX over the last month",
-       "direction": "down",
-       "effect": -0.066
-      },
-      {
-       "factor": "Volatility, last 3 months (annualised)",
-       "direction": "down",
-       "effect": -0.062
+       "effect": -0.07
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "up",
-       "effect": 0.062
+       "effect": 0.052
+      },
+      {
+       "factor": "Volatility, last 3 months (annualised)",
+       "direction": "down",
+       "effect": -0.049
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5531,
-     "prob_raw": 0.5758,
-     "base_rate": 0.5496,
-     "skill_weight": 0.1365,
+     "prob_up": 0.5495,
+     "prob_raw": 0.507,
+     "base_rate": 0.5495,
+     "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.1216,
-     "q_mid": 0.014,
-     "q_high": 0.1432,
-     "auc": 0.5142,
-     "coverage": 0.7668,
-     "backtest_days": 4001,
-     "strategy_cagr": 0.0511,
+     "q_low": -0.1144,
+     "q_mid": 0.0153,
+     "q_high": 0.1401,
+     "auc": 0.4929,
+     "coverage": 0.7606,
+     "backtest_days": 4002,
+     "strategy_cagr": 0.0612,
      "buy_hold_cagr": 0.0698,
      "top_factors": [
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.238
+       "effect": -0.231
       },
       {
        "factor": "Return vs its sector, last 3 months",
        "direction": "up",
-       "effect": 0.236
-      },
-      {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.13
+       "effect": 0.216
       },
       {
        "factor": "Slope of the 50-day average",
        "direction": "up",
-       "effect": 0.118
+       "effect": 0.119
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "up",
-       "effect": 0.114
+       "effect": 0.118
+      },
+      {
+       "factor": "50-day vs 200-day average (golden/death cross)",
+       "direction": "down",
+       "effect": -0.107
       }
      ]
     }
