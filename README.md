@@ -58,7 +58,7 @@ A FRED API key is optional. Without one the app uses FRED's public CSV downloads
 streamlit run app.py
 ```
 
-Your browser opens at <http://localhost:8501>. Choose a share and press **Analyse**. The first run for a share takes about a minute (downloading data and running the back-test); after that results are cached.
+Then open <http://localhost:8501> in your browser. Choose a share and press **Analyse**. The first run for a share takes about a minute (downloading data and running the back-test); after that results are cached.
 
 To view it on your phone while your computer is on the same Wi-Fi, use the "Network URL" Streamlit prints in the terminal.
 
