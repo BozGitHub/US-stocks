@@ -438,7 +438,7 @@ def results_page():
     labels = [f"{r['ticker']} · {r['name']}" for r in order]
     pick = st.selectbox("Pair" if fx else "Share", labels, help="Sorted by the 1-month chance of a rise compared with the usual rate")
     r = by_ticker[pick.split(" · ")[0]]
-    if fx and not r.get("news"):
+    if fx and not (r.get("news") or {}).get("headlines"):
         with st.spinner("Fetching the latest news…"):
             fresh = live_news(r["ticker"])
         if fresh:

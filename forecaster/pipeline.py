@@ -72,6 +72,7 @@ def analyse(
     use_fundamentals: bool = True,
     run_backtest: bool = True,
     use_news: bool = True,
+    news_headlines: bool = True,
     retrain_every: int = config.RETRAIN_EVERY,
     threshold: float = config.SIGNAL_THRESHOLD,
     progress=None,
@@ -99,7 +100,7 @@ def analyse(
     sentiment = None
     if use_news and cls == "fx" and ticker in config.FX_PAIRS:
         try:
-            sentiment = news.pair_sentiment(ticker)
+            sentiment = news.pair_sentiment(ticker, with_headlines=news_headlines)
         except ds.DataUnavailable as exc:
             notes.append(f"News sentiment not available: {exc}")
         except Exception as exc:  # news must never stop the forecast

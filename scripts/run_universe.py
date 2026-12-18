@@ -124,6 +124,7 @@ def main() -> None:
                 use_fundamentals=not args.no_fundamentals,
                 run_backtest=not args.no_backtest,
                 use_news=not args.no_news,
+                news_headlines=False,  # fewer GDELT calls; the site fetches headlines live
                 retrain_every=args.retrain_every,
             )
             results.append(summarise(a))
