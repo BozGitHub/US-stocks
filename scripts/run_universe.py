@@ -91,6 +91,8 @@ def main() -> None:
     parser.add_argument("--no-macro", action="store_true")
     parser.add_argument("--no-fundamentals", action="store_true")
     parser.add_argument("--start", default=config.DEFAULT_START)
+    parser.add_argument("--retrain-every", type=int, default=config.RETRAIN_EVERY,
+                        help="Trading days between refits in the back-test (higher is faster)")
     parser.add_argument("--out", default=str(config.PROJECT_ROOT / "results"))
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
@@ -109,6 +111,7 @@ def main() -> None:
                 use_macro=not args.no_macro,
                 use_fundamentals=not args.no_fundamentals,
                 run_backtest=not args.no_backtest,
+                retrain_every=args.retrain_every,
             )
             results.append(summarise(a))
             print(f"[{i}/{len(tickers)}] {t}: done in {time.time() - t0:.0f}s", flush=True)
@@ -138,7 +141,7 @@ def main() -> None:
             "macro": not args.no_macro,
             "fundamentals": not args.no_fundamentals,
             "backtest": not args.no_backtest,
-            "retrain_every": config.RETRAIN_EVERY,
+            "retrain_every": args.retrain_every,
         },
         "disclaimer": DISCLAIMER,
         "results": results,

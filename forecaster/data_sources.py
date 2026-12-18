@@ -52,11 +52,15 @@ def _cached(key: str, fetch: Callable[[], object], hours: float | None = None):
     return value
 
 
-def _get(url: str, headers: dict | None = None, params: dict | None = None, retries: int = 3) -> requests.Response:
+# Sources that failed in this process are not retried for every share.
+_FAILED: set[str] = set()
+
+
+def _get(url: str, headers: dict | None = None, params: dict | None = None, retries: int = 3, timeout: float = 30) -> requests.Response:
     last_exc: Exception | None = None
     for attempt in range(retries):
         try:
-            resp = requests.get(url, headers=headers, params=params, timeout=30)
+            resp = requests.get(url, headers=headers, params=params, timeout=timeout)
             if resp.status_code == 429:
                 time.sleep(2 * (attempt + 1))
                 continue
@@ -135,6 +139,8 @@ def _fetch_fred(series_id: str) -> pd.Series:
         resp = _get(
             "https://api.stlouisfed.org/fred/series/observations",
             params={"series_id": series_id, "api_key": config.FRED_API_KEY, "file_type": "json"},
+            retries=2,
+            timeout=20,
         )
         obs = resp.json().get("observations", [])
         s = pd.Series(
@@ -146,6 +152,8 @@ def _fetch_fred(series_id: str) -> pd.Series:
             "https://fred.stlouisfed.org/graph/fredgraph.csv",
             headers={"User-Agent": _BROWSER_UA},
             params={"id": series_id},
+            retries=2,
+            timeout=20,
         )
         df = pd.read_csv(io.StringIO(resp.text))
         date_col = df.columns[0]
@@ -165,10 +173,13 @@ def get_macro_data() -> dict[str, pd.Series]:
     """Each FRED series re-dated to when it became public (see config.FRED_SERIES lag_days)."""
     out = {}
     for sid, meta in config.FRED_SERIES.items():
+        if f"fred_{sid}" in _FAILED:
+            continue
         try:
             s = get_fred_series(sid)
         except DataUnavailable as exc:
             log.warning("Skipping FRED series %s: %s", sid, exc)
+            _FAILED.add(f"fred_{sid}")
             continue
         out[sid] = s
     return out
