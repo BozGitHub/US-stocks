@@ -23,33 +23,45 @@ import time
 import pandas as pd
 
 from . import config
-from .data_sources import _BROWSER_UA, _FAILED, DataUnavailable, _cached, _get
+from .data_sources import _BROWSER_UA, DataUnavailable, _cached, _get
 
 log = logging.getLogger(__name__)
 
 GDELT_URL = "https://api.gdeltproject.org/api/v2/doc/doc"
 _last_call = 0.0
+_failures = 0
 
 
 def _gdelt(params: dict) -> dict:
-    """One GDELT request, spaced at least 5 seconds apart as GDELT asks."""
-    global _last_call
-    if "gdelt" in _FAILED:
+    """One GDELT request, spaced at least 5 seconds apart as GDELT asks.
+
+    A failed request is tried again after a pause. GDELT is only treated as
+    unreachable for the rest of the run after three failed requests, so one
+    slow search does not switch off the news for every pair.
+    """
+    global _last_call, _failures
+    if _failures >= 3:
         raise DataUnavailable("GDELT news could not be reached earlier in this run")
-    wait = 5.5 - (time.time() - _last_call)
-    if wait > 0:
-        time.sleep(wait)
-    _last_call = time.time()
-    try:
-        resp = _get(GDELT_URL, headers={"User-Agent": _BROWSER_UA}, params={**params, "format": "json"}, retries=2, timeout=30)
-    except DataUnavailable:
-        _FAILED.add("gdelt")
-        raise DataUnavailable("GDELT news could not be reached")
-    try:
-        return resp.json()
-    except ValueError:
-        # GDELT answers errors (bad query, rate limit) as plain text.
-        raise DataUnavailable(f"GDELT: {resp.text.strip()[:200]}")
+    last_exc: Exception | None = None
+    for attempt in range(2):
+        wait = 5.5 + attempt * 10 - (time.time() - _last_call)
+        if wait > 0:
+            time.sleep(wait)
+        _last_call = time.time()
+        try:
+            resp = _get(GDELT_URL, headers={"User-Agent": _BROWSER_UA}, params={**params, "format": "json"},
+                        retries=1, timeout=45)
+        except DataUnavailable as exc:
+            last_exc = exc
+            continue
+        try:
+            return resp.json()
+        except ValueError:
+            # GDELT answers errors (bad query, too many requests) as plain text.
+            last_exc = DataUnavailable(f"GDELT: {resp.text.strip()[:200]}")
+    _failures += 1
+    log.warning("GDELT request failed: %s", last_exc)
+    raise DataUnavailable("GDELT news could not be reached")
 
 
 def parse_tone_timeline(payload: dict) -> pd.Series:
