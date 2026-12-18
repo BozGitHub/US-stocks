@@ -59,7 +59,9 @@ def run_analysis(*args) -> Analysis:
 # ---------------------------------------------------------------------------
 
 st.sidebar.title("📈 US stock forecaster")
-page = st.sidebar.radio("View", ["Analyse a share", "Universe results"], label_visibility="collapsed")
+PAGES = ["Today's results", "Analyse a share"]
+st.session_state.setdefault("page", PAGES[0])
+page = st.sidebar.radio("View", PAGES, key="page", label_visibility="collapsed")
 
 with st.sidebar.expander("Settings", expanded=False):
     start_year = st.slider("History from", 2000, 2018, int(config.DEFAULT_START[:4]))
@@ -175,7 +177,9 @@ def rolling_accuracy_chart(bt: pd.DataFrame) -> go.Figure:
 def analyse_page():
     options = [f"{t} · {v['name']}" for t, v in config.UNIVERSE.items()] + ["Other ticker…"]
     c1, c2 = st.columns([3, 1])
-    choice = c1.selectbox("Share", options, index=0)
+    wanted = st.session_state.pop("open_ticker", None)
+    index = next((i for i, o in enumerate(options) if o.split(" · ")[0] == wanted), 0)
+    choice = c1.selectbox("Share", options, index=index)
     ticker = choice.split(" · ")[0]
     if choice == "Other ticker…":
         ticker = c1.text_input("US ticker symbol", "").strip().upper()
@@ -186,6 +190,8 @@ def analyse_page():
     if not ticker:
         st.info("Type a US ticker symbol, for example ADBE or LLY.")
         return
+    if wanted == ticker:
+        go_btn = True
     if not go_btn and st.session_state.get("last_ticker") != ticker:
         st.info("Choose a share and press **Analyse**. The first run for a share takes about a minute "
                 "while data downloads and the back-test runs; later runs are cached.")
@@ -324,25 +330,86 @@ def analyse_page():
         st.download_button("Prices and all features (CSV)", to_csv(a.dataset.reset_index()), f"{a.ticker}_data.csv", "text/csv")
 
 
-def universe_page():
-    st.subheader("Universe results")
-    path = RESULTS_DIR / "summary.csv"
+def _open_full(ticker: str) -> None:
+    st.session_state["open_ticker"] = ticker
+    st.session_state["page"] = "Analyse a share"
+
+
+def spark_chart(points: list) -> go.Figure:
+    d = pd.DataFrame(points, columns=["date", "close"])
+    d["date"] = pd.to_datetime(d["date"])
+    color = UP if d["close"].iloc[-1] >= d["close"].iloc[0] else DOWN
+    fig = go.Figure(go.Scatter(x=d["date"], y=d["close"], mode="lines", line=dict(color=color, width=2),
+                               hovertemplate="%{x|%d %b %Y}<br>$%{y:,.2f}<extra></extra>"))
+    fig.update_layout(height=180, margin=dict(l=10, r=10, t=10, b=10), yaxis_tickprefix="$", showlegend=False)
+    return fig
+
+
+def results_page():
+    path = RESULTS_DIR / "results.json"
+    st.subheader("Today's results")
     if not path.exists():
-        st.info("No batch results yet. Run `python scripts/run_universe.py` to analyse every share in the "
-                "universe; it writes results/summary.csv, results/results.json and a phone-friendly results/index.html.")
+        st.info("No daily results yet. They are produced by the daily GitHub job (or `python scripts/run_universe.py`). "
+                "Meanwhile you can analyse any share on the **Analyse a share** page.")
         return
-    df = pd.read_csv(path)
-    meta_path = RESULTS_DIR / "results.json"
-    if meta_path.exists():
-        meta = json.loads(meta_path.read_text())
-        st.caption(f"Generated {meta.get('generated', '')} · data up to {meta.get('data_up_to', '')}")
+    meta = json.loads(path.read_text())
+    res = meta.get("results", [])
+    if not res:
+        st.warning("The last daily run produced no results.")
+        return
+    no_skill = sum(r["horizons"]["1 month"]["skill"] == "No reliable skill shown" for r in res)
+    st.caption(f"Data up to {pd.Timestamp(meta['data_up_to']):%A %d %B %Y} · updated {meta['generated']}")
+    st.markdown(
+        f"For **{no_skill} of {len(res)}** shares the back-test found no reliable skill in the 1-month forecast, "
+        "so most chances of a rise sit close to how often each share has risen in the past."
+    )
+    used = meta.get("settings", {})
+    if not used.get("fundamentals", True) or not used.get("macro", True):
+        st.caption("This run did not use all data sources (see Settings in the full analysis).")
+
+    by_ticker = {r["ticker"]: r for r in res}
+    order = sorted(res, key=lambda r: r["horizons"]["1 month"]["prob_up"] - r["horizons"]["1 month"]["base_rate"], reverse=True)
+    labels = [f"{r['ticker']} · {r['name']}" for r in order]
+    pick = st.selectbox("Share", labels, help="Sorted by the 1-month chance of a rise compared with the usual rate")
+    r = by_ticker[pick.split(" · ")[0]]
+
+    c = st.columns(2)
+    c[0].metric("Trend", r["trend"], f"{pct(r['ret_3m'], sign=True)} over 3 months")
+    c[1].metric("Risk level", r["risk"], f"{pct(r['volatility'], 0)} volatility", delta_color="off")
+    c = st.columns(2)
+    for col, label in zip(c, ["1 week", "1 month"]):
+        h = r["horizons"][label]
+        col.metric(f"Chance of a rise · {label}", pct(h["prob_up"], 0), f"{h['prob_up'] - h['base_rate']:+.0%} vs usual {pct(h['base_rate'], 0)}",
+                   delta_color="normal" if abs(h["prob_up"] - h["base_rate"]) >= 0.005 else "off")
+        col.caption(f"Range {pct(h['q_low'], sign=True)} to {pct(h['q_high'], sign=True)} · {h['skill']}")
+    st.plotly_chart(spark_chart(r["prices_1y"]), width="stretch", config={"displayModeBar": False})
+    top = r["horizons"]["1 month"]["top_factors"][:4]
+    if top:
+        st.markdown("**What is pushing the 1-month model:** " + "; ".join(
+            f"{'▲' if f['direction'] == 'up' else '▼'} {f['factor']}" for f in top))
+    st.button(f"Full analysis of {r['ticker']}", on_click=_open_full, args=(r["ticker"],), type="primary")
+
+    st.markdown("#### All shares")
+    rows = [{
+        "Ticker": x["ticker"], "Trend": x["trend"], "Risk": x["risk"],
+        "Rise 1w": x["horizons"]["1 week"]["prob_up"], "Rise 1m": x["horizons"]["1 month"]["prob_up"],
+        "Usual 1m": x["horizons"]["1 month"]["base_rate"], "1m low": x["horizons"]["1 month"]["q_low"],
+        "1m high": x["horizons"]["1 month"]["q_high"], "Skill 1m": x["horizons"]["1 month"]["skill"],
+    } for x in order]
+    df = pd.DataFrame(rows)
+    st.dataframe(
+        df, hide_index=True, width="stretch",
+        column_config={
+            **{k: st.column_config.NumberColumn(k, format="percent") for k in ("Rise 1w", "Rise 1m", "Usual 1m", "1m low", "1m high")},
+        },
+    )
+    summary = RESULTS_DIR / "summary.csv"
+    if summary.exists():
+        st.download_button("Download all results (CSV)", summary.read_bytes(), "daily_results.csv", "text/csv")
     st.caption(DISCLAIMER)
-    pct_cols = [c for c in df.columns if c.startswith(("P(up)", "Usual", "Low", "High", "Mid", "Vol", "3m"))]
-    st.dataframe(df.style.format({c: "{:.1%}" for c in pct_cols}, na_rep="n/a"), hide_index=True, width="stretch")
-    st.download_button("Download (CSV)", path.read_bytes(), "universe_summary.csv", "text/csv")
 
 
 if page == "Analyse a share":
     analyse_page()
 else:
-    universe_page()
+    results_page()

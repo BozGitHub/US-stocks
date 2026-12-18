@@ -69,7 +69,31 @@ python scripts/run_universe.py              # all 30 shares, about 15–30 minut
 python scripts/run_universe.py AAPL MSFT    # only these
 ```
 
-This writes `results/summary.csv` and `results/results.json`. The app's **Universe results** view shows the table.
+This writes `results/summary.csv` and `results/results.json`, which the app's **Today's results** page shows. Online, a daily GitHub job does this for you (see below).
+
+## Put it online (free)
+
+Everything runs on one website: Streamlit Community Cloud hosts the app, and a GitHub job refreshes the results every weekday.
+
+**1. Daily results (GitHub Actions).** Already set up in `.github/workflows/daily-forecasts.yml`. It runs at 22:30 UTC, Monday to Friday, after the US market closes, and commits the new `results/` to the repo. To give it company accounts too, add a repository secret:
+
+- GitHub repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**
+- Name `SEC_USER_AGENT`, value your name and email, e.g. `Jane Smith jane@example.com`
+- Optional: `FRED_API_KEY`
+
+To run it straight away: **Actions** tab → **Daily forecasts** → **Run workflow**. A run takes about 20–40 minutes and fits easily within GitHub's free 2,000 minutes a month for private repos.
+
+**2. The website (Streamlit Community Cloud).**
+
+1. Go to <https://share.streamlit.io> and sign in with GitHub. Allow it to see private repos when asked.
+2. **Create app** → **Deploy a public app from GitHub** (the app itself stays private to you because the repo is private): repository `BozGitHub/US-stocks`, branch `main`, main file `app.py`.
+3. Under **Advanced settings**, choose Python 3.12 and paste into **Secrets**:
+   ```toml
+   SEC_USER_AGENT = "Jane Smith jane@example.com"
+   ```
+4. Press **Deploy**. You get a `….streamlit.app` link that works on your phone. Each time the daily job commits new results, the site updates itself.
+
+The site opens on **Today's results**; tap **Full analysis** (or use **Analyse a share** in the side menu) for charts, factors, back-test and downloads of any US share. On the free servers a fresh full analysis takes one to three minutes.
 
 ## Run the tests
 
@@ -111,6 +135,8 @@ forecaster/analysis.py     Trend and risk rules
 forecaster/pipeline.py     Runs everything for one ticker
 forecaster/reports.py      Excel and CSV exports
 scripts/run_universe.py    Batch run over all shares
+results/                   Latest batch results (updated by the daily job)
+.github/workflows/         Daily GitHub job
 tests/                     Offline tests
 ```
 
@@ -125,4 +151,3 @@ tests/                     Offline tests
 - Pool all shares into one model (more data per fit) and rank shares against each other
 - News sentiment
 - UK shares (Companies House data, LSE prices)
-- A scheduled daily run that refreshes `results/`
