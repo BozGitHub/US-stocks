@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-18 10:34 UTC",
- "data_up_to": "2026-12-18",
+ "generated": "2026-12-19 01:47 UTC",
+ "data_up_to": "2026-12-19",
  "settings": {
   "macro": true,
   "fundamentals": true,
@@ -269,7 +269,7 @@
      "q_low": -0.0449,
      "q_mid": 0.0048,
      "q_high": 0.0492,
-     "auc": 0.4823,
+     "auc": 0.482,
      "coverage": 0.8285,
      "backtest_days": 4017,
      "strategy_cagr": 0.2456,
@@ -304,18 +304,18 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6417,
+     "prob_up": 0.6416,
      "prob_raw": 0.6663,
      "base_rate": 0.6261,
-     "skill_weight": 0.3892,
+     "skill_weight": 0.3867,
      "skill": "Weak evidence of skill",
      "q_low": -0.0771,
      "q_mid": 0.0169,
      "q_high": 0.1112,
-     "auc": 0.5486,
+     "auc": 0.5482,
      "coverage": 0.7991,
      "backtest_days": 4002,
-     "strategy_cagr": 0.1575,
+     "strategy_cagr": 0.164,
      "buy_hold_cagr": 0.2467,
      "top_factors": [
       {
@@ -598,24 +598,24 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5617,
-     "prob_raw": 0.5425,
+     "prob_up": 0.5623,
+     "prob_raw": 0.5465,
      "base_rate": 0.566,
-     "skill_weight": 0.1836,
+     "skill_weight": 0.1868,
      "skill": "No reliable skill shown",
      "q_low": -0.0491,
-     "q_mid": 0.0022,
+     "q_mid": 0.0021,
      "q_high": 0.049,
-     "auc": 0.5188,
+     "auc": 0.5187,
      "coverage": 0.8038,
      "backtest_days": 4017,
-     "strategy_cagr": 0.1177,
+     "strategy_cagr": 0.1158,
      "buy_hold_cagr": 0.2061,
      "top_factors": [
       {
        "factor": "Net profit margin (trailing 12 months)",
        "direction": "down",
-       "effect": -0.111
+       "effect": -0.112
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
@@ -625,12 +625,12 @@
       {
        "factor": "Inflation (CPI, year on year)",
        "direction": "down",
-       "effect": -0.073
+       "effect": -0.074
       },
       {
        "factor": "Return over the last day",
        "direction": "down",
-       "effect": -0.067
+       "effect": -0.066
       },
       {
        "factor": "Return over the last month",
@@ -642,15 +642,15 @@
     "1 month": {
      "days": 20,
      "prob_up": 0.6086,
-     "prob_raw": 0.5765,
+     "prob_raw": 0.5706,
      "base_rate": 0.6086,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0853,
+     "q_low": -0.0852,
      "q_mid": 0.0116,
-     "q_high": 0.098,
-     "auc": 0.4872,
-     "coverage": 0.7796,
+     "q_high": 0.0981,
+     "auc": 0.4883,
+     "coverage": 0.7791,
      "backtest_days": 4002,
      "strategy_cagr": 0.164,
      "buy_hold_cagr": 0.2061,
@@ -658,7 +658,7 @@
       {
        "factor": "Liabilities to shareholders' equity",
        "direction": "down",
-       "effect": -0.18
+       "effect": -0.184
       },
       {
        "factor": "Net profit margin (trailing 12 months)",
@@ -666,19 +666,19 @@
        "effect": -0.111
       },
       {
-       "factor": "Return on assets",
-       "direction": "up",
-       "effect": 0.093
-      },
-      {
        "factor": "Inflation (CPI, year on year)",
        "direction": "down",
-       "effect": -0.091
+       "effect": -0.092
+      },
+      {
+       "factor": "Return on assets",
+       "direction": "up",
+       "effect": 0.091
       },
       {
        "factor": "Change in Fed funds rate over 6 months",
        "direction": "up",
-       "effect": 0.076
+       "effect": 0.081
       }
      ]
     }
@@ -978,18 +978,18 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5961,
+     "prob_up": 0.5959,
      "prob_raw": 0.3682,
      "base_rate": 0.5997,
-     "skill_weight": 0.0158,
+     "skill_weight": 0.0164,
      "skill": "No reliable skill shown",
      "q_low": -0.1543,
      "q_mid": 0.0076,
      "q_high": 0.1758,
-     "auc": 0.5121,
+     "auc": 0.5122,
      "coverage": 0.7829,
      "backtest_days": 4002,
-     "strategy_cagr": 0.2335,
+     "strategy_cagr": 0.2387,
      "buy_hold_cagr": 0.447,
      "top_factors": [
       {
@@ -1275,15 +1275,15 @@
      "prob_up": 0.5162,
      "prob_raw": 0.5048,
      "base_rate": 0.5356,
-     "skill_weight": 0.6289,
+     "skill_weight": 0.6297,
      "skill": "Some evidence of skill",
      "q_low": -0.0763,
      "q_mid": -0.0019,
-     "q_high": 0.076,
-     "auc": 0.553,
+     "q_high": 0.0763,
+     "auc": 0.5532,
      "coverage": 0.7767,
      "backtest_days": 4017,
-     "strategy_cagr": 0.1153,
+     "strategy_cagr": 0.1112,
      "buy_hold_cagr": 0.0974,
      "top_factors": [
       {
@@ -1315,16 +1315,16 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5362,
+     "prob_up": 0.5366,
      "prob_raw": 0.4562,
      "base_rate": 0.5737,
-     "skill_weight": 0.3185,
+     "skill_weight": 0.3154,
      "skill": "Weak evidence of skill",
      "q_low": -0.1408,
      "q_mid": 0.0031,
      "q_high": 0.1466,
-     "auc": 0.5259,
-     "coverage": 0.7284,
+     "auc": 0.5258,
+     "coverage": 0.7286,
      "backtest_days": 4002,
      "strategy_cagr": 0.0918,
      "buy_hold_cagr": 0.0974,
@@ -1614,13 +1614,13 @@
      "base_rate": 0.558,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0468,
-     "q_mid": 0.0057,
+     "q_low": -0.0469,
+     "q_mid": 0.0056,
      "q_high": 0.0507,
-     "auc": 0.4981,
-     "coverage": 0.816,
+     "auc": 0.4977,
+     "coverage": 0.8158,
      "backtest_days": 4017,
-     "strategy_cagr": 0.0617,
+     "strategy_cagr": 0.0668,
      "buy_hold_cagr": 0.1526,
      "top_factors": [
       {
@@ -1653,12 +1653,12 @@
     "1 month": {
      "days": 20,
      "prob_up": 0.5783,
-     "prob_raw": 0.4962,
+     "prob_raw": 0.5015,
      "base_rate": 0.5783,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0985,
-     "q_mid": 0.0071,
+     "q_mid": 0.0075,
      "q_high": 0.1036,
      "auc": 0.4921,
      "coverage": 0.7886,
@@ -1669,7 +1669,7 @@
       {
        "factor": "Revenue growth (latest quarter, year on year)",
        "direction": "down",
-       "effect": -0.197
+       "effect": -0.184
       },
       {
        "factor": "Earnings per share growth (year on year)",
@@ -1679,17 +1679,17 @@
       {
        "factor": "Net profit margin (trailing 12 months)",
        "direction": "down",
-       "effect": -0.146
+       "effect": -0.144
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.091
+       "effect": 0.098
       },
       {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.086
+       "effect": -0.082
       }
      ]
     }
@@ -1997,8 +1997,8 @@
      "q_low": -0.1525,
      "q_mid": 0.0063,
      "q_high": 0.1592,
-     "auc": 0.4631,
-     "coverage": 0.7209,
+     "auc": 0.4643,
+     "coverage": 0.7214,
      "backtest_days": 4002,
      "strategy_cagr": 0.0812,
      "buy_hold_cagr": 0.0875,
@@ -2283,44 +2283,44 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5516,
-     "prob_raw": 0.5127,
+     "prob_up": 0.5512,
+     "prob_raw": 0.5104,
      "base_rate": 0.5578,
-     "skill_weight": 0.138,
+     "skill_weight": 0.1389,
      "skill": "No reliable skill shown",
      "q_low": -0.0583,
      "q_mid": 0.0066,
      "q_high": 0.0599,
-     "auc": 0.5105,
+     "auc": 0.5106,
      "coverage": 0.7989,
      "backtest_days": 4017,
-     "strategy_cagr": 0.1357,
+     "strategy_cagr": 0.1403,
      "buy_hold_cagr": 0.1978,
      "top_factors": [
       {
        "factor": "Inflation (CPI, year on year)",
        "direction": "down",
-       "effect": -0.126
+       "effect": -0.128
       },
       {
        "factor": "Return over the last year",
        "direction": "up",
-       "effect": 0.084
+       "effect": 0.067
       },
       {
        "factor": "MACD histogram (momentum change)",
        "direction": "up",
-       "effect": 0.047
+       "effect": 0.044
+      },
+      {
+       "factor": "Days since the last quarterly report",
+       "direction": "down",
+       "effect": -0.041
       },
       {
        "factor": "Return over the last week",
        "direction": "down",
-       "effect": -0.043
-      },
-      {
-       "factor": "10-year Treasury yield",
-       "direction": "down",
-       "effect": -0.041
+       "effect": -0.039
       }
      ]
     },
@@ -2334,7 +2334,7 @@
      "q_low": -0.0837,
      "q_mid": 0.0182,
      "q_high": 0.1108,
-     "auc": 0.4736,
+     "auc": 0.4742,
      "coverage": 0.7919,
      "backtest_days": 4002,
      "strategy_cagr": 0.1662,
@@ -2628,10 +2628,10 @@
      "q_low": -0.0501,
      "q_mid": 0.0066,
      "q_high": 0.0693,
-     "auc": 0.4924,
+     "auc": 0.4925,
      "coverage": 0.7536,
      "backtest_days": 2662,
-     "strategy_cagr": 0.2102,
+     "strategy_cagr": 0.205,
      "buy_hold_cagr": 0.1795,
      "top_factors": [
       {
@@ -2966,7 +2966,7 @@
      "q_mid": -0.0002,
      "q_high": 0.0743,
      "auc": 0.5233,
-     "coverage": 0.8312,
+     "coverage": 0.831,
      "backtest_days": 4017,
      "strategy_cagr": -0.0074,
      "buy_hold_cagr": 0.2152,
@@ -3294,18 +3294,18 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5196,
+     "prob_up": 0.5198,
      "prob_raw": 0.4778,
      "base_rate": 0.5335,
-     "skill_weight": 0.2499,
+     "skill_weight": 0.2451,
      "skill": "No reliable skill shown",
      "q_low": -0.042,
      "q_mid": 0.0017,
      "q_high": 0.0397,
-     "auc": 0.5151,
-     "coverage": 0.8113,
+     "auc": 0.5148,
+     "coverage": 0.8116,
      "backtest_days": 4017,
-     "strategy_cagr": 0.0239,
+     "strategy_cagr": 0.0233,
      "buy_hold_cagr": 0.0906,
      "top_factors": [
       {
@@ -3340,12 +3340,12 @@
      "prob_up": 0.5469,
      "prob_raw": 0.5207,
      "base_rate": 0.5623,
-     "skill_weight": 0.3707,
+     "skill_weight": 0.3704,
      "skill": "Weak evidence of skill",
      "q_low": -0.0697,
      "q_mid": -0.0001,
      "q_high": 0.0826,
-     "auc": 0.5527,
+     "auc": 0.5526,
      "coverage": 0.7756,
      "backtest_days": 4002,
      "strategy_cagr": 0.0574,
@@ -4305,18 +4305,18 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5452,
-     "prob_raw": 0.4811,
+     "prob_up": 0.5459,
+     "prob_raw": 0.4812,
      "base_rate": 0.5641,
-     "skill_weight": 0.2278,
+     "skill_weight": 0.2193,
      "skill": "Weak evidence of skill",
      "q_low": -0.0392,
      "q_mid": 0.0048,
      "q_high": 0.0432,
-     "auc": 0.5211,
+     "auc": 0.5204,
      "coverage": 0.8213,
      "backtest_days": 4017,
-     "strategy_cagr": 0.1785,
+     "strategy_cagr": 0.1784,
      "buy_hold_cagr": 0.1782,
      "top_factors": [
       {
@@ -4348,15 +4348,15 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5497,
-     "prob_raw": 0.4716,
+     "prob_up": 0.5488,
+     "prob_raw": 0.4701,
      "base_rate": 0.6136,
-     "skill_weight": 0.45,
+     "skill_weight": 0.4514,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0855,
+     "q_low": -0.0857,
      "q_mid": 0.017,
      "q_high": 0.0869,
-     "auc": 0.5597,
+     "auc": 0.56,
      "coverage": 0.7859,
      "backtest_days": 4002,
      "strategy_cagr": 0.1695,
@@ -4373,19 +4373,19 @@
        "effect": -0.122
       },
       {
+       "factor": "10-year Treasury yield",
+       "direction": "down",
+       "effect": -0.106
+      },
+      {
        "factor": "Unemployment rate",
        "direction": "down",
        "effect": -0.106
       },
       {
-       "factor": "10-year Treasury yield",
-       "direction": "down",
-       "effect": -0.104
-      },
-      {
        "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.096
+       "effect": -0.095
       }
      ]
     }
@@ -4642,15 +4642,15 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5622,
+     "prob_up": 0.5623,
      "prob_raw": 0.5723,
      "base_rate": 0.5609,
-     "skill_weight": 0.1125,
+     "skill_weight": 0.1157,
      "skill": "No reliable skill shown",
      "q_low": -0.0497,
      "q_mid": 0.0028,
      "q_high": 0.0502,
-     "auc": 0.5146,
+     "auc": 0.515,
      "coverage": 0.8569,
      "backtest_days": 4017,
      "strategy_cagr": 0.1159,
@@ -4685,15 +4685,15 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5996,
+     "prob_up": 0.5997,
      "prob_raw": 0.6219,
      "base_rate": 0.5953,
-     "skill_weight": 0.1596,
+     "skill_weight": 0.1632,
      "skill": "No reliable skill shown",
      "q_low": -0.0753,
      "q_mid": 0.0161,
      "q_high": 0.1011,
-     "auc": 0.5204,
+     "auc": 0.5207,
      "coverage": 0.8243,
      "backtest_days": 4002,
      "strategy_cagr": 0.1096,
@@ -4987,7 +4987,7 @@
      "q_low": -0.0551,
      "q_mid": 0.0024,
      "q_high": 0.0515,
-     "auc": 0.4968,
+     "auc": 0.4965,
      "coverage": 0.8641,
      "backtest_days": 4017,
      "strategy_cagr": -0.0314,
@@ -5022,18 +5022,18 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5432,
+     "prob_up": 0.543,
      "prob_raw": 0.4795,
      "base_rate": 0.5501,
-     "skill_weight": 0.0976,
+     "skill_weight": 0.1008,
      "skill": "No reliable skill shown",
      "q_low": -0.1107,
      "q_mid": 0.0087,
      "q_high": 0.1142,
-     "auc": 0.5051,
+     "auc": 0.5058,
      "coverage": 0.8346,
      "backtest_days": 4002,
-     "strategy_cagr": 0.0287,
+     "strategy_cagr": 0.0158,
      "buy_hold_cagr": 0.0994,
      "top_factors": [
       {
@@ -5324,7 +5324,7 @@
      "q_low": -0.0388,
      "q_mid": 0.005,
      "q_high": 0.0399,
-     "auc": 0.4896,
+     "auc": 0.4886,
      "coverage": 0.8322,
      "backtest_days": 3713,
      "strategy_cagr": 0.209,
@@ -5360,15 +5360,15 @@
     "1 month": {
      "days": 20,
      "prob_up": 0.6486,
-     "prob_raw": 0.6118,
+     "prob_raw": 0.6087,
      "base_rate": 0.6486,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0442,
      "q_mid": 0.0221,
      "q_high": 0.0868,
-     "auc": 0.4887,
-     "coverage": 0.8034,
+     "auc": 0.4893,
+     "coverage": 0.8031,
      "backtest_days": 3698,
      "strategy_cagr": 0.2065,
      "buy_hold_cagr": 0.2065,
@@ -5376,27 +5376,27 @@
       {
        "factor": "Change in Fed funds rate over 6 months",
        "direction": "up",
-       "effect": 0.194
+       "effect": 0.184
       },
       {
        "factor": "Return over the last 6 months",
        "direction": "down",
-       "effect": -0.156
+       "effect": -0.155
       },
       {
        "factor": "Liabilities to shareholders' equity",
        "direction": "down",
-       "effect": -0.11
+       "effect": -0.111
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "down",
-       "effect": -0.069
+       "effect": -0.083
       },
       {
-       "factor": "Distance above the 52-week low",
+       "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.048
+       "effect": -0.046
       }
      ]
     }
@@ -5429,7 +5429,7 @@
     ],
     [
      "2025-12-19",
-     568.57
+     568.58
     ],
     [
      "2025-12-26",
@@ -5653,58 +5653,58 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5831,
-     "prob_raw": 0.5842,
+     "prob_up": 0.5808,
+     "prob_raw": 0.5775,
      "base_rate": 0.5825,
-     "skill_weight": 0.351,
+     "skill_weight": 0.3532,
      "skill": "Weak evidence of skill",
      "q_low": -0.0408,
-     "q_mid": 0.0063,
+     "q_mid": 0.0064,
      "q_high": 0.0418,
-     "auc": 0.5239,
+     "auc": 0.5241,
      "coverage": 0.8586,
      "backtest_days": 4017,
-     "strategy_cagr": 0.1521,
+     "strategy_cagr": 0.1524,
      "buy_hold_cagr": 0.2425,
      "top_factors": [
       {
        "factor": "Return over the last week",
        "direction": "up",
-       "effect": 0.155
+       "effect": 0.151
       },
       {
        "factor": "Return over the last 3 months",
        "direction": "down",
-       "effect": -0.111
-      },
-      {
-       "factor": "Change in Fed funds rate over 6 months",
-       "direction": "up",
-       "effect": 0.077
-      },
-      {
-       "factor": "Change in VIX over the last month",
-       "direction": "up",
-       "effect": 0.076
+       "effect": -0.119
       },
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
-       "effect": -0.071
+       "effect": -0.083
+      },
+      {
+       "factor": "Change in VIX over the last month",
+       "direction": "up",
+       "effect": 0.081
+      },
+      {
+       "factor": "Change in Fed funds rate over 6 months",
+       "direction": "up",
+       "effect": 0.073
       }
      ]
     },
     "1 month": {
      "days": 20,
      "prob_up": 0.637,
-     "prob_raw": 0.6427,
+     "prob_raw": 0.6428,
      "base_rate": 0.637,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0548,
      "q_mid": 0.0173,
-     "q_high": 0.0897,
-     "auc": 0.4702,
+     "q_high": 0.0898,
+     "auc": 0.4698,
      "coverage": 0.8391,
      "backtest_days": 4002,
      "strategy_cagr": 0.2394,
@@ -5991,14 +5991,14 @@
     "1 week": {
      "days": 5,
      "prob_up": 0.5479,
-     "prob_raw": 0.5596,
+     "prob_raw": 0.5569,
      "base_rate": 0.5479,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0296,
      "q_mid": 0.0023,
      "q_high": 0.0352,
-     "auc": 0.4881,
+     "auc": 0.4882,
      "coverage": 0.7493,
      "backtest_days": 4017,
      "strategy_cagr": 0.058,
@@ -6007,12 +6007,12 @@
       {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.11
+       "effect": 0.112
       },
       {
        "factor": "RSI (14-day momentum oscillator)",
        "direction": "up",
-       "effect": 0.098
+       "effect": 0.108
       },
       {
        "factor": "Inflation (CPI, year on year)",
@@ -6020,14 +6020,14 @@
        "effect": -0.073
       },
       {
-       "factor": "Price / earnings ratio",
-       "direction": "down",
-       "effect": -0.066
-      },
-      {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "up",
-       "effect": 0.065
+       "effect": 0.064
+      },
+      {
+       "factor": "Price / earnings ratio",
+       "direction": "down",
+       "effect": -0.058
       }
      ]
     },
@@ -6041,7 +6041,7 @@
      "q_low": -0.0481,
      "q_mid": 0.0095,
      "q_high": 0.0701,
-     "auc": 0.4952,
+     "auc": 0.4955,
      "coverage": 0.7251,
      "backtest_days": 4002,
      "strategy_cagr": 0.106,
@@ -6327,18 +6327,18 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5402,
+     "prob_up": 0.5403,
      "prob_raw": 0.528,
      "base_rate": 0.5502,
-     "skill_weight": 0.4489,
+     "skill_weight": 0.448,
      "skill": "Weak evidence of skill",
      "q_low": -0.0484,
      "q_mid": 0.0034,
      "q_high": 0.0532,
-     "auc": 0.5324,
+     "auc": 0.5321,
      "coverage": 0.8305,
      "backtest_days": 4017,
-     "strategy_cagr": 0.1124,
+     "strategy_cagr": 0.1094,
      "buy_hold_cagr": 0.1714,
      "top_factors": [
       {
@@ -6373,13 +6373,13 @@
      "prob_up": 0.6033,
      "prob_raw": 0.5774,
      "base_rate": 0.6122,
-     "skill_weight": 0.2553,
+     "skill_weight": 0.2552,
      "skill": "Weak evidence of skill",
      "q_low": -0.0821,
      "q_mid": 0.0066,
      "q_high": 0.1066,
      "auc": 0.5236,
-     "coverage": 0.8146,
+     "coverage": 0.8141,
      "backtest_days": 4002,
      "strategy_cagr": 0.1453,
      "buy_hold_cagr": 0.1714,
@@ -6665,23 +6665,23 @@
     "1 week": {
      "days": 5,
      "prob_up": 0.523,
-     "prob_raw": 0.4916,
+     "prob_raw": 0.4917,
      "base_rate": 0.523,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0409,
      "q_mid": 0.001,
      "q_high": 0.0365,
-     "auc": 0.494,
-     "coverage": 0.7809,
+     "auc": 0.4943,
+     "coverage": 0.7807,
      "backtest_days": 4017,
-     "strategy_cagr": 0.0,
+     "strategy_cagr": -0.0053,
      "buy_hold_cagr": 0.0722,
      "top_factors": [
       {
        "factor": "Fed funds interest rate",
        "direction": "down",
-       "effect": -0.07
+       "effect": -0.069
       },
       {
        "factor": "Price / earnings ratio",
@@ -6707,16 +6707,16 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5568,
-     "prob_raw": 0.5999,
+     "prob_up": 0.5595,
+     "prob_raw": 0.6126,
      "base_rate": 0.5455,
-     "skill_weight": 0.2078,
+     "skill_weight": 0.2098,
      "skill": "Weak evidence of skill",
      "q_low": -0.0636,
      "q_mid": 0.0069,
      "q_high": 0.0784,
-     "auc": 0.52,
-     "coverage": 0.7439,
+     "auc": 0.5202,
+     "coverage": 0.7436,
      "backtest_days": 4002,
      "strategy_cagr": 0.0648,
      "buy_hold_cagr": 0.0722,
@@ -6724,27 +6724,27 @@
       {
        "factor": "Net profit margin (trailing 12 months)",
        "direction": "up",
-       "effect": 0.1
+       "effect": 0.117
       },
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "up",
-       "effect": 0.093
+       "effect": 0.094
       },
       {
        "factor": "Price / earnings ratio",
        "direction": "down",
-       "effect": -0.083
+       "effect": -0.082
       },
       {
        "factor": "Earnings yield (EPS / price)",
        "direction": "down",
-       "effect": -0.076
+       "effect": -0.078
       },
       {
-       "factor": "Return on assets",
-       "direction": "up",
-       "effect": 0.068
+       "factor": "Inflation (CPI, year on year)",
+       "direction": "down",
+       "effect": -0.064
       }
      ]
     }
@@ -7001,18 +7001,18 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5372,
+     "prob_up": 0.5374,
      "prob_raw": 0.623,
      "base_rate": 0.5345,
-     "skill_weight": 0.0305,
+     "skill_weight": 0.0323,
      "skill": "No reliable skill shown",
-     "q_low": -0.0381,
+     "q_low": -0.038,
      "q_mid": 0.0028,
      "q_high": 0.0427,
      "auc": 0.4991,
-     "coverage": 0.8108,
+     "coverage": 0.8103,
      "backtest_days": 4017,
-     "strategy_cagr": 0.0118,
+     "strategy_cagr": 0.0105,
      "buy_hold_cagr": 0.1251,
      "top_factors": [
       {
@@ -7044,39 +7044,39 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.6011,
-     "prob_raw": 0.6889,
+     "prob_up": 0.5996,
+     "prob_raw": 0.684,
      "base_rate": 0.5703,
-     "skill_weight": 0.2598,
+     "skill_weight": 0.258,
      "skill": "Weak evidence of skill",
      "q_low": -0.0558,
-     "q_mid": 0.0114,
+     "q_mid": 0.0113,
      "q_high": 0.0865,
-     "auc": 0.5249,
+     "auc": 0.5245,
      "coverage": 0.7726,
      "backtest_days": 4002,
      "strategy_cagr": 0.0762,
      "buy_hold_cagr": 0.1251,
      "top_factors": [
       {
-       "factor": "Change in Fed funds rate over 6 months",
-       "direction": "up",
-       "effect": 0.147
-      },
-      {
        "factor": "Return over the last year",
        "direction": "down",
-       "effect": -0.142
+       "effect": -0.148
+      },
+      {
+       "factor": "Change in Fed funds rate over 6 months",
+       "direction": "up",
+       "effect": 0.146
       },
       {
        "factor": "Days since the last quarterly report",
        "direction": "up",
-       "effect": 0.115
+       "effect": 0.114
       },
       {
        "factor": "Volatility, last month (annualised)",
        "direction": "up",
-       "effect": 0.083
+       "effect": 0.086
       },
       {
        "factor": "Return on assets",
@@ -7338,18 +7338,18 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5425,
+     "prob_up": 0.5419,
      "prob_raw": 0.6586,
      "base_rate": 0.54,
-     "skill_weight": 0.0214,
+     "skill_weight": 0.0165,
      "skill": "No reliable skill shown",
      "q_low": -0.039,
      "q_mid": 0.0066,
      "q_high": 0.0433,
-     "auc": 0.4994,
-     "coverage": 0.7717,
+     "auc": 0.4988,
+     "coverage": 0.772,
      "backtest_days": 4017,
-     "strategy_cagr": -0.0005,
+     "strategy_cagr": 0.0014,
      "buy_hold_cagr": 0.0852,
      "top_factors": [
       {
@@ -7381,16 +7381,16 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5667,
+     "prob_up": 0.5666,
      "prob_raw": 0.6733,
      "base_rate": 0.5537,
-     "skill_weight": 0.1094,
+     "skill_weight": 0.1085,
      "skill": "No reliable skill shown",
      "q_low": -0.0616,
      "q_mid": 0.0118,
      "q_high": 0.0975,
      "auc": 0.5133,
-     "coverage": 0.7161,
+     "coverage": 0.7164,
      "backtest_days": 4002,
      "strategy_cagr": 0.0454,
      "buy_hold_cagr": 0.0852,
@@ -7675,24 +7675,24 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5501,
-     "prob_raw": 0.5427,
+     "prob_up": 0.5503,
+     "prob_raw": 0.5441,
      "base_rate": 0.5507,
-     "skill_weight": 0.0661,
+     "skill_weight": 0.0596,
      "skill": "No reliable skill shown",
      "q_low": -0.0409,
      "q_mid": 0.0043,
      "q_high": 0.0436,
-     "auc": 0.5021,
-     "coverage": 0.7951,
+     "auc": 0.5016,
+     "coverage": 0.7946,
      "backtest_days": 4017,
-     "strategy_cagr": -0.0082,
+     "strategy_cagr": -0.016,
      "buy_hold_cagr": 0.0924,
      "top_factors": [
       {
        "factor": "Distance above the 52-week low",
        "direction": "down",
-       "effect": -0.064
+       "effect": -0.06
       },
       {
        "factor": "Return over the last 3 months",
@@ -7719,14 +7719,14 @@
     "1 month": {
      "days": 20,
      "prob_up": 0.5655,
-     "prob_raw": 0.5364,
+     "prob_raw": 0.5363,
      "base_rate": 0.5701,
-     "skill_weight": 0.1348,
+     "skill_weight": 0.1357,
      "skill": "No reliable skill shown",
      "q_low": -0.0718,
      "q_mid": 0.0103,
      "q_high": 0.0871,
-     "auc": 0.5164,
+     "auc": 0.5166,
      "coverage": 0.7516,
      "backtest_days": 4002,
      "strategy_cagr": 0.0548,
@@ -8012,18 +8012,18 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5551,
+     "prob_up": 0.5555,
      "prob_raw": 0.4659,
      "base_rate": 0.5555,
-     "skill_weight": 0.0048,
+     "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0256,
      "q_mid": 0.0022,
-     "q_high": 0.0278,
-     "auc": 0.5031,
+     "q_high": 0.0277,
+     "auc": 0.5026,
      "coverage": 0.7877,
      "backtest_days": 4017,
-     "strategy_cagr": 0.0365,
+     "strategy_cagr": 0.0384,
      "buy_hold_cagr": 0.0946,
      "top_factors": [
       {
@@ -8056,14 +8056,14 @@
     "1 month": {
      "days": 20,
      "prob_up": 0.5726,
-     "prob_raw": 0.4688,
+     "prob_raw": 0.4737,
      "base_rate": 0.5726,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0482,
      "q_mid": 0.0055,
      "q_high": 0.0555,
-     "auc": 0.4931,
+     "auc": 0.4939,
      "coverage": 0.7554,
      "backtest_days": 4002,
      "strategy_cagr": 0.0581,
@@ -8072,27 +8072,27 @@
       {
        "factor": "Short vs long-term volatility",
        "direction": "down",
-       "effect": -0.185
+       "effect": -0.183
       },
       {
        "factor": "Inflation (CPI, year on year)",
        "direction": "down",
-       "effect": -0.165
-      },
-      {
-       "factor": "Net profit margin (trailing 12 months)",
-       "direction": "up",
-       "effect": 0.125
+       "effect": -0.16
       },
       {
        "factor": "Change in Fed funds rate over 6 months",
        "direction": "up",
-       "effect": 0.095
+       "effect": 0.102
+      },
+      {
+       "factor": "Net profit margin (trailing 12 months)",
+       "direction": "up",
+       "effect": 0.096
       },
       {
        "factor": "Price vs 200-day average",
        "direction": "down",
-       "effect": -0.094
+       "effect": -0.093
       }
      ]
     }
@@ -8349,18 +8349,18 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5485,
+     "prob_up": 0.5486,
      "prob_raw": 0.4994,
      "base_rate": 0.5515,
-     "skill_weight": 0.0569,
+     "skill_weight": 0.0554,
      "skill": "No reliable skill shown",
      "q_low": -0.0277,
      "q_mid": 0.0023,
      "q_high": 0.0328,
-     "auc": 0.5039,
+     "auc": 0.5037,
      "coverage": 0.8101,
      "backtest_days": 4017,
-     "strategy_cagr": 0.0601,
+     "strategy_cagr": 0.0591,
      "buy_hold_cagr": 0.1007,
      "top_factors": [
       {
@@ -8392,16 +8392,16 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5949,
-     "prob_raw": 0.6033,
+     "prob_up": 0.594,
+     "prob_raw": 0.5996,
      "base_rate": 0.5922,
-     "skill_weight": 0.2416,
+     "skill_weight": 0.2437,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0437,
-     "q_mid": 0.0067,
+     "q_low": -0.0436,
+     "q_mid": 0.0068,
      "q_high": 0.0646,
-     "auc": 0.5422,
-     "coverage": 0.7904,
+     "auc": 0.5428,
+     "coverage": 0.7906,
      "backtest_days": 4002,
      "strategy_cagr": 0.0697,
      "buy_hold_cagr": 0.1007,
@@ -8409,27 +8409,27 @@
       {
        "factor": "Return over the last year",
        "direction": "down",
-       "effect": -0.255
+       "effect": -0.252
       },
       {
        "factor": "Return on assets",
        "direction": "up",
-       "effect": 0.161
-      },
-      {
-       "factor": "Change in unemployment over 3 months",
-       "direction": "up",
-       "effect": 0.097
+       "effect": 0.156
       },
       {
        "factor": "Price vs 20-day average",
        "direction": "up",
-       "effect": 0.089
+       "effect": 0.103
+      },
+      {
+       "factor": "Change in unemployment over 3 months",
+       "direction": "up",
+       "effect": 0.096
       },
       {
        "factor": "Volume trend (20-day vs 60-day)",
        "direction": "up",
-       "effect": 0.061
+       "effect": 0.058
       }
      ]
     }
@@ -8686,15 +8686,15 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5231,
+     "prob_up": 0.5234,
      "prob_raw": 0.5076,
      "base_rate": 0.5406,
-     "skill_weight": 0.5313,
+     "skill_weight": 0.5222,
      "skill": "Weak evidence of skill",
      "q_low": -0.0279,
      "q_mid": 0.0002,
      "q_high": 0.0311,
-     "auc": 0.5449,
+     "auc": 0.5443,
      "coverage": 0.7864,
      "backtest_days": 4017,
      "strategy_cagr": 0.0916,
@@ -8729,18 +8729,18 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5394,
+     "prob_up": 0.5387,
      "prob_raw": 0.4526,
      "base_rate": 0.5941,
-     "skill_weight": 0.3865,
+     "skill_weight": 0.391,
      "skill": "Weak evidence of skill",
-     "q_low": -0.063,
-     "q_mid": -0.0005,
+     "q_low": -0.0628,
+     "q_mid": -0.0004,
      "q_high": 0.056,
-     "auc": 0.5466,
-     "coverage": 0.7454,
+     "auc": 0.5473,
+     "coverage": 0.7451,
      "backtest_days": 4002,
-     "strategy_cagr": 0.0522,
+     "strategy_cagr": 0.0479,
      "buy_hold_cagr": 0.0796,
      "top_factors": [
       {
@@ -9024,14 +9024,14 @@
     "1 week": {
      "days": 5,
      "prob_up": 0.5538,
-     "prob_raw": 0.577,
+     "prob_raw": 0.5771,
      "base_rate": 0.5538,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0324,
      "q_mid": 0.0052,
      "q_high": 0.0366,
-     "auc": 0.4913,
+     "auc": 0.4914,
      "coverage": 0.7665,
      "backtest_days": 4017,
      "strategy_cagr": 0.0524,
@@ -9361,17 +9361,17 @@
     "1 week": {
      "days": 5,
      "prob_up": 0.5748,
-     "prob_raw": 0.4932,
+     "prob_raw": 0.4931,
      "base_rate": 0.5748,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0368,
      "q_mid": 0.0022,
      "q_high": 0.0361,
-     "auc": 0.4938,
-     "coverage": 0.7984,
+     "auc": 0.4942,
+     "coverage": 0.7981,
      "backtest_days": 4017,
-     "strategy_cagr": 0.163,
+     "strategy_cagr": 0.164,
      "buy_hold_cagr": 0.2072,
      "top_factors": [
       {
@@ -9403,16 +9403,16 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5906,
+     "prob_up": 0.5917,
      "prob_raw": 0.4913,
      "base_rate": 0.6225,
-     "skill_weight": 0.243,
+     "skill_weight": 0.2346,
      "skill": "Weak evidence of skill",
      "q_low": -0.0628,
      "q_mid": 0.0017,
      "q_high": 0.084,
-     "auc": 0.5219,
-     "coverage": 0.7536,
+     "auc": 0.5215,
+     "coverage": 0.7541,
      "backtest_days": 4002,
      "strategy_cagr": 0.1852,
      "buy_hold_cagr": 0.2072,
@@ -9705,10 +9705,10 @@
      "q_low": -0.0628,
      "q_mid": 0.0049,
      "q_high": 0.0729,
-     "auc": 0.4908,
+     "auc": 0.4909,
      "coverage": 0.814,
      "backtest_days": 4017,
-     "strategy_cagr": 0.0004,
+     "strategy_cagr": -0.0002,
      "buy_hold_cagr": 0.143,
      "top_factors": [
       {
@@ -9743,7 +9743,7 @@
      "prob_up": 0.5789,
      "prob_raw": 0.5553,
      "base_rate": 0.5814,
-     "skill_weight": 0.0978,
+     "skill_weight": 0.0977,
      "skill": "No reliable skill shown",
      "q_low": -0.1139,
      "q_mid": 0.0219,
@@ -10034,15 +10034,15 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5313,
+     "prob_up": 0.5312,
      "prob_raw": 0.5527,
      "base_rate": 0.5309,
-     "skill_weight": 0.0149,
+     "skill_weight": 0.01,
      "skill": "No reliable skill shown",
      "q_low": -0.0648,
      "q_mid": 0.0028,
      "q_high": 0.0595,
-     "auc": 0.5013,
+     "auc": 0.501,
      "coverage": 0.7792,
      "backtest_days": 4017,
      "strategy_cagr": 0.0202,
@@ -10085,7 +10085,7 @@
      "q_low": -0.0856,
      "q_mid": 0.001,
      "q_high": 0.1203,
-     "auc": 0.4627,
+     "auc": 0.4631,
      "coverage": 0.7279,
      "backtest_days": 4002,
      "strategy_cagr": 0.047,
@@ -10129,13 +10129,13 @@
    "last_close": 1.07,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0227,
-   "ret_3m": -0.0647,
-   "ret_1y": -0.0892,
+   "ret_1m": -0.022,
+   "ret_3m": -0.064,
+   "ret_1y": -0.0885,
    "risk": "Low",
-   "volatility": 0.0561,
+   "volatility": 0.0564,
    "max_drawdown_1y": -0.112,
-   "beta": -0.03,
+   "beta": -0.02,
    "prices_1y": [
     [
      "2025-12-19",
@@ -10350,87 +10350,30 @@
      1.07
     ]
    ],
-   "notes": [],
+   "notes": [
+    "News sentiment not available: GDELT news could not be reached (too many requests (HTTP 429))"
+   ],
    "lean": {
-    "label": "Neutral",
+    "label": "Leaning bearish",
     "votes": {
      "Model": 0,
-     "Trend": -1,
-     "News": 1
+     "Trend": -1
     },
-    "score": 0
+    "score": -1
    },
-   "news": {
-    "score": 0.685,
-    "label": "Bullish",
-    "base": "EUR",
-    "quote": "USD",
-    "base_shift": 1.105,
-    "quote_shift": 0.419,
-    "base_tone": -0.093,
-    "quote_tone": -0.571,
-    "summary": "Over the last week, news about EUR has been more positive than usual and news about USD about as usual, so the news leans **bullish** for the pair (score +0.69; above +0.5 bullish, below -0.5 bearish).",
-    "headlines": {
-     "EUR": [
-      {
-       "title": "Asian stocks rally as AI trades roar back , central banks loom",
-       "url": "https://www.thestar.com.my/business/business-news/2026/12/17/asian-stocks-rally-as-ai-trades-roar-back-central-banks-loom",
-       "domain": "thestar.com.my",
-       "seen": "2026-12-17T10:00:00"
-      },
-      {
-       "title": "Norway Central Bank Holds Key Interest Rate , Keeps Options Open for Further Hikes",
-       "url": "https://www.morningstar.com/news/dow-jones/202612171722/norways-central-bank-holds-key-interest-rate-keeps-options-open-for-further-hikes",
-       "domain": "morningstar.com",
-       "seen": "2026-12-17T10:00:00"
-      },
-      {
-       "title": "Draghi : the EU must act to stop the decline , the world has changed",
-       "url": "https://www.odnako.org/draghi-the-eu-must-act-to-stop-the-decline-the-world-has-changed/",
-       "domain": "odnako.org",
-       "seen": "2026-12-16T07:30:00"
-      }
-     ],
-     "USD": [
-      {
-       "title": "Is a Recession Coming in 2027 ? 3 Recession - Resistant Consumer Stocks to Own Either Way .",
-       "url": "https://www.fool.com/investing/2026/12/17/is-a-recession-coming-in-2027-3-recession-resistant-consumer-stocks-to-own-either-way/",
-       "domain": "fool.com",
-       "seen": "2026-12-17T10:00:00"
-      },
-      {
-       "title": "Oil nears US$88 as Gulf tanker attacks spread \u2013 Ghanamma . com",
-       "url": "https://www.ghanamma.com/2026/12/17/oil-nears-us88-as-gulf-tanker-attacks-spread-2/",
-       "domain": "ghanamma.com",
-       "seen": "2026-12-17T10:00:00"
-      },
-      {
-       "title": "Asian stocks rally as AI trades roar back , central banks loom",
-       "url": "https://www.thestar.com.my/business/business-news/2026/12/17/asian-stocks-rally-as-ai-trades-roar-back-central-banks-loom",
-       "domain": "thestar.com.my",
-       "seen": "2026-12-17T10:00:00"
-      },
-      {
-       "title": "The Housing Market Is Warning Us About 2027 | Armstrong Economics",
-       "url": "https://www.armstrongeconomics.com/international-news/north_america/americas-current-economy/the-housing-market-is-warning-us-about-2027/",
-       "domain": "armstrongeconomics.com",
-       "seen": "2026-12-17T10:00:00"
-      }
-     ]
-    }
-   },
+   "news": null,
    "horizons": {
     "1 week": {
      "days": 5,
      "prob_up": 0.4879,
-     "prob_raw": 0.472,
+     "prob_raw": 0.4554,
      "base_rate": 0.4879,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
      "q_low": -0.0128,
      "q_mid": -0.0006,
      "q_high": 0.0122,
-     "auc": 0.4971,
+     "auc": 0.4967,
      "coverage": 0.8624,
      "backtest_days": 4173,
      "strategy_cagr": 0.0005,
@@ -10439,7 +10382,7 @@
       {
        "factor": "US dollar index, last month",
        "direction": "down",
-       "effect": -0.118
+       "effect": -0.131
       },
       {
        "factor": "Volatility, last 3 months (annualised)",
@@ -10447,30 +10390,30 @@
        "effect": -0.066
       },
       {
-       "factor": "Return over the last month",
-       "direction": "up",
-       "effect": 0.058
-      },
-      {
        "factor": "Short vs long-term volatility",
        "direction": "down",
-       "effect": -0.054
+       "effect": -0.055
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "down",
        "effect": -0.041
+      },
+      {
+       "factor": "Fed funds interest rate",
+       "direction": "up",
+       "effect": 0.033
       }
      ]
     },
     "1 month": {
      "days": 20,
      "prob_up": 0.4758,
-     "prob_raw": 0.3495,
+     "prob_raw": 0.3461,
      "base_rate": 0.4758,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0265,
+     "q_low": -0.0266,
      "q_mid": -0.0038,
      "q_high": 0.0248,
      "auc": 0.4691,
@@ -10487,7 +10430,7 @@
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
-       "effect": -0.164
+       "effect": -0.166
       },
       {
        "factor": "Distance below the 52-week high",
@@ -10517,13 +10460,13 @@
    "last_close": 1.28,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0278,
-   "ret_3m": -0.0441,
-   "ret_1y": -0.054,
+   "ret_1m": -0.027,
+   "ret_3m": -0.0433,
+   "ret_1y": -0.0532,
    "risk": "Low",
-   "volatility": 0.0559,
+   "volatility": 0.0561,
    "max_drawdown_1y": -0.077,
-   "beta": -0.04,
+   "beta": -0.03,
    "prices_1y": [
     [
      "2025-12-19",
@@ -10753,13 +10696,13 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.4962,
-     "prob_raw": 0.5094,
+     "prob_up": 0.4972,
+     "prob_raw": 0.5122,
      "base_rate": 0.489,
      "skill_weight": 0.3539,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0146,
-     "q_mid": -0.0005,
+     "q_low": -0.0145,
+     "q_mid": -0.0006,
      "q_high": 0.0122,
      "auc": 0.5261,
      "coverage": 0.8389,
@@ -10770,17 +10713,17 @@
       {
        "factor": "US dollar index, last month",
        "direction": "down",
-       "effect": -0.163
+       "effect": -0.172
       },
       {
        "factor": "Price vs 50-day average",
        "direction": "up",
-       "effect": 0.073
+       "effect": 0.075
       },
       {
        "factor": "Short vs long-term volatility",
        "direction": "up",
-       "effect": 0.056
+       "effect": 0.055
       },
       {
        "factor": "Unemployment rate",
@@ -10788,23 +10731,23 @@
        "effect": -0.043
       },
       {
-       "factor": "Return over the last year",
+       "factor": "Fed funds interest rate",
        "direction": "up",
-       "effect": 0.041
+       "effect": 0.038
       }
      ]
     },
     "1 month": {
      "days": 20,
      "prob_up": 0.5014,
-     "prob_raw": 0.5624,
+     "prob_raw": 0.5676,
      "base_rate": 0.5014,
      "skill_weight": 0.0,
      "skill": "No reliable skill shown",
-     "q_low": -0.0274,
+     "q_low": -0.0275,
      "q_mid": -0.0007,
      "q_high": 0.0253,
-     "auc": 0.4745,
+     "auc": 0.4746,
      "coverage": 0.8307,
      "backtest_days": 4170,
      "strategy_cagr": -0.0072,
@@ -10814,6 +10757,11 @@
        "factor": "Unemployment rate",
        "direction": "down",
        "effect": -0.109
+      },
+      {
+       "factor": "10-year yield minus 3-month bill yield",
+       "direction": "up",
+       "effect": 0.104
       },
       {
        "factor": "Return over the last year",
@@ -10829,11 +10777,6 @@
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
        "effect": -0.092
-      },
-      {
-       "factor": "10-year yield minus 3-month bill yield",
-       "direction": "up",
-       "effect": 0.092
       }
      ]
     }
@@ -10845,14 +10788,14 @@
    "asset_class": "fx",
    "sector": "Forex",
    "as_of": "2026-12-18",
-   "last_close": 161.48,
+   "last_close": 161.5,
    "trend": "Uptrend",
    "trend_score": 4,
-   "ret_1m": 0.0132,
-   "ret_3m": 0.0261,
-   "ret_1y": 0.035,
+   "ret_1m": 0.0133,
+   "ret_3m": 0.0262,
+   "ret_1y": 0.0351,
    "risk": "Low",
-   "volatility": 0.0486,
+   "volatility": 0.0485,
    "max_drawdown_1y": -0.0637,
    "beta": -0.0,
    "prices_1y": [
@@ -11066,32 +11009,42 @@
     ],
     [
      "2026-12-18",
-     161.48
+     161.5
     ]
    ],
-   "notes": [
-    "News sentiment not available: GDELT news could not be reached (too many requests (HTTP 429))"
-   ],
+   "notes": [],
    "lean": {
-    "label": "Leaning bullish",
+    "label": "Bullish",
     "votes": {
      "Model": 0,
-     "Trend": 1
+     "Trend": 1,
+     "News": 1
     },
-    "score": 1
+    "score": 2
    },
-   "news": null,
+   "news": {
+    "score": 0.829,
+    "label": "Bullish",
+    "base": "USD",
+    "quote": "JPY",
+    "base_shift": 0.342,
+    "quote_shift": -0.487,
+    "base_tone": -0.621,
+    "quote_tone": -1.481,
+    "summary": "Over the last week, news about USD has been about as usual and news about JPY about as usual, so the news leans **bullish** for the pair (score +0.83; above +0.5 bullish, below -0.5 bearish).",
+    "headlines": {}
+   },
    "horizons": {
     "1 week": {
      "days": 5,
      "prob_up": 0.5363,
      "prob_raw": 0.5637,
      "base_rate": 0.5296,
-     "skill_weight": 0.1962,
+     "skill_weight": 0.1963,
      "skill": "No reliable skill shown",
-     "q_low": -0.0154,
+     "q_low": -0.0157,
      "q_mid": 0.0009,
-     "q_high": 0.0129,
+     "q_high": 0.0127,
      "auc": 0.5208,
      "coverage": 0.8392,
      "backtest_days": 4173,
@@ -11144,7 +11097,7 @@
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "up",
-       "effect": 0.151
+       "effect": 0.148
       },
       {
        "factor": "S&P 500 volatility, last month",
@@ -11175,15 +11128,15 @@
    "name": "AUD/USD",
    "asset_class": "fx",
    "sector": "Forex",
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "last_close": 0.65,
    "trend": "Strong downtrend",
    "trend_score": 0,
-   "ret_1m": -0.0365,
-   "ret_3m": -0.0915,
-   "ret_1y": -0.034,
+   "ret_1m": -0.0291,
+   "ret_3m": -0.0913,
+   "ret_1y": -0.0352,
    "risk": "Medium",
-   "volatility": 0.0794,
+   "volatility": 0.0777,
    "max_drawdown_1y": -0.1189,
    "beta": -0.03,
    "prices_1y": [
@@ -11397,6 +11350,10 @@
     ],
     [
      "2026-12-18",
+     0.64
+    ],
+    [
+     "2026-12-25",
      0.65
     ]
    ],
@@ -11415,87 +11372,87 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5106,
-     "prob_raw": 0.5201,
-     "base_rate": 0.5073,
-     "skill_weight": 0.2591,
+     "prob_up": 0.511,
+     "prob_raw": 0.5218,
+     "base_rate": 0.5072,
+     "skill_weight": 0.2583,
      "skill": "No reliable skill shown",
-     "q_low": -0.0197,
-     "q_mid": -0.0003,
-     "q_high": 0.0161,
+     "q_low": -0.02,
+     "q_mid": -0.0001,
+     "q_high": 0.0154,
      "auc": 0.5065,
      "coverage": 0.8527,
-     "backtest_days": 4188,
+     "backtest_days": 4189,
      "strategy_cagr": -0.0023,
      "buy_hold_cagr": -0.0268,
      "top_factors": [
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
-       "effect": -0.1
-      },
-      {
-       "factor": "Distance below the 52-week high",
-       "direction": "up",
-       "effect": 0.071
+       "effect": -0.102
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "up",
+       "effect": 0.07
+      },
+      {
+       "factor": "Distance below the 52-week high",
+       "direction": "up",
        "effect": 0.065
       },
       {
-       "factor": "Short vs long-term volatility",
+       "factor": "Slope of the 50-day average",
        "direction": "down",
-       "effect": -0.05
+       "effect": -0.054
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "up",
-       "effect": 0.044
+       "effect": 0.042
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5146,
-     "prob_raw": 0.5281,
-     "base_rate": 0.5013,
-     "skill_weight": 0.4952,
+     "prob_up": 0.4988,
+     "prob_raw": 0.4963,
+     "base_rate": 0.5012,
+     "skill_weight": 0.4924,
      "skill": "Weak evidence of skill",
      "q_low": -0.0345,
-     "q_mid": -0.0007,
-     "q_high": 0.0325,
-     "auc": 0.5399,
-     "coverage": 0.8406,
-     "backtest_days": 4173,
+     "q_mid": -0.0019,
+     "q_high": 0.0288,
+     "auc": 0.5393,
+     "coverage": 0.8407,
+     "backtest_days": 4174,
      "strategy_cagr": -0.0019,
      "buy_hold_cagr": -0.0251,
      "top_factors": [
       {
        "factor": "Volatility, last 3 months (annualised)",
        "direction": "down",
-       "effect": -0.165
-      },
-      {
-       "factor": "S&P 500 volatility, last month",
-       "direction": "up",
-       "effect": 0.103
-      },
-      {
-       "factor": "VIX volatility index level",
-       "direction": "up",
-       "effect": 0.098
+       "effect": -0.151
       },
       {
        "factor": "Fed funds interest rate",
        "direction": "up",
-       "effect": 0.094
+       "effect": 0.104
+      },
+      {
+       "factor": "S&P 500 volatility, last month",
+       "direction": "up",
+       "effect": 0.101
       },
       {
        "factor": "10-year Treasury yield",
        "direction": "up",
-       "effect": 0.089
+       "effect": 0.096
+      },
+      {
+       "factor": "S&P 500 return, last month",
+       "direction": "down",
+       "effect": -0.094
       }
      ]
     }
@@ -11506,15 +11463,15 @@
    "name": "USD/CAD",
    "asset_class": "fx",
    "sector": "Forex",
-   "as_of": "2026-12-18",
+   "as_of": "2026-12-19",
    "last_close": 1.44,
    "trend": "Strong uptrend",
    "trend_score": 5,
-   "ret_1m": 0.0077,
-   "ret_3m": 0.0291,
-   "ret_1y": 0.055,
+   "ret_1m": 0.0055,
+   "ret_3m": 0.0253,
+   "ret_1y": 0.0531,
    "risk": "Low",
-   "volatility": 0.0455,
+   "volatility": 0.0456,
    "max_drawdown_1y": -0.0322,
    "beta": 0.02,
    "prices_1y": [
@@ -11729,34 +11686,38 @@
     [
      "2026-12-18",
      1.44
+    ],
+    [
+     "2026-12-25",
+     1.44
     ]
    ],
    "notes": [
     "News sentiment not available: GDELT news could not be reached earlier in this run"
    ],
    "lean": {
-    "label": "Neutral",
+    "label": "Leaning bullish",
     "votes": {
-     "Model": -1,
+     "Model": 0,
      "Trend": 1
     },
-    "score": 0
+    "score": 1
    },
    "news": null,
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.4987,
-     "prob_raw": 0.4596,
-     "base_rate": 0.5091,
-     "skill_weight": 0.2097,
+     "prob_up": 0.4995,
+     "prob_raw": 0.4635,
+     "base_rate": 0.5092,
+     "skill_weight": 0.2117,
      "skill": "No reliable skill shown",
-     "q_low": -0.0104,
-     "q_mid": -0.0001,
+     "q_low": -0.0102,
+     "q_mid": -0.0,
      "q_high": 0.0122,
      "auc": 0.5133,
      "coverage": 0.8687,
-     "backtest_days": 4188,
+     "backtest_days": 4189,
      "strategy_cagr": 0.0,
      "buy_hold_cagr": 0.022,
      "top_factors": [
@@ -11773,60 +11734,60 @@
       {
        "factor": "Change in VIX over the last month",
        "direction": "down",
-       "effect": -0.064
+       "effect": -0.067
       },
       {
        "factor": "Real GDP growth (year on year)",
        "direction": "up",
-       "effect": 0.062
+       "effect": 0.057
       },
       {
-       "factor": "Inflation (CPI, year on year)",
-       "direction": "up",
-       "effect": 0.055
+       "factor": "S&P 500 volatility, last month",
+       "direction": "down",
+       "effect": -0.055
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.4953,
-     "prob_raw": 0.4505,
-     "base_rate": 0.5196,
-     "skill_weight": 0.3522,
+     "prob_up": 0.5245,
+     "prob_raw": 0.5334,
+     "base_rate": 0.5197,
+     "skill_weight": 0.3526,
      "skill": "Weak evidence of skill",
-     "q_low": -0.0205,
-     "q_mid": 0.0006,
-     "q_high": 0.0242,
-     "auc": 0.5449,
+     "q_low": -0.0198,
+     "q_mid": 0.0009,
+     "q_high": 0.0241,
+     "auc": 0.5447,
      "coverage": 0.8361,
-     "backtest_days": 4173,
+     "backtest_days": 4174,
      "strategy_cagr": 0.0013,
      "buy_hold_cagr": 0.0214,
      "top_factors": [
       {
-       "factor": "Price vs 200-day average",
-       "direction": "down",
-       "effect": -0.116
+       "factor": "Short vs long-term volatility",
+       "direction": "up",
+       "effect": 0.179
       },
       {
        "factor": "Unemployment rate",
        "direction": "up",
-       "effect": 0.099
+       "effect": 0.115
+      },
+      {
+       "factor": "Price vs 200-day average",
+       "direction": "down",
+       "effect": -0.095
       },
       {
        "factor": "10-year yield minus 3-month bill yield",
        "direction": "down",
-       "effect": -0.086
+       "effect": -0.085
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "down",
-       "effect": -0.084
-      },
-      {
-       "factor": "Inflation (CPI, year on year)",
-       "direction": "up",
-       "effect": 0.071
+       "effect": -0.077
       }
      ]
     }
@@ -11841,11 +11802,11 @@
    "last_close": 0.87,
    "trend": "Strong uptrend",
    "trend_score": 5,
-   "ret_1m": 0.0288,
-   "ret_3m": 0.0572,
-   "ret_1y": 0.1003,
+   "ret_1m": 0.0276,
+   "ret_3m": 0.056,
+   "ret_1y": 0.099,
    "risk": "Low",
-   "volatility": 0.0667,
+   "volatility": 0.0672,
    "max_drawdown_1y": -0.0501,
    "beta": 0.01,
    "prices_1y": [
@@ -12077,24 +12038,24 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.5011,
-     "prob_raw": 0.5171,
+     "prob_up": 0.5017,
+     "prob_raw": 0.5315,
      "base_rate": 0.5002,
-     "skill_weight": 0.0532,
+     "skill_weight": 0.0494,
      "skill": "No reliable skill shown",
      "q_low": -0.0138,
      "q_mid": 0.0002,
-     "q_high": 0.0137,
-     "auc": 0.5032,
+     "q_high": 0.0136,
+     "auc": 0.503,
      "coverage": 0.8445,
      "backtest_days": 4186,
      "strategy_cagr": -0.0002,
-     "buy_hold_cagr": -0.0065,
+     "buy_hold_cagr": -0.0066,
      "top_factors": [
       {
        "factor": "US dollar index, last month",
        "direction": "up",
-       "effect": 0.122
+       "effect": 0.116
       },
       {
        "factor": "Change in VIX over the last month",
@@ -12109,7 +12070,7 @@
       {
        "factor": "Short vs long-term volatility",
        "direction": "up",
-       "effect": 0.044
+       "effect": 0.042
       },
       {
        "factor": "Corporate credit spread (Baa minus 10y)",
@@ -12120,14 +12081,14 @@
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.4815,
-     "prob_raw": 0.4458,
+     "prob_up": 0.4824,
+     "prob_raw": 0.4543,
      "base_rate": 0.4857,
-     "skill_weight": 0.1053,
+     "skill_weight": 0.1051,
      "skill": "No reliable skill shown",
-     "q_low": -0.0476,
-     "q_mid": -0.0059,
-     "q_high": 0.0242,
+     "q_low": -0.0413,
+     "q_mid": -0.0054,
+     "q_high": 0.0246,
      "auc": 0.5041,
      "coverage": 0.8523,
      "backtest_days": 4171,
@@ -12168,15 +12129,15 @@
    "name": "NZD/USD",
    "asset_class": "fx",
    "sector": "Forex",
-   "as_of": "2026-12-18",
-   "last_close": 0.54,
+   "as_of": "2026-12-19",
+   "last_close": 0.53,
    "trend": "Strong downtrend",
    "trend_score": 0,
    "ret_1m": -0.0242,
-   "ret_3m": -0.0623,
-   "ret_1y": -0.078,
+   "ret_3m": -0.0656,
+   "ret_1y": -0.0764,
    "risk": "Medium",
-   "volatility": 0.0796,
+   "volatility": 0.079,
    "max_drawdown_1y": -0.1251,
    "beta": -0.04,
    "prices_1y": [
@@ -12390,7 +12351,11 @@
     ],
     [
      "2026-12-18",
-     0.54
+     0.53
+    ],
+    [
+     "2026-12-25",
+     0.53
     ]
    ],
    "notes": [
@@ -12408,87 +12373,87 @@
    "horizons": {
     "1 week": {
      "days": 5,
-     "prob_up": 0.4978,
-     "prob_raw": 0.5428,
-     "base_rate": 0.4944,
-     "skill_weight": 0.0706,
+     "prob_up": 0.4966,
+     "prob_raw": 0.5239,
+     "base_rate": 0.4941,
+     "skill_weight": 0.0837,
      "skill": "No reliable skill shown",
      "q_low": -0.0176,
-     "q_mid": 0.0,
-     "q_high": 0.0171,
+     "q_mid": -0.0001,
+     "q_high": 0.0169,
      "auc": 0.4972,
      "coverage": 0.8589,
-     "backtest_days": 4189,
+     "backtest_days": 4190,
      "strategy_cagr": -0.004,
      "buy_hold_cagr": -0.0229,
      "top_factors": [
       {
        "factor": "Beta to the S&P 500 (6 months)",
        "direction": "down",
-       "effect": -0.085
+       "effect": -0.086
       },
       {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.074
+       "effect": 0.067
       },
       {
        "factor": "50-day vs 200-day average (golden/death cross)",
        "direction": "up",
-       "effect": 0.052
+       "effect": 0.059
       },
       {
        "factor": "US dollar index, last month",
        "direction": "down",
-       "effect": -0.046
+       "effect": -0.05
       },
       {
        "factor": "Change in VIX over the last month",
        "direction": "up",
-       "effect": 0.043
+       "effect": 0.046
       }
      ]
     },
     "1 month": {
      "days": 20,
-     "prob_up": 0.5375,
-     "prob_raw": 0.5548,
-     "base_rate": 0.489,
-     "skill_weight": 0.7378,
+     "prob_up": 0.5686,
+     "prob_raw": 0.5969,
+     "base_rate": 0.4889,
+     "skill_weight": 0.7385,
      "skill": "Some evidence of skill",
-     "q_low": -0.0366,
-     "q_mid": -0.0019,
-     "q_high": 0.0359,
-     "auc": 0.5789,
+     "q_low": -0.0365,
+     "q_mid": -0.0017,
+     "q_high": 0.0356,
+     "auc": 0.5787,
      "coverage": 0.8304,
-     "backtest_days": 4174,
+     "backtest_days": 4175,
      "strategy_cagr": 0.0044,
      "buy_hold_cagr": -0.0221,
      "top_factors": [
       {
-       "factor": "Beta to the S&P 500 (6 months)",
-       "direction": "down",
-       "effect": -0.174
-      },
-      {
        "factor": "Distance below the 52-week high",
        "direction": "up",
-       "effect": 0.144
-      },
-      {
-       "factor": "10-year yield minus 3-month bill yield",
-       "direction": "up",
-       "effect": 0.14
+       "effect": 0.149
       },
       {
        "factor": "Unemployment rate",
        "direction": "down",
-       "effect": -0.131
+       "effect": -0.135
+      },
+      {
+       "factor": "10-year yield minus 3-month bill yield",
+       "direction": "up",
+       "effect": 0.135
       },
       {
        "factor": "S&P 500 volatility, last month",
        "direction": "up",
-       "effect": 0.084
+       "effect": 0.085
+      },
+      {
+       "factor": "50-day vs 200-day average (golden/death cross)",
+       "direction": "up",
+       "effect": 0.07
       }
      ]
     }
