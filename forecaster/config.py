@@ -15,10 +15,24 @@ CACHE_HOURS = float(os.getenv("FORECASTER_CACHE_HOURS", "12"))
 
 # SEC asks every automated client to identify itself with a name and contact email.
 # Without it, company accounts are skipped and the app runs on price and macro data only.
-SEC_USER_AGENT = os.getenv("SEC_USER_AGENT", "").strip()
+def _setting(name: str) -> str:
+    """From the environment / .env, or from Streamlit Cloud's Secrets box."""
+    value = os.getenv(name, "")
+    if not value:
+        try:
+            import streamlit as st
+
+            value = str(st.secrets.get(name, ""))
+        except Exception:  # not running under Streamlit, or no secrets file
+            value = ""
+    # Phones often turn straight quotes into curly ones; strip any stray quotes.
+    return value.strip().strip('"\'“”‘’').strip()
+
+
+SEC_USER_AGENT = _setting("SEC_USER_AGENT")
 
 # Optional. Without a key, FRED data is read from its public CSV download instead.
-FRED_API_KEY = os.getenv("FRED_API_KEY", "").strip()
+FRED_API_KEY = _setting("FRED_API_KEY")
 
 # ---------------------------------------------------------------------------
 # First-release universe: 30 large, liquid US shares, each with its sector ETF.
